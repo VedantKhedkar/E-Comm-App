@@ -1,0 +1,70 @@
+### Profile & Addresses API Requests
+
+@baseUrl = http://localhost:4000/api/v1
+@authToken = {{customerToken}}
+
+### 1. Get Customer Profile
+GET {{baseUrl}}/me/profile
+Authorization: Bearer {{authToken}}
+
+### 2. Update Profile
+PATCH {{baseUrl}}/me/profile
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Vedant S. Khedkar",
+  "gender": "MALE",
+  "dateOfBirth": "1998-05-15"
+}
+
+### 3. Send Phone Change Verification OTP
+POST {{baseUrl}}/me/profile/phone-otp
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "newPhone": "+919876543210"
+}
+
+### 4. List Saved Addresses
+GET {{baseUrl}}/addresses
+Authorization: Bearer {{authToken}}
+
+### 5. Create Address
+POST {{baseUrl}}/addresses
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "label": "Home",
+  "fullName": "Vedant Khedkar",
+  "phone": "9876543210",
+  "line1": "Flat 402, Nilgiri Heights",
+  "line2": "Shivaji Nagar",
+  "landmark": "Near Central Library",
+  "city": "Bengaluru",
+  "state": "Karnataka",
+  "pincode": "560001",
+  "isDefault": true
+}
+
+### 6. Set Default Address
+PATCH {{baseUrl}}/addresses/09cfc90a-2be5-4cf4-b86e-9ab1d1c33f20/default
+Authorization: Bearer {{authToken}}
+
+### 7. Delete Address
+DELETE {{baseUrl}}/addresses/09cfc90a-2be5-4cf4-b86e-9ab1d1c33f20
+Authorization: Bearer {{authToken}}
+
+### 8. Check Pincode Serviceability
+GET {{baseUrl}}/serviceability?pincode=560001
+
+### 9. Delete Account
+POST {{baseUrl}}/me/delete-account
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "password": "CustomerPassword123!"
+}

@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"inverse-surface":"#303030","tertiary-fixed-dim":"#82db7e","tertiary-fixed":"#9df898","outline-variant":"#c2c6d6","on-error-container":"#93000a","on-secondary-fixed":"#2b1700","on-primary-container":"#fefcff","primary-fixed":"#d9e2ff","on-primary-fixed-variant":"#004299","surface-tint":"#0059c8","secondary-fixed":"#ffddba","on-background":"#1b1c1c","background":"#fcf9f8","on-tertiary-fixed":"#002204","outline":"#727786","primary":"#0056c3","error-container":"#ffdad6","surface-bright":"#fcf9f8","on-tertiary-fixed-variant":"#005312","surface-container-high":"#eae7e7","on-error":"#ffffff","inverse-on-surface":"#f3f0ef","tertiary":"#0b6b1d","error":"#ba1a1a","on-secondary-container":"#653c00","secondary-fixed-dim":"#ffb866","surface-container":"#f0eded","tertiary-container":"#2e8534","primary-fixed-dim":"#afc6ff","surface-container-lowest":"#ffffff","surface-dim":"#dcd9d9","on-primary-fixed":"#001944","surface-container-low":"#f6f3f2","surface-container-highest":"#e5e2e1","on-primary":"#ffffff","on-tertiary":"#ffffff","on-secondary":"#ffffff","on-surface-variant":"#424754","inverse-primary":"#afc6ff","on-surface":"#1b1c1c","secondary":"#875200","on-tertiary-container":"#f7fff1","secondary-container":"#fd9e00","surface":"#fcf9f8","primary-container":"#1f6feb","on-secondary-fixed-variant":"#673d00","surface-variant":"#e5e2e1"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter":"1rem","space-xs":"0.25rem","space-lg":"1rem","space-xl":"1.5rem","space-md":"0.75rem","space-2xl":"2rem","space-sm":"0.5rem","margin-desktop":"2rem","gutter-desktop":"1.5rem","margin":"1rem"},fontFamily:{"body-lg-bold":["Inter"],"headline-md-mobile":["Inter"],"body-md":["Inter"],"body-md-bold":["Inter"],"price-lg":["Inter"],"display":["Inter"],"body-lg":["Inter"],"headline-lg":["Inter"],"label-sm":["Inter"],"price-md":["Inter"],"headline-lg-mobile":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"price-sm":["Inter"],"title-md":["Inter"]},fontSize:{"body-lg-bold":["16px",{lineHeight:"24px",fontWeight:"700"}],"headline-md-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-md-bold":["14px",{lineHeight:"20px",fontWeight:"700"}],"price-lg":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"800"}],"display":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"600"}],"price-md":["20px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"800"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"500"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"700"}],"price-sm":["16px",{lineHeight:"20px",fontWeight:"700"}],"title-md":["16px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col min-h-0 flex-1"><div class="h-16 px-space-xl flex items-center gap-space-md shrink-0"><img alt="BharatMart Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBbOntnsfoNneRH4DZNYGLDo6XK8PvDSFAwBCOn6KM240Z_bsIAhD3zh9ctqpDNcdlqosC-9IAdF7K4mq5WBsGHOADkxQmnw2CTTgmhPVMnM_pIZ7c1Vp8Vgb6WvhDSphz8TgaF9M98r0ELI3rqY7hX23s8PE_uTdnrcOt1GdlGoOMxQ5yE5c8dKpxA5JmIWicFCD7lb4ouT_f_qN7BFTJU9AIkY72OM2vU4OuAv46k"/><div class="flex flex-col"><span class="font-title-md text-title-md text-primary tracking-tight">BharatMart Admin</span><span class="font-label-sm text-label-sm text-outline">E-Commerce Console</span></div></div><div class="overflow-y-auto flex-1 px-space-md py-space-sm"><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-body-md-bold shadow-sm"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="homepage-banners" href="#">Homepage &amp; Banners</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="categories" href="#">Categories</a><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-lg transition-colors bg-primary text-on-primary font-body-md-bold shadow-sm" data-path="products" href="#">Products</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="inventory-stock" href="#">Inventory &amp; Stock</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="orders" href="#">Orders</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="customers" href="#">Customers</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="delivery-partners" href="#">Delivery Partners</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="promotions-coupons" href="#">Promotions &amp; Coupons</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="payments-settlements" href="#">Payments &amp; Settlements</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="reports-analytics" href="#">Reports &amp; Analytics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="customer-reviews" href="#">Customer Reviews</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="support-tickets" href="#">Support Tickets</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="notifications-alerts" href="#">Notifications &amp; Alerts</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="content-pages" href="#">Content Pages</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="store-settings" href="#">Store Settings</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="staff-roles" href="#">Staff &amp; Roles</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="audit-logs" href="#">Audit Logs</a></nav></div></div><div class="p-space-md bg-surface-container-low mt-auto shrink-0 flex flex-col gap-space-sm"><div class="flex items-center justify-between text-outline px-space-xs"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm">v2.4.0 • Live</span></div><span class="font-label-sm text-label-sm">BLR-01</span></div><a class="flex items-center justify-center gap-space-sm w-full py-space-sm px-space-md rounded-lg bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-label-md text-label-md">Logout Session</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-container/10 text-tertiary"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm">Store Live - Bangalore Hub</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full h-10 pl-10 pr-12 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md border-0 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search orders, products, PIN codes..." type="text"/><div class="absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none"><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-outline font-label-sm text-label-sm">⌘K</kbd></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center px-space-sm py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm font-semibold"><span class="font-label-sm text-label-sm">INR ₹</span></div><a class="p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="documentation" href="#"><span class="material-symbols-outlined text-[20px]">help</span></a><a class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifications-alerts" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-on-error font-label-sm text-[10px]">3</span></a><div class="flex items-center gap-space-md pl-space-sm"><div class="flex flex-col text-right"><span class="font-title-md text-title-md text-on-surface leading-tight">Rajesh Sharma</span><span class="font-label-sm text-label-sm text-outline">Owner</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaL5eyhTcykpRqAzC7YV4vBZ-HyGmzGvLSlVOOEeesOd4lM9DV-gRQI8bdg6m_lrjbS7TvAwCbZcHEpmzTkjq4_g3G1UfcYIZLuG2Z0L8i130QPXdoMuaTowshwcBHq0GpI_sndOblmTW-zkUS4g3HqnuYKv-pxQgFEHCp-JP76zunCxq_kwczFTqF5BRyNvxqXlg8hlNI1b4MqMOrR8Vnpg_azLkve7RvHtzZ4bmr"/></div></div></header><main class="relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full px-space-2xl py-space-xl gap-space-xl">
+<!-- Top Navigation Breadcrumb & Context Header -->
+<div class="flex flex-col gap-space-sm">
+<nav class="flex items-center gap-space-xs text-outline font-label-md text-label-md">
+<a class="hover:text-primary transition-colors" href="#">Admin</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Products</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-body-md-bold">All Products Catalog</span>
+</nav>
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Product Catalog</h1>
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+            648 Listed
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-1">
+          Manage 648 store inventory SKUs, stock levels, GST tax slabs, selling pricing, and channel visibility across India.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors shadow-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">download</span>
+          Export CSV / Excel
+        </button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors shadow-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+          Import Bulk SKUs
+        </button>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary text-on-primary hover:bg-surface-tint shadow-md transition-all font-body-md-bold text-body-md-bold">
+<span class="material-symbols-outlined text-[20px]">add</span>
+          + Add New Product
+        </button>
+</div>
+</div>
+</div>
+<!-- Metric Summary KPI Cards (4 compact pills/cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-outline">Total Catalog SKUs</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-lg text-price-lg text-on-surface">648</span>
+<span class="font-label-sm text-label-sm text-outline">SKUs</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span class="inline-flex items-center gap-1 text-tertiary font-body-md-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 624 Active
+          </span>
+<span class="text-outline">•</span>
+<span class="text-outline">24 Drafts</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">inventory_2</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-outline">Stock Attention Needed</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-lg text-price-lg text-error">14</span>
+<span class="font-label-sm text-label-sm text-error">Low/Out of Stock</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-error">warning</span>
+          Needs urgent restocking at BLR Hub
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-error-container/60 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[26px]">fmd_bad</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-outline">Total Inventory Asset Value</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-lg text-price-lg text-on-surface">₹84,20,500</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+          Evaluated at wholesale landing cost
+        </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed-dim/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[26px]">account_balance_wallet</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-outline">Top Category by GMV</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Mobiles &amp; Audio</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-secondary">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+          42% contribution to 30-day gross GMV
+        </div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[26px]">local_fire_department</span>
+</div>
+</div>
+</div>
+<!-- Control & Filter Bar -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-11 pl-11 pr-space-md rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary shadow-inner" placeholder="Search by product name, SKU code (#BM-...), barcode, or brand..." type="text"/>
+</div>
+<!-- Filter Controls Group -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Category Dropdown -->
+<div class="relative">
+<select class="h-11 px-space-md pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary">
+<option>All Categories</option>
+<option>Mobiles</option>
+<option>Audio</option>
+<option>Appliances</option>
+<option>Ethnic Wear</option>
+<option>Accessories</option>
+<option>Daily Essentials</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">expand_more</span>
+</div>
+<!-- Stock Status Filter -->
+<div class="relative">
+<select class="h-11 px-space-md pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary">
+<option>All Stock Levels</option>
+<option>In Stock (&gt;10 units)</option>
+<option>Low Stock (≤5 units)</option>
+<option>Out of Stock (0 units)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">expand_more</span>
+</div>
+<!-- Visibility Filter -->
+<div class="relative">
+<select class="h-11 px-space-md pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary">
+<option>All Status</option>
+<option>Published / Live</option>
+<option>Draft</option>
+<option>Archived</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">expand_more</span>
+</div>
+<!-- Price Range Filter Button -->
+<button class="h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md inline-flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+          Price: ₹0 - ₹80,000+
+        </button>
+<button class="h-11 w-11 flex items-center justify-center rounded-lg bg-surface-container-low text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Reset Filters">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Active Selection & Bulk Action Sub-bar -->
+<div class="flex items-center justify-between pt-space-xs px-space-xs">
+<div class="flex items-center gap-space-md">
+<label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" id="selectAllCheckbox" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface-variant">Select All (648 SKUs)</span>
+</label>
+<span class="h-4 w-px bg-surface-container-highest"></span>
+<span class="font-label-sm text-label-sm text-primary font-body-md-bold" id="selectionCount">3 products selected</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<select class="h-9 px-space-md pr-8 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md appearance-none cursor-pointer focus:outline-none">
+<option>Bulk Actions (3 items)</option>
+<option>Mark as Active / Published</option>
+<option>Mark as Draft</option>
+<option>Update GST Tax Slab (18% / 12%)</option>
+<option>Change Logistics Hub</option>
+<option>Delete Selected SKUs</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-outline text-[16px]">expand_more</span>
+</div>
+<button class="h-9 px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-surface-tint transition-colors">
+          Apply to Selected
+        </button>
+</div>
+</div>
+</div>
+<!-- High-Density E-Commerce Catalog Data Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<th class="w-12 px-space-md py-space-md text-center">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-space-md px-space-md min-w-[280px]">Product &amp; SKU</th>
+<th class="py-space-md px-space-md min-w-[170px]">Pricing &amp; Margin</th>
+<th class="py-space-md px-space-md min-w-[180px]">Inventory &amp; Hub</th>
+<th class="py-space-md px-space-md min-w-[160px]">Variants</th>
+<th class="py-space-md px-space-md min-w-[130px]">Merchandising Flags</th>
+<th class="py-space-md px-space-md min-w-[100px] text-center">Status</th>
+<th class="py-space-md px-space-md min-w-[120px] text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/60 font-body-md text-body-md text-on-surface">
+<!-- Row 1: boAt Airdopes 141 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-space-md py-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container shrink-0 overflow-hidden shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Studio catalog shot of black boAt Airdopes 141 true wireless earbuds sitting inside their sleek open matte charging case with bright blue indicator light. Indian consumer electronics product photography with clean neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjSYxS7PV2lu8kfO0TnrHPG_ua0UAV-68sKw2EXFWPETtrcFz9n06z4pTwR2ns2hsmRY7bWXOceVgVJCFhfdgdVBkUQhl7qiG9287ClaXBughfG0bbcyGalSM-B7EM7GaAyEiRLmpJnY0NjoN9ZmQpw-VvyOYE9RDdr74_8jTx532ttVtCNp3gKBXtoyW_1fUOeKGVQyFfPbiPjsCn-_Qqaoqq9CIULI3JH0_ToRxh"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Audio</span>
+<span class="text-outline font-label-sm text-label-sm">• boAt</span>
+</div>
+<a class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors line-clamp-1" href="#">
+                    boAt Airdopes 141 True Wireless Earbuds
+                  </a>
+<div class="flex items-center gap-space-sm mt-1 text-outline font-label-sm text-label-sm">
+<span class="font-body-md-bold text-on-surface">#BM-AUD-141</span>
+<span>HSN: 851830</span>
+<span>GST: 18%</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-sm text-price-sm text-on-surface font-body-md-bold">₹1,299</span>
+<span class="line-through text-outline font-label-sm text-label-sm">₹4,490</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm font-semibold">
+                    71% OFF
+                  </span>
+<span class="text-outline font-label-sm text-label-sm">Margin: 38%</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md font-semibold w-fit">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 84 in stock
+                </span>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-outline mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">BLR-Hub: 84</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">3 Variants</span>
+<span class="font-label-sm text-label-sm text-outline truncate max-w-[140px]">Active Black, Bold Blue, White</span>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="material-symbols-outlined text-[13px]">bolt</span> Best Seller
+              </span>
+</td>
+<td class="px-space-md py-space-md text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-space-md py-space-md text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Quick Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Duplicate SKU">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<a class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" href="#" title="View on Storefront">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="p-1.5 rounded-lg hover:bg-error-container hover:text-error transition-colors" title="Delete Product">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: OnePlus Nord CE 3 Lite 5G -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-space-md py-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container shrink-0 overflow-hidden shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Commercial studio photo of a OnePlus Nord CE 3 Lite 5G smartphone in vibrant Pastel Lime green color, angled showing the dual camera rings and polished glossy reflective glass back." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA18tcaquSZgNBadP1HIRT1PzUa-aXjqfC7jYMDKJG-XoLhdWHcqYmUS2kCzH1PXN_JL4r9q9TnBe-JDRwCgFyimY8-mXOB0aHEFYh639LDqif2hMwB-brNH9bKDxZhQ8Mb1pJYpnHdv0CpmRJZsCa2Xjsri0Vxyfgthl0hOPpwr9oxpU1fwzdkAZsQPSgM2nLuW45wITNIkmOBqpw8eVOD1ss5FDW19agnkLY3rRaT"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Mobiles</span>
+<span class="text-outline font-label-sm text-label-sm">• OnePlus</span>
+</div>
+<a class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors line-clamp-1" href="#">
+                    OnePlus Nord CE 3 Lite 5G (Pastel Lime, 8GB, 128GB)
+                  </a>
+<div class="flex items-center gap-space-sm mt-1 text-outline font-label-sm text-label-sm">
+<span class="font-body-md-bold text-on-surface">#BM-MOB-089</span>
+<span>HSN: 851713</span>
+<span>GST: 18%</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-sm text-price-sm text-on-surface font-body-md-bold">₹17,499</span>
+<span class="line-through text-outline font-label-sm text-label-sm">₹19,999</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm font-semibold">
+                    13% OFF
+                  </span>
+<span class="text-outline font-label-sm text-label-sm">Margin: 11%</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md font-semibold w-fit">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 42 in stock
+                </span>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-outline mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">BLR: 28</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">BOM: 14</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">4 Variants</span>
+<span class="font-label-sm text-label-sm text-outline truncate max-w-[140px]">8GB+128GB, 8GB+256GB</span>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="material-symbols-outlined text-[13px]">star</span> Featured
+              </span>
+</td>
+<td class="px-space-md py-space-md text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-space-md py-space-md text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Quick Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Duplicate SKU">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<a class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" href="#" title="View on Storefront">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="p-1.5 rounded-lg hover:bg-error-container hover:text-error transition-colors" title="Delete Product">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Prestige Iris 750W Mixer Grinder -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-space-md py-space-md text-center">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container shrink-0 overflow-hidden shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Clean product catalog photography of Prestige Iris 750W Mixer Grinder appliance in glossy white and sky blue body with three polished stainless steel jars and clear dome lids arranged beside it." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK5T4eOizsfF_mpz9VKS4zvevGVkVnjDI9B75e89rr4w8Bue_wb8eC3f73d3b6yP_bax9uw08xO2Q5X7fZrOpZXZ4-PxWSukgEG1vyqIP70S9dEYTnNfmvlXaXCezoo5De_PuRAYQriZIAqcKB6-Sm5nxaJODfAEcP9ZIai-__6GOtf4M4Rp9Exx1tVsBLX2F-Fm1Bwqb5lIyNUO4S1y0nOlT_-7BtiLEPxSLly9Mr"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Appliances</span>
+<span class="text-outline font-label-sm text-label-sm">• Prestige</span>
+</div>
+<a class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors line-clamp-1" href="#">
+                    Prestige Iris 750W Mixer Grinder with 3 SS Jars
+                  </a>
+<div class="flex items-center gap-space-sm mt-1 text-outline font-label-sm text-label-sm">
+<span class="font-body-md-bold text-on-surface">#BM-APP-750</span>
+<span>HSN: 850940</span>
+<span>GST: 18%</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-sm text-price-sm text-on-surface font-body-md-bold">₹3,299</span>
+<span class="line-through text-outline font-label-sm text-label-sm">₹6,295</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm font-semibold">
+                    48% OFF
+                  </span>
+<span class="text-outline font-label-sm text-label-sm">Margin: 24%</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-fixed/50 text-secondary font-label-md text-label-md font-semibold w-fit">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 6 left (Low Stock)
+                </span>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-outline mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">BLR-Hub only</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">1 Variant</span>
+<span class="font-label-sm text-label-sm text-outline">Standard 750W</span>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">celebration</span> Festive Deal
+              </span>
+</td>
+<td class="px-space-md py-space-md text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-space-md py-space-md text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Quick Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Duplicate SKU">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<a class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" href="#" title="View on Storefront">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="p-1.5 rounded-lg hover:bg-error-container hover:text-error transition-colors" title="Delete Product">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Kalyan Pure Silver Diya Pair -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-space-md py-space-md text-center">
+<input class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container shrink-0 overflow-hidden shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Handcrafted authentic pure sterling silver Diwali oil diya lamps pair with intricate floral engraved filigree patterns on velvet festive display base." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqqvKzpxNdfq4XjRwNYjpDLthQR4xKwR3e6XVOvMqG1QZgQ85YcAZaz4eptT4IZ4TbJp4EQdFjCaFkR8N6eUHhnLOQEnMjLK3KfjyeD7ilHhiqeQAOY5qgg3nxM7h_1m8Di1iG0UYEI80901Tw4WNSPxggQASK1SSlptdghRtAwO_kYeICE2T4I3fe99k4qEEOj5dGmn937K-AMBhdQbjUYdIgXPwAjO6A2jcBuD97"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Festive</span>
+<span class="text-outline font-label-sm text-label-sm">• Kalyan Heritage</span>
+</div>
+<a class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors line-clamp-1" href="#">
+                    Kalyan Pure Silver Diya Pair (Festive Puja Edition)
+                  </a>
+<div class="flex items-center gap-space-sm mt-1 text-outline font-label-sm text-label-sm">
+<span class="font-body-md-bold text-on-surface">#BM-FEST-012</span>
+<span>HSN: 711411</span>
+<span>GST: 3%</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-sm text-price-sm text-on-surface font-body-md-bold">₹1,150</span>
+<span class="line-through text-outline font-label-sm text-label-sm">₹1,500</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm font-semibold">
+                    23% OFF
+                  </span>
+<span class="text-outline font-label-sm text-label-sm">Margin: 19%</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md font-semibold w-fit">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 52 in stock
+                </span>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-outline mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">BOM-Hub: 52</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">2 Variants</span>
+<span class="font-label-sm text-label-sm text-outline truncate max-w-[140px]">Small 45g, Medium 80g</span>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[13px]">celebration</span> Festive Deal
+              </span>
+</td>
+<td class="px-space-md py-space-md text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-space-md py-space-md text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Quick Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Duplicate SKU">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<a class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" href="#" title="View on Storefront">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="p-1.5 rounded-lg hover:bg-error-container hover:text-error transition-colors" title="Delete Product">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Wildcraft 35L Casual Backpack -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-space-md py-space-md text-center">
+<input class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container shrink-0 overflow-hidden shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Durable weatherproof dark navy Wildcraft 35 litre ergonomic laptop travel backpack standing upright on clean white studio backdrop, showing zippers and mesh water bottle holders." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuE0CALYJexQ1s07ltnKJ-xXPq_caY01NgvQIa6hz-yM_VR7n487UPM7LGSN1O8Q3sGiu4vyDbGg5YRVhsUmUMhUeQCh15OGLAkAfausypraJPB5MtQYtsKNDF3EqtvvuYfIBTxIWPH5UTTWg8zs1CcsG2HoagIL-cJvZ1w_s6ZtK_1WMcnnx0TcOApgb0NvIY4Zj4ZL5mBZX4FMNsL6VD3Uh68PUZ6jzAnEYP6MqG"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Accessories</span>
+<span class="text-outline font-label-sm text-label-sm">• Wildcraft</span>
+</div>
+<a class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors line-clamp-1" href="#">
+                    Wildcraft 35L Casual Backpack (Water Resistant)
+                  </a>
+<div class="flex items-center gap-space-sm mt-1 text-outline font-label-sm text-label-sm">
+<span class="font-body-md-bold text-on-surface">#BM-BAG-35L</span>
+<span>HSN: 420212</span>
+<span>GST: 18%</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-sm text-price-sm text-on-surface font-body-md-bold">₹1,899</span>
+<span class="line-through text-outline font-label-sm text-label-sm">₹2,999</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm font-semibold">
+                    37% OFF
+                  </span>
+<span class="text-outline font-label-sm text-label-sm">Margin: 44%</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md font-semibold w-fit">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 45 in stock
+                </span>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-outline mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">DEL-Hub: 45</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">3 Variants</span>
+<span class="font-label-sm text-label-sm text-outline truncate max-w-[140px]">Navy, Heather Grey, Black</span>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<span class="text-outline font-label-sm text-label-sm">—</span>
+</td>
+<td class="px-space-md py-space-md text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-space-md py-space-md text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Quick Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Duplicate SKU">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<a class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" href="#" title="View on Storefront">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="p-1.5 rounded-lg hover:bg-error-container hover:text-error transition-colors" title="Delete Product">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Samsung Galaxy S23 5G -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-space-md py-space-md text-center">
+<input class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container shrink-0 overflow-hidden shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Flagship Samsung Galaxy S23 smartphone in Phantom Black finish isolated against a minimalist gray gradient background, floating perspective displaying triple rear lenses." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFLN6fccle9HGjCNKOOO0eCIMcVmRKQDuz-aU4y0Z7UApVRKb81_IwdxJSsDsP8bbeYPMvfzrEKfNm_zuTnBx5CMqfcwQK_mRkBEoc65uJEeMpWmAteNpouDf9D5RlqJxxbo70FTSDdJWdUTV145cRXsE1u1DJATMvtIsY5lJpC7rYjhml6r4-gIezwEPF4K8-yWls-ggd6pdux_4KKw_sx2HFASlOyKK4h3ut1y1v"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Mobiles</span>
+<span class="text-outline font-label-sm text-label-sm">• Samsung</span>
+</div>
+<a class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors line-clamp-1" href="#">
+                    Samsung Galaxy S23 5G (Phantom Black, 256GB)
+                  </a>
+<div class="flex items-center gap-space-sm mt-1 text-outline font-label-sm text-label-sm">
+<span class="font-body-md-bold text-on-surface">#BM-MOB-S23</span>
+<span>HSN: 851713</span>
+<span>GST: 18%</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-sm text-price-sm text-on-surface font-body-md-bold">₹49,999</span>
+<span class="line-through text-outline font-label-sm text-label-sm">₹74,999</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm font-semibold">
+                    33% OFF
+                  </span>
+<span class="text-outline font-label-sm text-label-sm">Margin: 9%</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md font-semibold w-fit">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 18 in stock
+                </span>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-outline mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">BLR-Hub: 18</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">6 Variants</span>
+<span class="font-label-sm text-label-sm text-outline truncate max-w-[140px]">128GB, 256GB / 3 Colors</span>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="material-symbols-outlined text-[13px]">star</span> Featured
+              </span>
+</td>
+<td class="px-space-md py-space-md text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-space-md py-space-md text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Quick Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Duplicate SKU">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<a class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" href="#" title="View on Storefront">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="p-1.5 rounded-lg hover:bg-error-container hover:text-error transition-colors" title="Delete Product">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: Manyavar Men's Embroidered Silk Kurta Set -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group bg-error-container/5">
+<td class="px-space-md py-space-md text-center">
+<input class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container shrink-0 overflow-hidden shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Editorial catalog fashion photography of a regal golden mustard Manyavar embroidered raw silk men's festive Kurta pyjama set with subtle zari thread work on mandarin collar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEm8xozpGL4ygUlSrBo0FU5apiZ5XEfTETfivw61pcJbO16BP3s9gThzkmbm5qQ9xGu2I3gc29ZJ8uHbEV35n5_gwtTKsC8Q9T-3-oJrq4-_vx3vatieomJoYSa9fIZl87QC6Z8ytqpc2P3A-MWeRnIm-FspLZgq5TYy5JHntYBs332Zs9iwZpNqFiktJ6R_wXxoanUNX3S8jzgzrj0MTcIsbSC2iCxDGGz3GiMqdR"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Ethnic Wear</span>
+<span class="text-outline font-label-sm text-label-sm">• Manyavar</span>
+</div>
+<a class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors line-clamp-1" href="#">
+                    Manyavar Men's Embroidered Silk Kurta Set
+                  </a>
+<div class="flex items-center gap-space-sm mt-1 text-outline font-label-sm text-label-sm">
+<span class="font-body-md-bold text-on-surface">#BM-ETH-302</span>
+<span>HSN: 620322</span>
+<span>GST: 12%</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-sm text-price-sm text-on-surface font-body-md-bold">₹4,999</span>
+<span class="line-through text-outline font-label-sm text-label-sm">₹6,999</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm font-semibold">
+                    29% OFF
+                  </span>
+<span class="text-outline font-label-sm text-label-sm">Margin: 52%</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-error-container text-error font-label-md text-label-md font-semibold w-fit">
+<span class="w-2 h-2 rounded-full bg-error"></span> 0 units (Out of Stock)
+                </span>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-error mt-0.5">
+<span class="material-symbols-outlined text-[13px]">warning</span> Restock in queue
+                </div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">5 Variants</span>
+<span class="font-label-sm text-label-sm text-outline truncate max-w-[140px]">Sizes: S, M, L, XL, XXL</span>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold shadow-xs">
+<span class="material-symbols-outlined text-[13px]">bolt</span> Best Seller
+              </span>
+</td>
+<td class="px-space-md py-space-md text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-space-md py-space-md text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Quick Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Duplicate SKU">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<a class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" href="#" title="View on Storefront">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="p-1.5 rounded-lg hover:bg-error-container hover:text-error transition-colors" title="Delete Product">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 8: Dettol Liquid Handwash Refill -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-space-md py-space-md text-center">
+<input class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-lg bg-surface-container shrink-0 overflow-hidden shadow-inner flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Packaged goods commercial product photography of Dettol Original Liquid Handwash pouch refill 1500ml with green signature cross emblem and pour spout on crisp white studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9QvmeohsMIr8brwByf3msL1XOh_Y_5T1SS1tPTBGG18WxwJcQELt48XRXGHrq8dh5d-h6VfYMl9ZiSIclSSFy_F8qAZVysg6HDxCcC7joSk-FJ2XLIsyxX3JvPK6sFLF83jgGXlj5RECd97GAC7wSgCesrPS8Fq1z2GLCfu_tqh0RZaRkTaF_ahTh0rZRRiHg134mNBC5u81AivRd19tJlu8DXNIFZ0HO5N60fGzk"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Daily Essentials</span>
+<span class="text-outline font-label-sm text-label-sm">• Dettol</span>
+</div>
+<a class="font-title-md text-title-md text-on-surface hover:text-primary transition-colors line-clamp-1" href="#">
+                    Dettol Liquid Handwash Refill 1500ml Original
+                  </a>
+<div class="flex items-center gap-space-sm mt-1 text-outline font-label-sm text-label-sm">
+<span class="font-body-md-bold text-on-surface">#BM-ESS-150</span>
+<span>HSN: 340120</span>
+<span>GST: 18%</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-price-sm text-price-sm text-on-surface font-body-md-bold">₹299</span>
+<span class="line-through text-outline font-label-sm text-label-sm">₹375</span>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm font-semibold">
+                    20% OFF
+                  </span>
+<span class="text-outline font-label-sm text-label-sm">Margin: 21%</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md font-semibold w-fit">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 120 in stock
+                </span>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-outline mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">BLR-Hub: 120</span>
+</div>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">2 Variants</span>
+<span class="font-label-sm text-label-sm text-outline truncate max-w-[140px]">Original, Skincare</span>
+</div>
+</td>
+<td class="px-space-md py-space-md">
+<span class="text-outline font-label-sm text-label-sm">—</span>
+</td>
+<td class="px-space-md py-space-md text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-space-md py-space-md text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Quick Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" title="Duplicate SKU">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<a class="p-1.5 rounded-lg hover:bg-surface-container-high hover:text-primary transition-colors" href="#" title="View on Storefront">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="p-1.5 rounded-lg hover:bg-error-container hover:text-error transition-colors" title="Delete Product">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Bottom Pagination and SKU Count Status -->
+<div class="flex flex-col sm:flex-row items-center justify-between px-space-xl py-space-md bg-surface-container-lowest border-t-0 gap-space-md">
+<div class="flex items-center gap-space-lg">
+<span class="font-body-md text-body-md text-on-surface-variant">
+          Showing <span class="font-body-md-bold text-on-surface">1–8</span> of <span class="font-body-md-bold text-on-surface">648</span> products
+        </span>
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-outline">
+<span>Rows per page:</span>
+<select class="bg-surface-container-low px-2 py-1 rounded text-on-surface font-body-md-bold focus:outline-none cursor-pointer">
+<option selected="">8</option>
+<option>15</option>
+<option>50</option>
+<option>100</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="p-2 rounded-lg bg-surface-container-low text-outline cursor-not-allowed opacity-50 flex items-center justify-center" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-body-md-bold text-body-md flex items-center justify-center shadow-xs">
+          1
+        </button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface font-body-md text-body-md flex items-center justify-center transition-colors">
+          2
+        </button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface font-body-md text-body-md flex items-center justify-center transition-colors">
+          3
+        </button>
+<span class="px-1 text-outline font-body-md text-body-md">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-container-high text-on-surface font-body-md text-body-md flex items-center justify-center transition-colors">
+          81
+        </button>
+<button class="p-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple client-side micro-interaction to handle select all checkbox toggle state
+  const selectAll = document.getElementById('selectAllCheckbox');
+  const countLabel = document.getElementById('selectionCount');
+  
+  if (selectAll && countLabel) {
+    selectAll.addEventListener('change', function(e) {
+      const isChecked = e.target.checked;
+      const checkboxes = document.querySelectorAll('tbody input[type="checkbox"]');
+      checkboxes.forEach(cb => cb.checked = isChecked);
+      countLabel.textContent = isChecked ? '8 products on this page selected' : '0 products selected';
+    });
+  }
+</script></main></div></body></html>

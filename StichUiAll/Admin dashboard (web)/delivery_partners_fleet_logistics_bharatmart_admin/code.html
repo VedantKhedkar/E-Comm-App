@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"inverse-surface":"#303030","tertiary-fixed-dim":"#82db7e","tertiary-fixed":"#9df898","outline-variant":"#c2c6d6","on-error-container":"#93000a","on-secondary-fixed":"#2b1700","on-primary-container":"#fefcff","primary-fixed":"#d9e2ff","on-primary-fixed-variant":"#004299","surface-tint":"#0059c8","secondary-fixed":"#ffddba","on-background":"#1b1c1c","background":"#fcf9f8","on-tertiary-fixed":"#002204","outline":"#727786","primary":"#0056c3","error-container":"#ffdad6","surface-bright":"#fcf9f8","on-tertiary-fixed-variant":"#005312","surface-container-high":"#eae7e7","on-error":"#ffffff","inverse-on-surface":"#f3f0ef","tertiary":"#0b6b1d","error":"#ba1a1a","on-secondary-container":"#653c00","secondary-fixed-dim":"#ffb866","surface-container":"#f0eded","tertiary-container":"#2e8534","primary-fixed-dim":"#afc6ff","surface-container-lowest":"#ffffff","surface-dim":"#dcd9d9","on-primary-fixed":"#001944","surface-container-low":"#f6f3f2","surface-container-highest":"#e5e2e1","on-primary":"#ffffff","on-tertiary":"#ffffff","on-secondary":"#ffffff","on-surface-variant":"#424754","inverse-primary":"#afc6ff","on-surface":"#1b1c1c","secondary":"#875200","on-tertiary-container":"#f7fff1","secondary-container":"#fd9e00","surface":"#fcf9f8","primary-container":"#1f6feb","on-secondary-fixed-variant":"#673d00","surface-variant":"#e5e2e1"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter":"1rem","space-xs":"0.25rem","space-lg":"1rem","space-xl":"1.5rem","space-md":"0.75rem","space-2xl":"2rem","space-sm":"0.5rem","margin-desktop":"2rem","gutter-desktop":"1.5rem","margin":"1rem"},fontFamily:{"body-lg-bold":["Inter"],"headline-md-mobile":["Inter"],"body-md":["Inter"],"body-md-bold":["Inter"],"price-lg":["Inter"],"display":["Inter"],"body-lg":["Inter"],"headline-lg":["Inter"],"label-sm":["Inter"],"price-md":["Inter"],"headline-lg-mobile":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"price-sm":["Inter"],"title-md":["Inter"]},fontSize:{"body-lg-bold":["16px",{lineHeight:"24px",fontWeight:"700"}],"headline-md-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-md-bold":["14px",{lineHeight:"20px",fontWeight:"700"}],"price-lg":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"800"}],"display":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"600"}],"price-md":["20px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"800"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"500"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"700"}],"price-sm":["16px",{lineHeight:"20px",fontWeight:"700"}],"title-md":["16px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col min-h-0 flex-1"><div class="h-16 px-space-xl flex items-center gap-space-md border-b-0 shrink-0"><img alt="BharatMart Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBbOntnsfoNneRH4DZNYGLDo6XK8PvDSFAwBCOn6KM240Z_bsIAhD3zh9ctqpDNcdlqosC-9IAdF7K4mq5WBsGHOADkxQmnw2CTTgmhPVMnM_pIZ7c1Vp8Vgb6WvhDSphz8TgaF9M98r0ELI3rqY7hX23s8PE_uTdnrcOt1GdlGoOMxQ5yE5c8dKpxA5JmIWicFCD7lb4ouT_f_qN7BFTJU9AIkY72OM2vU4OuAv46k"/><div class="flex flex-col"><span class="font-title-md text-title-md text-primary tracking-tight">BharatMart Admin</span><span class="font-label-sm text-label-sm text-outline">E-Commerce Console</span></div></div><div class="overflow-y-auto flex-1 px-space-md py-space-sm"><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-body-md-bold"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="homepage-banners" href="#">Homepage &amp; Banners</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="categories" href="#">Categories</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="products" href="#">Products</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="inventory-stock" href="#">Inventory &amp; Stock</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="orders" href="#">Orders &amp; Returns</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="customers" href="#">Customers &amp; Accounts</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="delivery-partners" href="#">Delivery Partners &amp; Logistics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="promotions-coupons" href="#">Promotions &amp; Coupons</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="payments-settlements" href="#">Payments &amp; Settlements</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="reports-analytics" href="#">Reports &amp; Analytics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="customer-reviews" href="#">Customer Reviews</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="support-tickets" href="#">Support Tickets</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="notifications-alerts" href="#">Notifications &amp; Alerts</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="content-pages" href="#">Content Pages</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="store-settings" href="#">Store Settings</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="staff-roles" href="#">Staff &amp; Roles</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="audit-logs" href="#">Audit Logs</a></nav></div></div><div class="p-space-md bg-surface-container-low mt-auto shrink-0 flex flex-col gap-space-sm"><div class="flex items-center justify-between text-outline px-space-xs"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm">v2.4.0 • Live</span></div><span class="font-label-sm text-label-sm">BLR-01</span></div><a class="flex items-center justify-center gap-space-sm w-full py-space-sm px-space-md rounded-lg bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-label-md text-label-md">Logout Session</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-container/10 text-tertiary"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm">Store Live - Bengaluru Hub</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full h-10 pl-10 pr-12 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md border-0 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search orders, products, PIN codes, customer phone..." type="text"/><div class="absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none"><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-outline font-label-sm text-label-sm">⌘K</kbd></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center px-space-sm py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm font-semibold"><span class="text-primary font-bold mr-1">₹</span>INR</div><a class="p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="documentation" href="#"><span class="material-symbols-outlined text-[20px]">help</span></a><a class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifications-alerts" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-on-error font-label-sm text-[10px]">3</span></a><div class="flex items-center gap-space-md pl-space-sm"><div class="flex flex-col text-right"><span class="font-title-md text-title-md text-on-surface leading-tight">Rajesh Sharma</span><span class="font-label-sm text-label-sm text-outline">Hub Operations Admin</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaL5eyhTcykpRqAzC7YV4vBZ-HyGmzGvLSlVOOEeesOd4lM9DV-gRQI8bdg6m_lrjbS7TvAwCbZcHEpmzTkjq4_g3G1UfcYIZLuG2Z0L8i130QPXdoMuaTowshwcBHq0GpI_sndOblmTW-zkUS4g3HqnuYKv-pxQgFEHCp-JP76zunCxq_kwczFTqF5BRyNvxqXlg8hlNI1b4MqMOrR8Vnpg_azLkve7RvHtzZ4bmr"/></div></div></header><main class="relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full p-space-2xl space-y-space-2xl bg-surface">
+<!-- Breadcrumb & Top Bar Action Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-lg">
+<div class="flex flex-col space-y-space-xs">
+<nav class="flex items-center space-x-space-xs text-outline font-label-md text-label-md">
+<span class="hover:text-primary transition-colors cursor-pointer">Admin</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Delivery Partners</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-body-md-bold">Fleet Logistics &amp; PIN Zones</span>
+</nav>
+<div class="flex items-center gap-space-md">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Delivery Partners &amp; Logistics Fleet</h1>
+<span class="inline-flex items-center gap-1.5 px-space-md py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span>
+          Auto-Routing AI: Active
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Pan-India multi-carrier mesh, hyperlocal riders, and automated Pin-code rule engine.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-md">
+<button class="inline-flex items-center gap-space-sm px-space-lg py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition shadow-sm font-title-md text-title-md">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span>Upload PIN Matrix (CSV)</span>
+</button>
+<button class="inline-flex items-center gap-space-sm px-space-lg py-2.5 rounded-xl bg-primary text-on-primary hover:opacity-95 transition shadow-sm font-title-md text-title-md" id="open-partner-modal-btn">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add New Delivery Partner</span>
+</button>
+</div>
+</div>
+<!-- Fleet Telemetry KPIs Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-lg">
+<!-- KPI 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Integrated Couriers</span>
+<span class="p-2 rounded-lg bg-surface-container-low text-primary material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-price-lg text-price-lg text-on-surface">4</span>
+<span class="font-body-md text-body-md text-tertiary font-body-md-bold">Active Carriers</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Delhivery, BlueDart, Shadowfax, XpressBees</p>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Today's Consignments</span>
+<span class="p-2 rounded-lg bg-surface-container-low text-secondary material-symbols-outlined text-[20px]">package_2</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-price-lg text-price-lg text-on-surface">97</span>
+<span class="font-label-sm text-label-sm text-outline">/ 114 Ready</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 85%;"></div>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Avg Transit SLA</span>
+<span class="p-2 rounded-lg bg-surface-container-low text-primary-container text-[20px] material-symbols-outlined">schedule</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-price-lg text-price-lg text-on-surface">2.1</span>
+<span class="font-body-md text-body-md text-on-surface">Days</span>
+<span class="font-label-sm text-label-sm text-tertiary font-body-md-bold ml-auto">-0.4d vs Last Mo</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Metro avg: 18h | Tier-2: 2.8d</p>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">COD Remittance</span>
+<span class="p-2 rounded-lg bg-surface-container-low text-tertiary material-symbols-outlined text-[20px]">currency_rupee</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-price-lg text-price-lg text-on-surface">T+2</span>
+<span class="font-body-md text-body-md text-on-surface">Cycle</span>
+</div>
+<p class="font-label-sm text-label-sm text-tertiary mt-1 font-body-md-bold">₹3,42,850 Settled Yesterday</p>
+</div>
+</div>
+<!-- KPI 5 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Delivery Success</span>
+<span class="p-2 rounded-lg bg-surface-container-low text-tertiary-container material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-2">
+<span class="font-price-lg text-price-lg text-tertiary">94.7%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">RTO: 5.3%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 94.7%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Integrated Carrier Management Cards (Top Grid) -->
+<div class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">hub</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Integrated Logistics Providers &amp; Dedicated Hub Fleet</h2>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-label-sm text-outline">Priority logic: Lowest SLA &gt; Cost efficiency &gt; Pincode coverage</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-lg">
+<!-- Card 1: Delhivery -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-lg relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center font-price-sm text-price-sm text-primary">
+              DLV
+            </div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-title-md text-title-md text-on-surface">Delhivery</h3>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">Priority 1</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline">Surface &amp; Air Express</p>
+</div>
+</div>
+<!-- Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="space-y-space-xs text-body-md font-body-md">
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Volume</span>
+<span class="font-body-md-bold text-on-surface">620 shipments/mo</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Avg Rate / 500g</span>
+<span class="font-body-md-bold text-on-surface">₹48 (Pan-India)</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">COD Remittance</span>
+<span class="font-body-md-bold text-on-surface">Direct NEFT (T+2)</span>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            Real-time Webhooks Active
+          </span>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+</div>
+<!-- Card 2: BlueDart -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-lg relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center font-price-sm text-price-sm text-error">
+              BD
+            </div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-title-md text-title-md text-on-surface">BlueDart</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">Priority 2</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline">High-Value Air Express</p>
+</div>
+</div>
+<!-- Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="space-y-space-xs text-body-md font-body-md">
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Routing Rule</span>
+<span class="font-body-md-bold text-on-surface">Cart Value &gt; ₹10,000</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">SLA</span>
+<span class="font-body-md-bold text-on-surface">Next-Day Metro 10:30 AM</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Avg Rate / 500g</span>
+<span class="font-body-md-bold text-on-surface">₹92 (Secured Air)</span>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            Carrier API Synchronized
+          </span>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Shadowfax -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-lg relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center font-price-sm text-price-sm text-secondary">
+              SFX
+            </div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-title-md text-title-md text-on-surface">Shadowfax</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm">Hyperlocal</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline">Intra-City Rapid Transit</p>
+</div>
+</div>
+<!-- Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="space-y-space-xs text-body-md font-body-md">
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Hub Coverage</span>
+<span class="font-body-md-bold text-on-surface">560001 - 560100 (BLR)</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Dispatch SLA</span>
+<span class="font-body-md-bold text-on-surface">2-Hour Same Day</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Avg Rate / Drop</span>
+<span class="font-body-md-bold text-on-surface">₹42 / 5km</span>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            Webhook Operational
+          </span>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+</div>
+<!-- Card 4: In-House Local Fleet -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-lg relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center font-price-sm text-price-sm text-tertiary">
+              BMF
+            </div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-title-md text-title-md text-on-surface">BharatMart Fleet</h3>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm">In-House</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline">Bengaluru Urban Hub</p>
+</div>
+</div>
+<!-- Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="space-y-space-xs text-body-md font-body-md">
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Rider Crew</span>
+<span class="font-body-md-bold text-on-surface">6 Dedicated EVs</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Duty Status</span>
+<span class="font-body-md-bold text-tertiary">4 On-duty • 2 Off</span>
+</div>
+<div class="flex justify-between py-1 bg-surface-container-low px-space-sm rounded-lg">
+<span class="text-on-surface-variant">Fulfillment Rate</span>
+<span class="font-body-md-bold text-on-surface">99.2% on-time</span>
+</div>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+            Telemetry GPS Active
+          </span>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition">
+<span class="material-symbols-outlined text-[18px]">two_wheeler</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Rider / Courier Assignment & Active Consignments Table -->
+<div class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+<!-- Header Controls -->
+<div class="p-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-lowest">
+<div class="flex items-center gap-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Live Consignment Dispatch &amp; AI Partner Routing</h2>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">97 Dispatches Pending / In-Transit</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Filter Tabs -->
+<div class="flex bg-surface-container-low p-1 rounded-xl">
+<button class="px-3 py-1 rounded-lg bg-surface-container-lowest text-primary font-body-md-bold text-body-md shadow-sm">All (97)</button>
+<button class="px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md">Hyperlocal (28)</button>
+<button class="px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md">Interstate (54)</button>
+<button class="px-3 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-body-md text-body-md">High-Value (15)</button>
+</div>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-xl bg-primary-container text-on-primary font-body-md-bold text-body-md hover:bg-primary transition shadow-sm">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+<span>Auto-Assign All via AI</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-outline font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-md px-space-lg">Order ID &amp; Item</th>
+<th class="py-space-md px-space-md">Destination &amp; PIN</th>
+<th class="py-space-md px-space-md">Weight / Type</th>
+<th class="py-space-md px-space-md">AI SLA Optimizer</th>
+<th class="py-space-md px-space-md">Assigned Courier</th>
+<th class="py-space-md px-space-md">AWB Tracking #</th>
+<th class="py-space-md px-space-md">Hub Source</th>
+<th class="py-space-md px-space-md">Dispatch Status</th>
+<th class="py-space-md px-space-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-md text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">#ORD-98342</span>
+<span class="font-label-sm text-label-sm text-outline">OnePlus 12R 5G (Cool Blue, 256GB)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">560034 • Koramangala</span>
+<span class="font-label-sm text-label-sm text-outline">Bengaluru, KA</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md">480g</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">High Value (₹39,999)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold bg-tertiary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                BlueDart Secure Air
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-error/10 text-error flex items-center justify-center font-bold text-[10px]">BD</span>
+<span class="font-body-md-bold text-on-surface">BlueDart Express</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-mono text-[13px] text-primary">
+              BLR-BD-8902341
+            </td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface-variant font-label-sm text-label-sm">BLR-Hub-01</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-tertiary-container/15 text-tertiary">
+                Manifested
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="px-space-md py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm transition font-title-md">
+                Print Label
+              </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">#ORD-98341</span>
+<span class="font-label-sm text-label-sm text-outline">Tata Sampann Organic Dal 2kg x 3</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">560001 • MG Road</span>
+<span class="font-label-sm text-label-sm text-outline">Bengaluru, KA</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md">6,200g</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Heavy Goods</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm font-semibold bg-primary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">near_me</span>
+                BM Local Fleet (EV)
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-tertiary/10 text-tertiary flex items-center justify-center font-bold text-[10px]">BM</span>
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">Rider Ramesh K.</span>
+<span class="text-[10px] text-outline">Van #KA-03-EM-8812</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md font-mono text-[13px] text-primary">
+              BM-INT-09142
+            </td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface-variant font-label-sm text-label-sm">BLR-Hub-01</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-surface-container-highest text-primary">
+                Out for Delivery
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="px-space-md py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm transition font-title-md">
+                Track Rider
+              </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">#ORD-98339</span>
+<span class="font-label-sm text-label-sm text-outline">Cotton Silk Kanjeevaram Saree</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">400050 • Bandra West</span>
+<span class="font-label-sm text-label-sm text-outline">Mumbai, MH</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md">650g</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Apparel</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm font-semibold bg-primary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+                Delhivery Standard Surface
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-primary/10 text-primary flex items-center justify-center font-bold text-[10px]">DL</span>
+<span class="font-body-md-bold text-on-surface">Delhivery Air</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-mono text-[13px] text-primary">
+              DLV-8829410492
+            </td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface-variant font-label-sm text-label-sm">BLR-Hub-01</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-secondary-fixed/50 text-secondary">
+                Awaiting Pickup
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="px-space-md py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm transition font-title-md">
+                Generate AWB
+              </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">#ORD-98335</span>
+<span class="font-label-sm text-label-sm text-outline">Borosil Glass Cookware Set (Fragile)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">110001 • Connaught Place</span>
+<span class="font-label-sm text-label-sm text-outline">New Delhi, DL</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md">2,400g</span>
+<span class="px-2 py-0.5 rounded bg-error/10 text-error font-label-sm text-label-sm">Fragile Glass</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold bg-tertiary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+                BlueDart Express Fragile
+              </span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-error/10 text-error flex items-center justify-center font-bold text-[10px]">BD</span>
+<span class="font-body-md-bold text-on-surface">BlueDart Express</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-mono text-[13px] text-primary">
+              BLR-BD-7719280
+            </td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface-variant font-label-sm text-label-sm">BLR-Hub-01</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-semibold bg-surface-container-highest text-on-surface-variant">
+                Hub Scanned
+              </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<button class="px-space-md py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm transition font-title-md">
+                Re-assign
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between font-label-md text-label-md text-on-surface-variant">
+<span>Showing 4 of 97 pending shipments</span>
+<div class="flex items-center space-x-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface">Previous</button>
+<span class="px-2 font-body-md-bold text-primary">Page 1 of 25</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface">Next</button>
+</div>
+</div>
+</div>
+<!-- PIN Code Serviceability & Zone Configuration Manager (Bottom Section) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left: PIN Code Lookup & Verification Tester (5 cols) -->
+<div class="lg:col-span-5 rounded-xl bg-surface-container-lowest p-space-xl shadow-sm flex flex-col space-y-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">pin_drop</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">PIN Serviceability Checker</h2>
+</div>
+<span class="text-label-sm text-outline">Real-Time Routing Engine</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Verify serviceable zones, COD thresholds, and carrier coverage across 19,000+ Indian postal codes.
+      </p>
+<!-- Search Input -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-12 pl-12 pr-28 rounded-xl bg-surface-container-low text-on-surface font-title-md text-title-md border-0 focus:outline-none focus:ring-2 focus:ring-primary" id="pincode-input" maxlength="6" placeholder="Enter 6-digit PIN code (e.g. 560001, 110001)" type="text" value="560001"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 px-space-md py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition" id="pincode-check-btn">
+          Test PIN
+        </button>
+</div>
+<!-- Result Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-low space-y-space-md" id="pincode-result">
+<div class="flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-on-surface font-body-md-bold">560001 • Bengaluru G.P.O.</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm">Metro Tier-1</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline mt-0.5">Karnataka, South Zone • Distance from BLR Hub: 4.8 km</p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[28px]">check_circle</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs font-body-md text-body-md">
+<div class="p-space-sm rounded-lg bg-surface-container-lowest">
+<span class="text-outline font-label-sm text-label-sm block">Guaranteed SLA</span>
+<span class="font-body-md-bold text-on-surface">Same-Day / Next-Day</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest">
+<span class="text-outline font-label-sm text-label-sm block">COD Facility</span>
+<span class="font-body-md-bold text-tertiary">Active (Max ₹25,000)</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest">
+<span class="text-outline font-label-sm text-label-sm block">Assigned Logistics</span>
+<span class="font-body-md-bold text-on-surface">In-House Fleet + SFX</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest">
+<span class="text-outline font-label-sm text-label-sm block">Base Delivery Fee</span>
+<span class="font-body-md-bold text-on-surface">₹49 (Free &gt; ₹499)</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-label-sm text-outline">Reverse Logistics (Returns): Supported</span>
+<span class="font-label-sm text-label-sm text-primary cursor-pointer hover:underline">Edit Zone Override</span>
+</div>
+</div>
+<!-- Quick Metrics Breakdown -->
+<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-outline">cloud_done</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md leading-tight">PIN Matrix Database v8.4</span>
+<span class="font-label-sm text-label-sm text-outline">Last synced 3 hours ago via India Post Nodal Database</span>
+</div>
+</div>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition">
+          Sync Now
+        </button>
+</div>
+</div>
+<!-- Right: Pan-India Zone Configuration Rules (7 cols) -->
+<div class="lg:col-span-7 rounded-xl bg-surface-container-lowest p-space-xl shadow-sm flex flex-col justify-between space-y-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">map</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Zone Rule Configuration &amp; Shipping Tariffs</h2>
+</div>
+<button class="inline-flex items-center gap-1 px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface text-label-md hover:bg-surface-container-highest transition">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Zone</span>
+</button>
+</div>
+<!-- Zone Rules Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-outline font-label-md text-label-md uppercase">
+<th class="py-space-sm px-space-md">Zone Tier</th>
+<th class="py-space-sm px-space-md">Serviceable PINs</th>
+<th class="py-space-sm px-space-md">Base Shipping</th>
+<th class="py-space-sm px-space-md">Payment Modes</th>
+<th class="py-space-sm px-space-md">Max COD Cap</th>
+<th class="py-space-sm px-space-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-md text-body-md">
+<!-- Zone 1 -->
+<tr class="hover:bg-surface-container-low/50 transition">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">Tier-1 Metro</span>
+<span class="font-label-sm text-label-sm text-outline">BLR, DEL, BOM, MAA, HYD, CCU</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-md-bold">1,840 PINs</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">₹49</span>
+<span class="font-label-sm text-label-sm text-tertiary">Free &gt; ₹499</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">Prepaid + COD</span>
+</td>
+<td class="py-space-md px-space-md font-body-md-bold">₹25,000</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Zone 2 -->
+<tr class="hover:bg-surface-container-low/50 transition">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">Tier-2 Towns &amp; Hubs</span>
+<span class="font-label-sm text-label-sm text-outline">Pune, Jaipur, Lucknow, Kochi, etc.</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-md-bold">4,210 PINs</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">₹79</span>
+<span class="font-label-sm text-label-sm text-tertiary">Free &gt; ₹999</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">Prepaid &amp; Selected COD</span>
+</td>
+<td class="py-space-md px-space-md font-body-md-bold">₹10,000</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Zone 3 -->
+<tr class="hover:bg-surface-container-low/50 transition">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">Remote / North-East &amp; J&amp;K</span>
+<span class="font-label-sm text-label-sm text-outline">Assam, Meghalaya, Ladakh, Island PINs</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-md-bold">980 PINs</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">₹149</span>
+<span class="font-label-sm text-label-sm text-outline">No free waiver</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Prepaid Only</span>
+</td>
+<td class="py-space-md px-space-md text-outline">Disabled</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+<!-- Zone 4 -->
+<tr class="hover:bg-surface-container-low/50 transition">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">Hyperlocal 2-Hour Express</span>
+<span class="font-label-sm text-label-sm text-outline">Bangalore Urban Core (PINs 560001-100)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md font-body-md-bold">68 PINs</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-on-surface">₹39</span>
+<span class="font-label-sm text-label-sm text-tertiary">Free &gt; ₹349</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">Instant UPI / COD</span>
+</td>
+<td class="py-space-md px-space-md font-body-md-bold">₹15,000</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-sm bg-surface-container-low p-space-md rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">warning</span>
+<span class="font-body-md text-body-md text-on-surface">Non-serviceable PIN codes trigger customer alert during checkout.</span>
+</div>
+<button class="font-body-md-bold text-body-md text-primary hover:underline shrink-0">
+          Export Rate Sheet (PDF)
+        </button>
+</div>
+</div>
+</div>
+<!-- Modal: Add Delivery Partner / Rate Card (Accessible via JS) -->
+<div class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-space-lg" id="add-partner-modal">
+<div class="bg-surface-container-lowest rounded-xl max-w-2xl w-full p-space-2xl shadow-2xl space-y-space-xl relative max-h-[921px] overflow-y-auto">
+<!-- Modal Header -->
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Integrate New Delivery Partner</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Configure logistics carrier API credentials, SLA priorities, and rate card per weight slab.</p>
+</div>
+<button class="p-2 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition" id="close-modal-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Form -->
+<form class="space-y-space-lg" onsubmit="event.preventDefault(); document.getElementById('add-partner-modal').classList.add('hidden');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Logistics Carrier Name</label>
+<input class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface border-0 focus:ring-2 focus:ring-primary font-body-md text-body-md" placeholder="e.g. XpressBees, Ecom Express, DTDC" required="" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Carrier GSTIN Number</label>
+<input class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface border-0 focus:ring-2 focus:ring-primary font-body-md text-body-md" placeholder="29ABCDE1234F1Z5" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Production API Key / Token</label>
+<input class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface border-0 focus:ring-2 focus:ring-primary font-body-md text-body-md" required="" type="password" value="********************************"/>
+</div>
+<div class="space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Webhook Tracking Callback URL</label>
+<input class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface border-0 focus:ring-2 focus:ring-primary font-body-md text-body-md" required="" type="url" value="https://api.bharatmart.in/webhooks/v1/shipments"/>
+</div>
+</div>
+<!-- Tariff Matrix -->
+<div class="space-y-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Base Rate Card Matrix (INR)</label>
+<div class="grid grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<span class="font-label-sm text-label-sm text-outline">Up to 500g</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-body-md-bold text-on-surface">₹</span>
+<input class="w-full h-10 pl-7 pr-3 rounded-lg bg-surface-container-lowest text-on-surface border-0 focus:ring-2 focus:ring-primary font-body-md-bold" type="number" value="44"/>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<span class="font-label-sm text-label-sm text-outline">Each Addl. 500g</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-body-md-bold text-on-surface">₹</span>
+<input class="w-full h-10 pl-7 pr-3 rounded-lg bg-surface-container-lowest text-on-surface border-0 focus:ring-2 focus:ring-primary font-body-md-bold" type="number" value="32"/>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<span class="font-label-sm text-label-sm text-outline">COD Remittance Fee</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-body-md-bold text-on-surface">₹</span>
+<input class="w-full h-10 pl-7 pr-3 rounded-lg bg-surface-container-lowest text-on-surface border-0 focus:ring-2 focus:ring-primary font-body-md-bold" type="number" value="28"/>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between">
+<div>
+<span class="font-title-md text-title-md text-on-surface block">Automated AWB Generation</span>
+<span class="font-label-sm text-label-sm text-outline">Trigger shipping label upon warehouse packing completion</span>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary accent-primary" type="checkbox"/>
+</div>
+<!-- Buttons -->
+<div class="flex items-center justify-end gap-space-md pt-space-sm">
+<button class="px-space-lg py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-title-md text-title-md" id="cancel-modal-btn" type="button">
+            Cancel
+          </button>
+<button class="px-space-xl py-2.5 rounded-xl bg-primary text-on-primary hover:bg-primary-container font-title-md text-title-md shadow-md" type="submit">
+            Save &amp; Test Connection
+          </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<script>
+  // Simple Interactive Handler for PIN code tester and Modal
+  const modal = document.getElementById('add-partner-modal');
+  const openBtn = document.getElementById('open-partner-modal-btn');
+  const closeBtn = document.getElementById('close-modal-btn');
+  const cancelBtn = document.getElementById('cancel-modal-btn');
+  const pinInput = document.getElementById('pincode-input');
+  const pinBtn = document.getElementById('pincode-check-btn');
+
+  if (openBtn && modal) {
+    openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+  }
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+  }
+  if (cancelBtn && modal) {
+    cancelBtn.addEventListener('click', () => modal.classList.add('hidden'));
+  }
+
+  // Pincode lookup dynamic simulator
+  if (pinBtn && pinInput) {
+    pinBtn.addEventListener('click', () => {
+      const code = pinInput.value.trim();
+      const resContainer = document.getElementById('pincode-result');
+      if (!resContainer) return;
+
+      if (code === '400001') {
+        resContainer.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-title-md text-title-md text-on-surface font-body-md-bold">400001 • Mumbai Fort</span>
+                <span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm">Metro Tier-1</span>
+              </div>
+              <p class="font-label-sm text-label-sm text-outline mt-0.5">Maharashtra, West Zone • Distance from BOM Hub: 6.2 km</p>
+            </div>
+            <span class="material-symbols-outlined text-tertiary text-[28px]">check_circle</span>
+          </div>
+          <div class="grid grid-cols-2 gap-space-sm pt-space-xs font-body-md text-body-md">
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest">
+              <span class="text-outline font-label-sm text-label-sm block">Guaranteed SLA</span>
+              <span class="font-body-md-bold text-on-surface">Next-Day Morning Air</span>
+            </div>
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest">
+              <span class="text-outline font-label-sm text-label-sm block">COD Facility</span>
+              <span class="font-body-md-bold text-tertiary">Active (Max ₹25,000)</span>
+            </div>
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest">
+              <span class="text-outline font-label-sm text-label-sm block">Primary Courier</span>
+              <span class="font-body-md-bold text-on-surface">BlueDart Express Air</span>
+            </div>
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest">
+              <span class="text-outline font-label-sm text-label-sm block">Base Delivery Fee</span>
+              <span class="font-body-md-bold text-on-surface">₹49 (Free &gt; ₹499)</span>
+            </div>
+          </div>
+        `;
+      } else if (code.length === 6) {
+        resContainer.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-title-md text-title-md text-on-surface font-body-md-bold">${code} • Serviceable Zone</span>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm">Tier-2 Regional</span>
+              </div>
+              <p class="font-label-sm text-label-sm text-outline mt-0.5">National Highway Network Active • Surface Transport</p>
+            </div>
+            <span class="material-symbols-outlined text-tertiary text-[28px]">check_circle</span>
+          </div>
+          <div class="grid grid-cols-2 gap-space-sm pt-space-xs font-body-md text-body-md">
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest">
+              <span class="text-outline font-label-sm text-label-sm block">Guaranteed SLA</span>
+              <span class="font-body-md-bold text-on-surface">2 - 3 Days Surface</span>
+            </div>
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest">
+              <span class="text-outline font-label-sm text-label-sm block">COD Facility</span>
+              <span class="font-body-md-bold text-tertiary">Active (Max ₹10,000)</span>
+            </div>
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest">
+              <span class="text-outline font-label-sm text-label-sm block">Primary Courier</span>
+              <span class="font-body-md-bold text-on-surface">Delhivery Logistics</span>
+            </div>
+            <div class="p-space-sm rounded-lg bg-surface-container-lowest">
+              <span class="text-outline font-label-sm text-label-sm block">Base Delivery Fee</span>
+              <span class="font-body-md-bold text-on-surface">₹79</span>
+            </div>
+          </div>
+        `;
+      }
+    });
+  }
+</script></main></div></body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'inverse-surface': '#213145', 'surface-container-low': '#eff4ff', 'on-secondary-fixed-variant': '#783200', 'primary-fixed': '#dde1ff', 'secondary': '#9d4300', 'error-container': '#ffdad6', 'on-surface': '#0b1c30', 'surface-container-lowest': '#ffffff', 'outline': '#757684', 'surface': '#f8f9ff', 'inverse-on-surface': '#eaf1ff', 'primary-fixed-dim': '#b8c4ff', 'surface-tint': '#3755c3', 'on-tertiary-container': '#3fd298', 'on-error-container': '#93000a', 'surface-container': '#e5eeff', 'secondary-container': '#fd761a', 'surface-container-highest': '#d3e4fe', 'background': '#f8f9ff', 'on-tertiary-fixed': '#002113', 'tertiary-fixed-dim': '#4edea3', 'on-tertiary': '#ffffff', 'inverse-primary': '#b8c4ff', 'secondary-fixed-dim': '#ffb690', 'on-primary-fixed-variant': '#173bab', 'primary-container': '#1e40af', 'tertiary-fixed': '#6ffbbe', 'surface-variant': '#d3e4fe', 'on-primary-fixed': '#001453', 'error': '#ba1a1a', 'surface-container-high': '#dce9ff', 'on-primary-container': '#a8b8ff', 'on-secondary-fixed': '#341100', 'surface-dim': '#cbdbf5', 'on-tertiary-fixed-variant': '#005236', 'on-surface-variant': '#444653', 'tertiary': '#003d27', 'tertiary-container': '#00563a', 'primary': '#00288e', 'on-error': '#ffffff', 'on-background': '#0b1c30', 'surface-bright': '#f8f9ff', 'on-primary': '#ffffff', 'on-secondary-container': '#5c2400', 'on-secondary': '#ffffff', 'secondary-fixed': '#ffdbca', 'outline-variant': '#c4c5d5' }, borderRadius: { DEFAULT: '0.25rem', lg: '0.5rem', xl: '0.75rem', full: '9999px' }, spacing: { 'space-lg': '1.5rem', 'space-xl': '2.5rem', 'gutter': '1rem', 'space-md': '1rem', 'margin': '1rem', 'gutter-desktop': '1.5rem', 'space-xs': '0.25rem', 'space-sm': '0.5rem', 'margin-desktop': '2.5rem' }, fontFamily: { 'display-lg': ['Inter'], 'headline-sm': ['Inter'], 'body-sm': ['Inter'], 'body-lg': ['Inter'], 'headline-lg-mobile': ['Inter'], 'headline-lg': ['Inter'], 'price-card': ['Inter'], 'headline-md': ['Inter'], 'body-md': ['Inter'], 'price-hero': ['Inter'], 'label-md': ['Inter'], 'label-lg': ['Inter'], 'label-xs': ['Inter'] }, fontSize: { 'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '700' }], 'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }], 'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }], 'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }], 'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }], 'price-card': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }], 'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }], 'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'price-hero': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }], 'label-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }] } } } };</script><style>@layer base { html, body { margin: 0; padding: 0; min-height: 100%; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center min-w-0"><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">My Orders</h1></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Search orders" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">search</span></button><button aria-label="Customer Support" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">help</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface px-gutter"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Search & Filter Bar -->
+<div class="flex items-center gap-space-sm pt-2">
+<div class="relative flex-1 flex items-center bg-surface-container-lowest rounded-xl shadow-sm px-3.5 h-12">
+<span class="material-symbols-outlined text-outline text-[22px] shrink-0 mr-2.5">search</span>
+<input aria-label="Search orders" class="w-full bg-transparent text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none" placeholder="Search by product or Order ID" type="search"/>
+</div>
+<button aria-label="Filter orders" class="w-12 h-12 flex items-center justify-center shrink-0 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm active:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">tune</span>
+</button>
+</div>
+<!-- Status Filter Chips (Horizontal Scrollable) -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-gutter px-gutter py-1">
+<button class="order-chip active whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-primary text-on-primary shadow-sm" type="button">
+      All (6)
+    </button>
+<button class="order-chip whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-surface-container-lowest text-on-surface shadow-sm" type="button">
+      Active (2)
+    </button>
+<button class="order-chip whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-surface-container-lowest text-on-surface shadow-sm" type="button">
+      Delivered (3)
+    </button>
+<button class="order-chip whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-surface-container-lowest text-on-surface shadow-sm" type="button">
+      Cancelled (1)
+    </button>
+<button class="order-chip whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md transition-all shrink-0 bg-surface-container-lowest text-on-surface-variant opacity-70 shadow-sm" type="button">
+      Returned (0)
+    </button>
+</div>
+<!-- Order List -->
+<div class="flex flex-col space-y-4">
+<!-- Card 1: Out for Delivery -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex flex-col space-y-3.5">
+<!-- Order Header Block -->
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<p class="font-label-xs text-label-xs text-outline tracking-wider uppercase">Order ID</p>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold truncate">#BLX-982410-IN</p>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Placed on 24 Oct 2024</span>
+</div>
+</div>
+<!-- Live Delivery Status Pill -->
+<div class="flex items-center gap-2 bg-secondary-fixed/50 px-3 py-2 rounded-lg">
+<span class="relative flex h-2.5 w-2.5 shrink-0">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md text-on-secondary-fixed-variant font-medium truncate">
+          Out for Delivery Today by 2:00 PM
+        </span>
+</div>
+<!-- Item Row -->
+<div class="flex items-center gap-3 pt-1">
+<div class="relative w-20 h-20 rounded-lg overflow-hidden bg-surface-container-low shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Luxury midnight blue Pure Katan Silk Banarasi saree neatly draped with intricate gold zari brocade motifs and fine royal borders on soft neutral retail surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvVdL8sVlUzvvNWvVxtCRomkvJiz1tgGwwV_XbiG28Yv9ispdESmjLkRw-t2nfGD9vrS7FTYMkP__5yzoWsVcH-RDl7M6lMVQmMRUtcNQAaIvetjwy3GjSj-VW465s-x_7hmi5xTu1QtQdLdshHCx2vwtSItoPko1hnc1BviSpL9JunrbE8bSV-cPLJGsKxJUd28jnkmA6eDar3SOfSO-RnGEMZ9OVZS9-ZKovtp-m"/>
+<div class="absolute bottom-1 right-1 bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-xs text-label-xs px-1.5 py-0.5 rounded">
+            +1 more
+          </div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface font-semibold truncate">
+            Pure Katan Silk Banarasi Saree
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Midnight Blue • Standard Saree Length
+          </p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-price-card text-price-card text-on-surface">₹31,499</span>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-semibold">COD</span>
+</div>
+</div>
+</div>
+<!-- Actions (44px min height for accessibility) -->
+<div class="grid grid-cols-2 gap-2.5 pt-2">
+<button class="h-11 flex items-center justify-center gap-1.5 rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg font-semibold active:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+          Order Details
+        </button>
+<button class="h-11 flex items-center justify-center gap-1.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-sm active:opacity-90 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+          Track Order
+        </button>
+</div>
+</article>
+<!-- Card 2: Atelier Preparation / Confirmed -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex flex-col space-y-3.5">
+<!-- Order Header Block -->
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<p class="font-label-xs text-label-xs text-outline tracking-wider uppercase">Order ID</p>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold truncate">#BLX-978120-IN</p>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Placed on 22 Oct 2024</span>
+</div>
+</div>
+<!-- Status Badge -->
+<div class="flex items-center gap-2 bg-primary-fixed/40 px-3 py-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0">palette</span>
+<span class="font-label-md text-label-md text-on-primary-fixed-variant font-medium truncate">
+          Preparing in Atelier (Dispatches Tomorrow)
+        </span>
+</div>
+<!-- Item Row -->
+<div class="flex items-center gap-3 pt-1">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-low shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Handwoven sage green Chanderi Silk festive kurta set with subtle zari borders and embroidered neckline displayed on a bespoke mannequin in a modern boutique" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALIYc4aQnFfQWN-fHwjL9fCllXHJNtztUBwmDh3WIORZQcUvKwBNaHY1vMc5A48MKbaHq8NLk0qwnRClfxo7QOoFyyvI6hPBwaxkQzziCeeVKgQzGZANaGtKecWZ6bJMX85La5FCzpA58s7uIHk36D6nVEpEV0qHzYeKetxco9R1UXnCuLeJB0Za2thEsPorizRGDpzgciYXRpQ88HFPhNSv3qB5cU2V9dvhZ2Izwv"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface font-semibold truncate">
+            Handwoven Chanderi Silk Festive Kurta Set
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Sage Green • Size L (40)
+          </p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-price-card text-price-card text-on-surface">₹6,299</span>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-semibold">UPI Paid</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="grid grid-cols-2 gap-2.5 pt-2">
+<button class="h-11 flex items-center justify-center gap-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-lg text-label-lg font-medium active:bg-surface-container-high transition-colors" type="button">
+          Cancel Items
+        </button>
+<button class="h-11 flex items-center justify-center gap-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-lg text-label-lg font-semibold active:bg-surface-dim transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">timeline</span>
+          Track Status
+        </button>
+</div>
+</article>
+<!-- Card 3: Delivered -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex flex-col space-y-3.5">
+<!-- Order Header Block -->
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<p class="font-label-xs text-label-xs text-outline tracking-wider uppercase">Order ID</p>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold truncate">#BLX-890214-IN</p>
+</div>
+<div class="text-right shrink-0">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Delivered on 12 Oct 2024</span>
+</div>
+</div>
+<!-- Status Badge -->
+<div class="flex items-center gap-2 bg-tertiary-fixed/30 px-3 py-2 rounded-lg">
+<span class="material-symbols-outlined text-tertiary text-[18px] shrink-0">check_circle</span>
+<span class="font-label-md text-label-md text-on-tertiary-fixed-variant font-medium">
+          Delivered Successfully
+        </span>
+</div>
+<!-- Item Row -->
+<div class="flex items-center gap-3 pt-1">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container-low shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Exquisite Pure Katan Silk Banarasi Saree in vivid Crimson Red with gold floral koniya zari motifs draped elegantly against an opulent warm marble background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe6tkvKwQPuqNN6mDeDkjK0HsZimwcdM5oq40RCcCxdktNTcg9_NEVG5maC4tJ9P4rgaBc1HjsahnCkxjjv1TPhjlPCGuQ4wLITlBd0aZgWyJOExTIXVr7R_dJ6Ra4S8gDpdHg0biOUKQuhVa9yuiERHUPYRScuOTmbI8vnoBYec-__brNK6IBBJgUZg91NoTV1auRS_WuGylJ9awBpJH27AJZbFDF-G3Dj8CgxtlJ"/>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-label-lg text-label-lg text-on-surface font-semibold truncate">
+            Pure Katan Silk Banarasi Saree
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Crimson Red • Saree with Unstitched Blouse
+          </p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-price-card text-price-card text-on-surface">₹19,999</span>
+<span class="font-label-xs text-label-xs text-on-tertiary-container font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">verified</span> Pre-inspected
+            </span>
+</div>
+</div>
+</div>
+<!-- Delight Touch: Rating Prompt Micro-Component -->
+<div class="flex items-center justify-between bg-surface-container-low/70 px-3.5 py-2.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-on-surface-variant">How did you like this piece?</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Rate &amp; Review</span>
+</div>
+<div class="flex items-center gap-1 text-secondary-container" id="rating-stars">
+<button aria-label="Rate 1 star" class="p-1 active:scale-125 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</button>
+<button aria-label="Rate 2 stars" class="p-1 active:scale-125 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</button>
+<button aria-label="Rate 3 stars" class="p-1 active:scale-125 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</button>
+<button aria-label="Rate 4 stars" class="p-1 active:scale-125 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</button>
+<button aria-label="Rate 5 stars" class="p-1 active:scale-125 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">star</span>
+</button>
+</div>
+</div>
+<!-- Return/Exchange Action -->
+<div class="pt-1">
+<button class="w-full h-11 flex items-center justify-center gap-2 rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg font-semibold active:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">published_with_changes</span>
+          Return / Exchange (Valid till 19 Oct)
+        </button>
+</div>
+</article>
+</div>
+</div>
+<script>
+  (function() {
+    // Interactive filter chip switching
+    const chips = document.querySelectorAll('.order-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface');
+        });
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+        chip.classList.add('bg-primary', 'text-on-primary');
+      });
+    });
+
+    // Rating star tap micro-interaction
+    const starBtns = document.querySelectorAll('#rating-stars button');
+    starBtns.forEach((btn, index) => {
+      btn.addEventListener('click', () => {
+        starBtns.forEach((b, i) => {
+          const icon = b.querySelector('.material-symbols-outlined');
+          if (i <= index) {
+            icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            icon.style.fontVariationSettings = "'FILL' 0";
+          }
+        });
+      });
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-xs text-label-xs mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="categories" href="#"><span class="material-symbols-outlined text-[22px]">category</span><span class="font-label-xs text-label-xs mt-0.5">Categories</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="font-label-xs text-label-xs mt-0.5">Wishlist</span></a><a class="relative flex flex-col items-center justify-center min-w-[56px] h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="cart" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-0.5 right-2 min-w-[16px] h-4 px-1 rounded-full bg-secondary text-on-secondary font-label-xs text-label-xs flex items-center justify-center leading-none">2</span><span class="font-label-xs text-label-xs mt-0.5">Cart</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-11 transition-colors text-primary font-bold" data-path="my-orders" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-xs text-label-xs mt-0.5">Orders</span></a></div></nav></body></html>

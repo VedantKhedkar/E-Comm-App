@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_partner_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#b8c4ff", "tertiary-fixed": "#6ffbbe", "surface-container": "#e5eeff", "on-secondary-container": "#5c2400", "on-tertiary": "#ffffff", "on-error": "#ffffff", "secondary-fixed": "#ffdbca", "on-surface": "#0b1c30", "surface-dim": "#cbdbf5", "tertiary-fixed-dim": "#4edea3", "surface-bright": "#f8f9ff", "inverse-surface": "#213145", "surface-tint": "#3755c3", "on-primary-container": "#a8b8ff", "primary": "#00288e", "surface-container-high": "#dce9ff", "on-secondary-fixed": "#341100", "background": "#f8f9ff", "outline-variant": "#c4c5d5", "surface-container-low": "#eff4ff", "on-background": "#0b1c30", "on-secondary-fixed-variant": "#783200", "on-tertiary-fixed": "#002113", "error-container": "#ffdad6", "inverse-primary": "#b8c4ff", "on-surface-variant": "#444653", "primary-container": "#1e40af", "surface-variant": "#d3e4fe", "on-tertiary-container": "#3fd298", "tertiary": "#003d27", "inverse-on-surface": "#eaf1ff", "on-error-container": "#93000a", "surface": "#f8f9ff", "on-tertiary-fixed-variant": "#005236", "tertiary-container": "#00563a", "primary-fixed": "#dde1ff", "secondary": "#9d4300", "surface-container-highest": "#d3e4fe", "secondary-container": "#fd761a", "on-primary-fixed-variant": "#173bab", "on-secondary": "#ffffff", "secondary-fixed-dim": "#ffb690", "outline": "#757684", "error": "#ba1a1a", "on-primary-fixed": "#001453", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin": "1rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "space-md": "1rem", "gutter-desktop": "1.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "price-hero": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "price-card": ["Inter"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"], "label-xs": ["Inter"] }, "fontSize": { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "price-card": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">local_shipping</span></div><div><div class="flex items-center gap-space-xs"><span class="font-label-lg text-label-lg text-primary leading-none">Bharat Luxe</span><span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary text-[9px] font-bold uppercase tracking-wider">Partner</span></div><h1 class="font-label-md text-label-md text-on-surface-variant font-medium leading-tight">Partner Profile</h1></div></div><div class="flex items-center gap-space-xs"><button aria-label="Toggle Duty Status" class="min-h-[44px] px-2.5 py-1 rounded-full bg-surface-container-high flex items-center gap-1.5 transition-colors" type="button"><span class="w-2.5 h-2.5 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-md text-label-md text-on-surface font-semibold">On-Duty</span></button><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low transition-colors relative" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary-container"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Profile & Credential Identity Hero -->
+<div class="px-margin pt-space-sm pb-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<!-- Ambient Decorative Backdrop Glow -->
+<div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-primary-fixed/40 blur-2xl pointer-events-none"></div>
+<div class="flex items-start gap-space-md relative z-10">
+<!-- Driver Avatar with Electric Fleet Ring -->
+<div class="relative shrink-0">
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-md bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Warm and respectful portrait of an Indian male delivery specialist in his mid-30s wearing a crisp navy-blue luxury delivery uniform polo, polite smile, confident expression, outdoor warm daylight setting in front of modern Mumbai architecture, photorealistic documentary style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzUzhG7ZXpATKX2n7klMs8oz_hqoIx0xHQQrKe7U2Dt5o6c4gm8URpCbLcoPXKK-_MWb4UtWW7AIJjBTNTOHv0iYjV_fD-Dq2oaEnSEsITHgcEAPB_sgj9J_3xcF8BfQUEgP5yyHJ1I3E_ZJdy0qM3q8-TWuGqr1pnVioTiBrGoB6jrkYb-ZlVdCu3m-KKxMI0Mhr5GpJnm4THTTdAgqUWSMXTUE4nUXXtLlFegxPY"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary flex items-center justify-center shadow-sm" title="Active Fleet Tier">
+<span class="material-symbols-outlined text-[14px]">electric_scooter</span>
+</div>
+</div>
+<!-- Name & Rank -->
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Ramesh Verma</h2>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant font-medium mt-0.5">Senior Fleet Partner • Level 4</p>
+<div class="inline-flex items-center gap-1 px-2 py-0.5 mt-1.5 rounded-full bg-surface-container text-primary font-label-xs text-label-xs tracking-wide">
+<span class="material-symbols-outlined text-[13px]">badge</span>
+<span>#BLX-DRV-4082</span>
+</div>
+</div>
+</div>
+<!-- Honor Badges -->
+<div class="grid grid-cols-2 gap-space-xs mt-space-md pt-space-sm">
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+<span class="font-label-xs text-label-xs text-on-surface leading-tight font-semibold">Luxe Certified Courier</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">bolt</span>
+<span class="font-label-xs text-label-xs text-on-surface leading-tight font-semibold">Electric Fleet Star</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Key Performance Metrics Strip -->
+<div class="px-margin mb-space-md">
+<div class="grid grid-cols-3 gap-space-xs bg-surface-container-lowest rounded-xl p-space-sm shadow-sm">
+<div class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-low/60 text-center">
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">4.92</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">1,240 Trips</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-low/60 text-center">
+<div class="flex items-center gap-0.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">98.8%</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">On-Time SLA</span>
+</div>
+<div class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-low/60 text-center">
+<div class="flex items-center gap-0.5 text-tertiary-container">
+<span class="material-symbols-outlined text-[16px]">format_image_left</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">100%</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Zero Damage</span>
+</div>
+</div>
+</div>
+<!-- Vehicle & Hub Allocation Card -->
+<div class="px-margin mb-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">two_wheeler</span>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold">Assigned Fleet & Hub</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs">Active Asset</span>
+</div>
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">electric_bolt</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Ather 450X EV (Gen 3)</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Reg: MH-02-EE-4829 • Commercial</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs px-2 py-1 rounded bg-surface-container text-primary font-semibold shrink-0">Battery 94%</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">warehouse</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Mumbai Central Hub (BKC Zone)</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Bandra Kurla Complex Dispatch Dock 4</p>
+</div>
+</div>
+<button aria-label="Locate hub" class="w-8 h-8 rounded-full flex items-center justify-center text-primary hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Mandatory KYC & Compliance Audit -->
+<div class="px-margin mb-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">assignment_turned_in</span>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold">KYC & Compliance Status</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-xs text-label-xs">100% Compliant</span>
+</div>
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between py-2 px-2.5 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">fingerprint</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-medium">Aadhaar Card UIDAI</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Biometric Linked (UID: •••• 9210)</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary-container font-semibold flex items-center gap-0.5">
+            Verified
+            <span class="material-symbols-outlined text-[14px]">check_circle</span>
+</span>
+</div>
+<div class="flex items-center justify-between py-2 px-2.5 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">drive_eta</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-medium">Commercial Driving License</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Transport Class • Valid till Nov 2028</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary-container font-semibold flex items-center gap-0.5">
+            Active
+            <span class="material-symbols-outlined text-[14px]">check_circle</span>
+</span>
+</div>
+<div class="flex items-center justify-between py-2 px-2.5 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">policy</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-medium">Police Background Verification</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Mumbai Police CID • Oct 2024</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary-container font-semibold flex items-center gap-0.5">
+            Cleared
+            <span class="material-symbols-outlined text-[14px]">check_circle</span>
+</span>
+</div>
+<div class="flex items-center justify-between py-2 px-2.5 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">health_and_safety</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-medium">Transit & Medical Insurance</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">ICICI Lombard Policy #BLX-88219</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-primary font-semibold">₹5,00,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Operations & Partner Preferences -->
+<div class="px-margin mb-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center gap-1.5 mb-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold">Operational Preferences</h3>
+</div>
+<div class="space-y-space-xs">
+<!-- Payout Bank -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">account_balance</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Payout Account</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">HDFC Bank •••• 4821 (Primary)</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-primary font-bold">Weekly UPI</span>
+</div>
+<!-- Navigation Tool -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">map</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Default GPS Route Engine</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Google Maps (External Default)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</div>
+<!-- Language Preference -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">translate</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Voice & UI Language</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">English (UK / India) / मराठी</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-surface-container text-on-surface font-medium">Bilingual</span>
+</div>
+<!-- Order Alert Volume -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">notifications_active</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Dispatch Alert Chime</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">High Traffic Loud Tone</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-secondary font-bold">100% Volume</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Safety & Emergency Quick Actions -->
+<div class="px-margin mb-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-[20px]">e911_emergency</span>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold">Safety & Control Room</h3>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Direct Access</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<a class="flex flex-col items-center justify-center p-3 rounded-lg bg-error-container text-on-error-container text-center transition-transform active:scale-[0.98]" href="tel:+919820011223">
+<span class="material-symbols-outlined text-[24px]">sos</span>
+<span class="font-label-md text-label-md font-bold mt-1">Fleet Manager SOS</span>
+<span class="font-label-xs text-label-xs opacity-90 mt-0.5">+91 98200 11223</span>
+</a>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container-high text-on-surface text-center transition-transform active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-primary text-[24px]">headset_mic</span>
+<span class="font-label-md text-label-md font-bold mt-1">Partner Support</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">24×7 Central Dispatch</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Duty & Session Termination Action -->
+<div class="px-margin">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<button class="w-full min-h-[48px] px-space-md rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-[0.99]" id="duty-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">power_settings_new</span>
+<span id="duty-btn-label">Go Off-Duty</span>
+</button>
+<button class="w-full min-h-[44px] px-space-md rounded-lg bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 transition-colors hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Secure Sign Out (#BLX-DRV-4082)</span>
+</button>
+</div>
+<!-- App Revision Footnote -->
+<div class="text-center mt-space-md">
+<p class="font-label-xs text-label-xs text-on-surface-variant/80">Bharat Luxe Partner App v4.12.8 (Build 9024)</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant/60 mt-0.5">Secured by Bharat Luxe Trust Grid • Mumbai BKC Fleet</p>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Keep Profile tab visually active in shell bottom bar
+    const profileLink = document.querySelector('nav a[data-path="partner-profile"]');
+    if (profileLink) {
+      profileLink.classList.remove('text-on-surface-variant');
+      profileLink.classList.add('text-primary-container', 'font-semibold');
+      const icon = profileLink.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    }
+
+    // Interactive Duty Status Simulation
+    const dutyBtn = document.getElementById('duty-toggle-btn');
+    const dutyLabel = document.getElementById('duty-btn-label');
+    const headerDutyBtn = document.querySelector('header button[aria-label="Toggle Duty Status"]');
+
+    if (dutyBtn) {
+      dutyBtn.addEventListener('click', function() {
+        const isOffDuty = dutyLabel.textContent.includes('Off-Duty');
+        if (isOffDuty) {
+          dutyLabel.textContent = 'Go On-Duty';
+          dutyBtn.classList.remove('bg-secondary', 'text-on-secondary');
+          dutyBtn.classList.add('bg-tertiary-container', 'text-on-tertiary');
+          
+          if (headerDutyBtn) {
+            headerDutyBtn.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span><span class="font-label-md text-label-md text-on-surface-variant font-semibold">Off-Duty</span>';
+          }
+        } else {
+          dutyLabel.textContent = 'Go Off-Duty';
+          dutyBtn.classList.remove('bg-tertiary-container', 'text-on-tertiary');
+          dutyBtn.classList.add('bg-secondary', 'text-on-secondary');
+          
+          if (headerDutyBtn) {
+            headerDutyBtn.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-md text-label-md text-on-surface font-semibold">On-Duty</span>';
+          }
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="min-w-[64px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="deliveries" href="#"><span class="material-symbols-outlined text-[22px]">local_shipping</span><span class="font-label-xs text-label-xs">Deliveries</span></a><a class="min-w-[64px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="earnings" href="#"><span class="material-symbols-outlined text-[22px]">payments</span><span class="font-label-xs text-label-xs">Earnings</span></a><a class="min-w-[64px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" data-path="history" href="#"><span class="material-symbols-outlined text-[22px]">history</span><span class="font-label-xs text-label-xs">History</span></a><a aria-current="page" class="min-w-[64px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors text-primary-container font-semibold" data-path="partner-profile" href="#"><span class="material-symbols-outlined text-[22px]">badge</span><span class="font-label-xs text-label-xs">Profile</span></a></div></nav></body></html>

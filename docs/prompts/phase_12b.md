@@ -1,0 +1,46 @@
+PHASE 12B: SPEED FOUNDATION, RICH SEED DATA, AND DYNAMIC ADMIN OPERATIONS. Phase 12 is approved with gaps (Part A). Mobile UI stays frozen. Admin screens you convert must follow docs/design/admin-ui-standards.md. No online payments.
+
+PART 0: SPEED FOUNDATION (do first)
+0.1 Local PostgreSQL: the API must work with a local PostgreSQL (DATABASE_URL, DIRECT_URL, DATABASE_URL_TEST, DIRECT_URL_TEST already point to local databases bharat_dev and bharat_test; Neon strings are kept under other variable names). Write docs/dev/local-database.md (install, create databases, env, running migrations and seed, switching between local and Neon). Make sure everything is plain PostgreSQL.
+0.2 Test database: add db:test:reset that drops and recreates ONLY the database named in DATABASE_URL_TEST, and refuses to run unless that database name ends with _test. Add global test setup: reset, migrate, reference seed, demo seed once, then all API tests run against it. This is the ONLY allowed destructive DB command. Never run it against any other database. Report the full API suite timing before and after; the target is under 90 seconds.
+0.3 Scripts: pnpm verify (install, lint, API tests, admin and mobile unit tests, admin build, Android export, expo-doctor) and pnpm verify:e2e (Playwright). Document how to run a single test file.
+0.4 Write docs/PROJECT_RULES.md with the standing rules, verbatim from this list, and tell future prompts to follow it:
+  - Stack: Node v22.12.0 accepted; plain JavaScript ES modules, no TypeScript; Express, Prisma 6, Zod; Expo SDK 58 and Expo Router; Next.js 14 and Tailwind; Lucide icons; free open-source libraries only; no unnecessary dependencies.
+  - Security: secrets only from env files; never print or write secrets, tokens, hostnames, IP addresses or connection details in output, docs or reports; strict Zod validation with no mass assignment; the server computes every price, discount, tax and total; all money is integer paise; deny-by-default RBAC with module:action permission codes; every admin mutation writes an AuditLog entry; rate limit sensitive endpoints.
+  - Data: migrations only (never prisma db push); no destructive commands except db:test:reset on a *_test database; tests delete only rows they created; reference seed (safe for production) is separate from demo seed (dev and test only, refuses production).
+  - UI: mobile follows the Stitch designs; admin follows docs/design/admin-ui-standards.md; no text below 13px; plain language; no demo badge on connected screens.
+  - Honesty: never mark PASS unless the check was run; BLOCKED with the exact error otherwise.
+  - Reports: at most about 150 lines: summary, test counts and timings (full output only for failures), files changed grouped by area, specific remaining issues (never just "None"), short PASS/FAIL/BLOCKED list.
+0.5 Write docs/dev/module-template.md describing the standard pattern for a new module (schema, service, controller, routes, Zod validation, permissions, audit, tests, admin screen with v2 components, mobile service) and follow it.
+0.6 Service-level smoke tests: a script that runs EVERY function in apps/mobile/src/lib/api/services and apps/admin/src/lib/api/services against a real running test API using the real clients (no mocks), asserting no TypeError and the expected response shape. This exists because past bugs (wrong payload field names, missing client methods) passed unit tests with mocks.
+0.7 Mock-import guard: scripts/check-no-mock-imports.js fails if app code (outside tests) imports from the mock data directories of any module listed as CONNECTED. Create docs/static-data-status.md listing every module still on static data and which phase removes it; keep it updated; add the guard to pnpm verify.
+
+PART A: PHASE 12 FIXES
+1. Confirm Phase 12 changes exist as migration files in apps/api/prisma/migrations. If prisma db push was used, create a proper migration that reproduces the current schema from the last migration and verify it applies cleanly to an empty local database; document it.
+2. Add the missing tests: COD maximum order value, unserviceable pincode, coupon total usage limit race (parallel orders on the last allowed use: exactly one gets the coupon), editing a product price and title after ordering does not change the order, totals invariants across many random carts.
+3. List the exact coupon codes and count in the databases and confirm the Phase 08 set (BHARAT10, FESTIVE500, FIRSTORDER, SILK2000, ELEC50, DIWALI1000, VIPGOLD, SUMMERCOOL) and the Phase 11 set (WELCOME50, FESTIVE25, FREEDEL, HANDLOOM15, SPICE100, SUPER20, MEGA500) status. Keep ONE consistent set in the reference or demo seed; do not delete rows without asking me.
+4. Order numbers: keep the prefix and date but replace the visible sequence with a random-looking, unique suffix generated safely (collision-checked); do not leak daily volume.
+5. The Expo host auto-detection must apply only when __DEV__ is true; production uses EXPO_PUBLIC_API_URL.
+6. Connect flash sale or campaign controls if the UI has them, else state it has none.
+7. Run and report ALL checks that the Phase 12 report skipped.
+
+PART B: SEED DATA (replaces static data)
+Split seeding: db:seed (reference data, idempotent, production-safe: roles, permissions, tax slabs, delivery zones, store settings with COD and order rules, default content pages for policies and FAQ) and db:seed:demo (dev and test only; refuses production; deterministic using a fixed random seed). The demo seed creates a coherent dataset with real relationships: about 30 customers with addresses and varied join dates; the 42 products renamed to realistic, varied product names and descriptions across the existing categories (flag them in docs/placeholders.md as sample content to replace); about 80 orders over the last 60 days across all statuses and payment states with 1 to 4 line items, real GST amounts, order status history and stock movements consistent with current stock; coupon usages consistent with orders; staff and audit log entries. Invariants must hold (order totals, stock equals the sum of movements, usage counts). Add a script that verifies the invariants and run it in tests.
+
+PART C: ADMIN API AND SCREENS (admin permission modules, audit logs on every mutation)
+Convert each screen to Design System v2, connect it fully, remove its demo badge and its mock imports:
+1. Orders: list (search by order number, customer name or phone; filters status, payment, date range; pagination; sort), detail drawer with items, address, price breakdown, payment, status timeline, internal notes; status actions using the order state machine (confirm, pack, mark dispatched; assigning a delivery partner stays disabled with a clear tooltip until the delivery phase); cancel with reason (restock and coupon rollback through the same service the customer API uses); CSV export (formula-injection safe); printable packing slip and invoice view using the invoice JSON.
+2. Dashboard: real summary endpoint (today's sales, orders by status, new customers, low-stock count, 7-day revenue series, recent orders, low-stock list); remove all demo values.
+3. Customers: list with search and filters, detail (profile, addresses, order history, total spent), block and unblock (blocked users cannot log in or refresh; revoke sessions), CSV export. Derive any customer tier from total spent using thresholds in store settings, or remove tiers.
+4. Inventory: variant stock list with low-stock and out-of-stock filters and search, manual adjustments (set, inbound, write-off) that create StockMovement rows in one transaction with a reason, movement history, low-stock threshold in store settings, CSV export.
+5. Reports: sales by day, category, product and payment method, orders by status, inventory valuation, computed with database aggregates; date range and CSV export; remove all hardcoded numbers.
+Each module: Zod strict validation, pagination limits, deny-by-default permissions (orders, customers, inventory, reports), IDOR-safe, audit entries.
+
+PART D: TESTS (real output; timings reported)
+API tests for each endpoint set (filters, search, pagination, permission denial, audit entries, state transitions, cancel restock and coupon rollback, stock adjustments with movement consistency, block/unblock effect on login, report totals matching database aggregates). Playwright: one main flow per converted admin screen (a customer places an order through the API, it appears in admin Orders, the owner confirms, packs and dispatches it, status history shows, the dashboard counts change, an inventory adjustment appears in movement history, a blocked customer cannot log in), plus the responsive and standards checks (1920, 1440, 1280, 1024: no horizontal scroll, no text under 13px, button heights, no broken images, no cut-off columns, loading, empty and error states) on all converted screens. Run pnpm verify and pnpm verify:e2e and report results.
+
+PART E: DOCS
+docs/api/admin-orders.md, admin-customers.md, admin-inventory.md, admin-reports.md, .http request files, updates to PHASE_STATUS.md, docs/static-data-status.md, docs/admin-integration-status.md and docs/admin-ui-migration-status.md.
+
+REPORT AND STOP
+docs/reports/phase-12b.md following the report rules (about 150 lines). Show the report and STOP.

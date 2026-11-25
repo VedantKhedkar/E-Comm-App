@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BharatEcommerce Admin — Design Comparison Audit</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    }
+    .header-title h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .header-title p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    select {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 1700px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .screen-card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+      scroll-margin-top: 80px;
+    }
+    .screen-header {
+      padding: 16px 20px;
+      background-color: #273549;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .screen-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+    .screen-meta {
+      font-size: 12px;
+      color: #94a3b8;
+      background: #0f172a;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #334155;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 20px;
+      background-color: #0f172a;
+    }
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .col-header {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .col-stitch {
+      background-color: #1e3a8a;
+      color: #bfdbfe;
+    }
+    .col-built {
+      background-color: #064e3b;
+      color: #a7f3d0;
+    }
+    .image-wrapper {
+      border: 1px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #111827;
+      max-height: 850px;
+      overflow-y: auto;
+    }
+    .image-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: #64748b;
+      font-size: 13px;
+      border-top: 1px solid #334155;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title">
+      <h1>BharatEcommerce Admin Portal — Design Comparison Audit</h1>
+      <p>Side-by-side verification: Stitch reference (left) vs Built 1440px desktop implementation (right)</p>
+    </div>
+    <div class="quick-nav">
+      <label for="screenSelect" style="font-size: 13px; color: #cbd5e1;">Jump to Screen:</label>
+      <select id="screenSelect" onchange="document.getElementById(this.value).scrollIntoView({ behavior: 'smooth' })">
+        <option value="screen-01">01. Admin Login Authentication</option>
+        <option value="screen-02">02. Store Overview & Dashboard</option>
+        <option value="screen-03">03. Orders Fulfillment Management</option>
+        <option value="screen-04">04. Product Catalog Inventory</option>
+        <option value="screen-05">05. Create & Edit Product Form</option>
+        <option value="screen-06">06. Inventory Stock Management</option>
+        <option value="screen-07">07. Category Hierarchy & Taxonomy</option>
+        <option value="screen-08">08. Customers Management Directory</option>
+        <option value="screen-09">09. Delivery Partners & Fleet Logistics</option>
+        <option value="screen-10">10. Coupons & Promotions Management</option>
+        <option value="screen-11">11. Banner Management</option>
+        <option value="screen-12">12. Create & Edit Banner Form</option>
+        <option value="screen-13">13. Homepage Section Manager (CMS)</option>
+        <option value="screen-14">14. Payments & Financial Settlements</option>
+        <option value="screen-15">15. Reports & Analytics Hub</option>
+        <option value="screen-16">16. Customer Reviews Moderation</option>
+        <option value="screen-17">17. Support Tickets Inbox</option>
+        <option value="screen-18">18. Notification Alerts Composer</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 01. Login -->
+    <div class="screen-card" id="screen-01">
+      <div class="screen-header">
+        <span class="screen-title">01. Admin Login Authentication</span>
+        <span class="screen-meta">Route: /login | Ref: admin_login_bharatmart</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/admin_login_bharatmart/screen.png" alt="Stitch Reference - Admin Login" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>18_login.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./18_login.png" alt="Built - Admin Login" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02. Dashboard -->
+    <div class="screen-card" id="screen-02">
+      <div class="screen-header">
+        <span class="screen-title">02. Store Overview & Dashboard</span>
+        <span class="screen-meta">Route: /dashboard | Ref: admin_dashboard_bharatmart</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/admin_dashboard_bharatmart/screen.png" alt="Stitch Reference - Admin Dashboard" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>01_admin_dashboard_bharatmart.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./01_admin_dashboard_bharatmart.png" alt="Built - Admin Dashboard" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03. Orders -->
+    <div class="screen-card" id="screen-03">
+      <div class="screen-header">
+        <span class="screen-title">03. Orders Fulfillment Management</span>
+        <span class="screen-meta">Route: /orders | Ref: orders_fulfillment_management_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/orders_fulfillment_management_bharatmart_admin/screen.png" alt="Stitch Reference - Orders Fulfillment" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>02_orders_fulfillment_management.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./02_orders_fulfillment_management.png" alt="Built - Orders Fulfillment" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04. Products -->
+    <div class="screen-card" id="screen-04">
+      <div class="screen-header">
+        <span class="screen-title">04. Product Catalog Inventory</span>
+        <span class="screen-meta">Route: /products | Ref: product_catalog_inventory_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/product_catalog_inventory_bharatmart_admin/screen.png" alt="Stitch Reference - Product Catalog" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>03_product_catalog_inventory.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./03_product_catalog_inventory.png" alt="Built - Product Catalog" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05. Product Form -->
+    <div class="screen-card" id="screen-05">
+      <div class="screen-header">
+        <span class="screen-title">05. Create & Edit Product Form</span>
+        <span class="screen-meta">Route: /products/new | Ref: create_edit_product_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/create_edit_product_bharatmart_admin/screen.png" alt="Stitch Reference - Product Form" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>04_create_edit_product.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./04_create_edit_product.png" alt="Built - Product Form" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06. Inventory Stock -->
+    <div class="screen-card" id="screen-06">
+      <div class="screen-header">
+        <span class="screen-title">06. Inventory Stock Management</span>
+        <span class="screen-meta">Route: /inventory | Ref: inventory_stock_management_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/inventory_stock_management_bharatmart_admin/screen.png" alt="Stitch Reference - Inventory Stock" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>05_inventory_stock_management.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./05_inventory_stock_management.png" alt="Built - Inventory Stock" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07. Category Hierarchy -->
+    <div class="screen-card" id="screen-07">
+      <div class="screen-header">
+        <span class="screen-title">07. Category Hierarchy & Taxonomy</span>
+        <span class="screen-meta">Route: /categories | Ref: category_hierarchy_taxonomy_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/category_hierarchy_taxonomy_bharatmart_admin/screen.png" alt="Stitch Reference - Category Hierarchy" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>06_category_hierarchy_taxonomy.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./06_category_hierarchy_taxonomy.png" alt="Built - Category Hierarchy" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08. Customers -->
+    <div class="screen-card" id="screen-08">
+      <div class="screen-header">
+        <span class="screen-title">08. Customers Management Directory</span>
+        <span class="screen-meta">Route: /customers | Ref: customers_management_directory_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/customers_management_directory_bharatmart_admin/screen.png" alt="Stitch Reference - Customers Directory" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>07_customers_management_directory.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./07_customers_management_directory.png" alt="Built - Customers Directory" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 09. Delivery Partners -->
+    <div class="screen-card" id="screen-09">
+      <div class="screen-header">
+        <span class="screen-title">09. Delivery Partners & Fleet Logistics</span>
+        <span class="screen-meta">Route: /delivery-partners | Ref: delivery_partners_fleet_logistics_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/delivery_partners_fleet_logistics_bharatmart_admin/screen.png" alt="Stitch Reference - Delivery Partners" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>08_delivery_partners_fleet_logistics.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./08_delivery_partners_fleet_logistics.png" alt="Built - Delivery Partners" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Coupons -->
+    <div class="screen-card" id="screen-10">
+      <div class="screen-header">
+        <span class="screen-title">10. Coupons & Promotions Management</span>
+        <span class="screen-meta">Route: /coupons | Ref: coupons_promotions_management_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/coupons_promotions_management_bharatmart_admin/screen.png" alt="Stitch Reference - Coupons" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>09_coupons_promotions_management.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./09_coupons_promotions_management.png" alt="Built - Coupons" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Banners -->
+    <div class="screen-card" id="screen-11">
+      <div class="screen-header">
+        <span class="screen-title">11. Banner Management</span>
+        <span class="screen-meta">Route: /banners | Ref: banner_management_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/banner_management_bharatmart_admin/screen.png" alt="Stitch Reference - Banner Management" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>10_banner_management.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./10_banner_management.png" alt="Built - Banner Management" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. Create & Edit Banner -->
+    <div class="screen-card" id="screen-12">
+      <div class="screen-header">
+        <span class="screen-title">12. Create & Edit Banner Form</span>
+        <span class="screen-meta">Route: /banners/new | Ref: create_edit_banner_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/create_edit_banner_bharatmart_admin/screen.png" alt="Stitch Reference - Banner Form" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>11_create_edit_banner.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./11_create_edit_banner.png" alt="Built - Banner Form" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. Homepage Section CMS -->
+    <div class="screen-card" id="screen-13">
+      <div class="screen-header">
+        <span class="screen-title">13. Homepage Section Manager (CMS)</span>
+        <span class="screen-meta">Route: /homepage-cms | Ref: homepage_section_manager_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/homepage_section_manager_bharatmart_admin/screen.png" alt="Stitch Reference - Homepage CMS" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>12_homepage_section_manager.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./12_homepage_section_manager.png" alt="Built - Homepage CMS" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. Payments -->
+    <div class="screen-card" id="screen-14">
+      <div class="screen-header">
+        <span class="screen-title">14. Payments & Financial Settlements</span>
+        <span class="screen-meta">Route: /payments | Ref: payments_financial_settlements_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/payments_financial_settlements_bharatmart_admin/screen.png" alt="Stitch Reference - Payments" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>13_payments_financial_settlements.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./13_payments_financial_settlements.png" alt="Built - Payments" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15. Reports -->
+    <div class="screen-card" id="screen-15">
+      <div class="screen-header">
+        <span class="screen-title">15. Reports & Analytics Hub</span>
+        <span class="screen-meta">Route: /reports | Ref: reports_analytics_hub_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/reports_analytics_hub_bharatmart_admin/screen.png" alt="Stitch Reference - Reports" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>14_reports_analytics_hub.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./14_reports_analytics_hub.png" alt="Built - Reports" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16. Reviews -->
+    <div class="screen-card" id="screen-16">
+      <div class="screen-header">
+        <span class="screen-title">16. Customer Reviews Moderation</span>
+        <span class="screen-meta">Route: /reviews | Ref: customer_reviews_moderation_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/customer_reviews_moderation_bharatmart_admin/screen.png" alt="Stitch Reference - Reviews Moderation" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>15_customer_reviews_moderation.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./15_customer_reviews_moderation.png" alt="Built - Reviews Moderation" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17. Support Tickets -->
+    <div class="screen-card" id="screen-17">
+      <div class="screen-header">
+        <span class="screen-title">17. Support Tickets Inbox</span>
+        <span class="screen-meta">Route: /support | Ref: support_tickets_inbox_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/support_tickets_inbox_bharatmart_admin/screen.png" alt="Stitch Reference - Support Tickets" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>16_support_tickets_inbox.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./16_support_tickets_inbox.png" alt="Built - Support Tickets" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. Notifications -->
+    <div class="screen-card" id="screen-18">
+      <div class="screen-header">
+        <span class="screen-title">18. Notification Alerts Composer</span>
+        <span class="screen-meta">Route: /notifications | Ref: notification_alerts_composer_bharatmart_admin</span>
+      </div>
+      <div class="comparison-grid">
+        <div class="column">
+          <div class="col-header col-stitch">
+            <span>Stitch Reference</span>
+            <span>screen.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="../../../StichUiAll/Admin dashboard (web)/notification_alerts_composer_bharatmart_admin/screen.png" alt="Stitch Reference - Notifications" loading="lazy">
+          </div>
+        </div>
+        <div class="column">
+          <div class="col-header col-built">
+            <span>Built Implementation (1440px)</span>
+            <span>17_notification_alerts_composer.png</span>
+          </div>
+          <div class="image-wrapper">
+            <img src="./17_notification_alerts_composer.png" alt="Built - Notifications" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>BharatEcommerce — Single-Store Indian E-Commerce Platform | Phase 07 Design Audit</p>
+  </footer>
+
+</body>
+</html>

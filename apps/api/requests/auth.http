@@ -1,0 +1,208 @@
+### BharatEcommerce Backend API - Authentication & RBAC Requests (REST Client)
+### Compatible with VS Code REST Client / JetBrains HTTP Client
+
+@baseUrl = http://localhost:4000/api/v1
+@contentType = application/json
+
+### =========================================================================
+### 1. HEALTH CHECK
+### =========================================================================
+
+# @name healthCheck
+GET {{baseUrl}}/health
+Accept: application/json
+
+### =========================================================================
+### 2. CUSTOMER AUTHENTICATION FLOW
+### =========================================================================
+
+# @name registerCustomer
+POST {{baseUrl}}/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "Arjun Sundaram",
+  "phone": "+91 98200 99881",
+  "email": "arjun.s@example.in",
+  "password": "SecurePassword@2026!"
+}
+
+###
+
+# @name requestPhoneOtp
+POST {{baseUrl}}/auth/phone-otp/request
+Content-Type: {{contentType}}
+
+{
+  "phone": "+91 98200 99881",
+  "purpose": "PHONE_VERIFICATION"
+}
+
+###
+
+# @name verifyPhoneOtp
+POST {{baseUrl}}/auth/phone-otp/verify
+Content-Type: {{contentType}}
+
+{
+  "phone": "+91 98200 99881",
+  "code": "123456",
+  "purpose": "PHONE_VERIFICATION"
+}
+
+###
+
+# @name customerLogin
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+  "phone": "+91 98201 88921",
+  "password": "Admin@Bharat2026!",
+  "deviceInfo": "Customer Android App"
+}
+
+###
+
+@customerToken = {{customerLogin.response.body.data.accessToken}}
+@customerRefreshToken = {{customerLogin.response.body.data.refreshToken}}
+
+### =========================================================================
+### 3. ADMIN / STAFF AUTHENTICATION (WEB CLIENT WITH COOKIES)
+### =========================================================================
+
+# @name adminLoginOwner
+POST {{baseUrl}}/auth/admin/login
+Content-Type: {{contentType}}
+X-Client-Type: web
+
+{
+  "identifier": "owner@bharatecommerce.in",
+  "password": "Admin@Bharat2026!",
+  "clientType": "web"
+}
+
+###
+
+@adminToken = {{adminLoginOwner.response.body.data.accessToken}}
+
+# @name adminLoginManager
+POST {{baseUrl}}/auth/admin/login
+Content-Type: {{contentType}}
+X-Client-Type: web
+
+{
+  "identifier": "ananya.ops@bharatecommerce.in",
+  "password": "Admin@Bharat2026!",
+  "clientType": "web"
+}
+
+### =========================================================================
+### 4. DELIVERY PARTNER AUTHENTICATION
+### =========================================================================
+
+# @name partnerLogin
+POST {{baseUrl}}/auth/partner/login
+Content-Type: {{contentType}}
+
+{
+  "phone": "+91 98201 44521",
+  "pin": "Admin@Bharat2026!",
+  "deviceInfo": "Rider Electric Fleet Scooter"
+}
+
+###
+
+@partnerToken = {{partnerLogin.response.body.data.accessToken}}
+
+### =========================================================================
+### 5. TOKEN REFRESH ROTATION & ME
+### =========================================================================
+
+# @name refreshTokenRotation
+POST {{baseUrl}}/auth/refresh
+Content-Type: {{contentType}}
+
+{
+  "refreshToken": "{{customerRefreshToken}}",
+  "clientType": "mobile"
+}
+
+###
+
+# @name getMeCustomer
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{customerToken}}
+
+###
+
+# @name getMeAdmin
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{adminToken}}
+
+### =========================================================================
+### 6. PROTECTED RBAC / PING ENDPOINTS
+### =========================================================================
+
+# @name adminPingAuthorized
+GET {{baseUrl}}/admin/ping
+Authorization: Bearer {{adminToken}}
+
+###
+
+# @name customerPingAuthorized
+GET {{baseUrl}}/customer/ping
+Authorization: Bearer {{customerToken}}
+
+###
+
+# @name partnerPingAuthorized
+GET {{baseUrl}}/partner/ping
+Authorization: Bearer {{partnerToken}}
+
+###
+
+# @name customerBlockedFromAdminPing
+GET {{baseUrl}}/admin/ping
+Authorization: Bearer {{customerToken}}
+
+### =========================================================================
+### 7. PASSWORD MANAGEMENT & LOGOUT
+### =========================================================================
+
+# @name forgotPasswordPhone
+POST {{baseUrl}}/auth/password/forgot
+Content-Type: {{contentType}}
+
+{
+  "target": "+91 98201 88921",
+  "method": "sms"
+}
+
+###
+
+# @name resetPasswordWithCode
+POST {{baseUrl}}/auth/password/reset
+Content-Type: {{contentType}}
+
+{
+  "target": "+91 98201 88921",
+  "code": "123456",
+  "newPassword": "NewStrongPass@2026!"
+}
+
+###
+
+# @name logoutCurrentSession
+POST {{baseUrl}}/auth/logout
+Content-Type: {{contentType}}
+
+{
+  "refreshToken": "{{customerRefreshToken}}"
+}
+
+###
+
+# @name logoutAllSessions
+POST {{baseUrl}}/auth/logout-all
+Authorization: Bearer {{customerToken}}

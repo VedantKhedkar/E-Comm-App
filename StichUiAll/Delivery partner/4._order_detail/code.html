@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_partner_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#b8c4ff", "tertiary-fixed": "#6ffbbe", "surface-container": "#e5eeff", "on-secondary-container": "#5c2400", "on-tertiary": "#ffffff", "on-error": "#ffffff", "secondary-fixed": "#ffdbca", "on-surface": "#0b1c30", "surface-dim": "#cbdbf5", "tertiary-fixed-dim": "#4edea3", "surface-bright": "#f8f9ff", "inverse-surface": "#213145", "surface-tint": "#3755c3", "on-primary-container": "#a8b8ff", "primary": "#00288e", "surface-container-high": "#dce9ff", "on-secondary-fixed": "#341100", "background": "#f8f9ff", "outline-variant": "#c4c5d5", "surface-container-low": "#eff4ff", "on-background": "#0b1c30", "on-secondary-fixed-variant": "#783200", "on-tertiary-fixed": "#002113", "error-container": "#ffdad6", "inverse-primary": "#b8c4ff", "on-surface-variant": "#444653", "primary-container": "#1e40af", "surface-variant": "#d3e4fe", "on-tertiary-container": "#3fd298", "tertiary": "#003d27", "inverse-on-surface": "#eaf1ff", "on-error-container": "#93000a", "surface": "#f8f9ff", "on-tertiary-fixed-variant": "#005236", "tertiary-container": "#00563a", "primary-fixed": "#dde1ff", "secondary": "#9d4300", "surface-container-highest": "#d3e4fe", "secondary-container": "#fd761a", "on-primary-fixed-variant": "#173bab", "on-secondary": "#ffffff", "secondary-fixed-dim": "#ffb690", "outline": "#757684", "error": "#ba1a1a", "on-primary-fixed": "#001453", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin": "1rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "space-md": "1rem", "gutter-desktop": "1.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "price-hero": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "price-card": ["Inter"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"], "label-xs": ["Inter"] }, "fontSize": { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "price-card": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate max-w-[170px]">Order Detail</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Emergency SOS" class="min-h-[44px] px-2.5 py-1 rounded-full bg-error-container text-error hover:bg-error/20 flex items-center gap-1 transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">sos</span><span class="font-label-md text-label-md font-bold uppercase">SOS</span></button><button aria-label="Call Rider Support" class="w-11 h-11 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">support_agent</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-24">
+<!-- Top Live Status Tracker Banner -->
+<div class="w-full bg-surface-container-high px-margin py-3 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2 min-w-0">
+<span class="relative flex h-3 w-3 shrink-0">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary-container"></span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Assigned & Picked Up from Hub</span>
+<span class="font-label-xs text-label-xs text-secondary font-bold uppercase tracking-wider">Out for Delivery</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest px-2.5 py-1 rounded-full shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span class="font-label-xs text-label-xs text-primary font-bold">SLA: 45 Mins</span>
+</div>
+</div>
+<div class="px-margin flex flex-col gap-4 mt-4">
+<!-- COD Payment Notice Banner -->
+<div class="bg-gradient-to-br from-secondary-container to-secondary rounded-xl p-4 text-on-secondary shadow-md relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[22px] bg-white/20 p-1 rounded-lg">payments</span>
+<div>
+<span class="font-label-xs text-label-xs font-bold uppercase tracking-wider block text-on-secondary/90">Collect Cash on Delivery (COD)</span>
+<span class="font-price-hero text-price-hero text-white tracking-tight">₹31,499</span>
+</div>
+</div>
+<div class="bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
+<span class="font-label-xs text-label-xs font-bold">Partner UPI</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-white/20 flex items-center gap-2 relative z-10 text-on-secondary/95">
+<span class="material-symbols-outlined text-[16px] shrink-0">contactless</span>
+<p class="font-body-sm text-body-sm leading-tight">Customer can also scan your Partner UPI QR Code upon arrival.</p>
+</div>
+</div>
+<!-- Customer & Delivery Location Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<!-- Customer Info Header -->
+<div class="flex items-center justify-between pb-3 border-b border-surface-container">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold font-headline-sm text-headline-sm shrink-0 shadow-sm">
+            RS
+          </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Rahul Sharma</span>
+<span class="material-symbols-outlined text-tertiary-container text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant font-medium">Verified Buyer • 5th Order</span>
+</div>
+</div>
+<span class="font-label-xs text-label-xs bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full font-bold">Priority High</span>
+</div>
+<!-- Quick Communication CTAs -->
+<div class="grid grid-cols-2 gap-2">
+<a class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md active:bg-surface-container transition-colors" href="tel:+919876500000">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span class="truncate">Call (+91 98765-XXXXX)</span>
+</a>
+<a class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-tertiary-fixed-dim text-on-tertiary-fixed font-label-md text-label-md active:opacity-90 transition-opacity" href="https://wa.me/919876500000">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>WhatsApp</span>
+</a>
+</div>
+<!-- Delivery Address Section -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">location_on</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Drop Address</span>
+<p class="font-body-md text-body-md text-on-surface font-medium leading-snug mt-0.5">
+              Flat 402, Sea Breeze Apartments, Perry Cross Road, Near Joggers Park, Bandra West, Mumbai, Maharashtra - 400050
+            </p>
+</div>
+</div>
+<!-- Special Delivery Tag -->
+<div class="flex items-center gap-2 bg-surface-container-high/80 px-3 py-2 rounded-lg text-on-surface">
+<span class="material-symbols-outlined text-secondary-container text-[18px] shrink-0">notifications_active</span>
+<span class="font-label-xs text-label-xs font-semibold">Ring bell only • Do not leave at guard gate</span>
+</div>
+<!-- Navigation Action Button -->
+<button class="w-full mt-1 flex items-center justify-between px-4 py-3 bg-surface-container-low hover:bg-surface-container active:scale-[0.99] rounded-lg transition-all" type="button">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[22px]">explore</span>
+<span class="font-label-lg text-label-lg font-bold">Navigate in Maps</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="font-label-sm text-label-md font-bold text-on-surface">2.4 km</span>
+<span class="font-label-xs text-label-xs">• 12 mins via SV Rd</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Dispatch Hub Details Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">warehouse</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs uppercase text-on-surface-variant font-bold">Dispatch Node</span>
+<span class="font-label-xs text-label-xs text-tertiary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Verified
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-tight mt-0.5">
+          Picked up from BKC Central Logistics Hub at 10:15 AM
+        </p>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-1">Location: Security Gate 3, Bay B-04</span>
+</div>
+</div>
+<!-- Parcel & Visual Checklist Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between pb-2 border-b border-surface-container">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">inventory_2</span>
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Parcel Checklist (2 Items)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-label-xs bg-surface-container px-2 py-0.5 rounded text-on-surface font-mono">#PKG-9824-MUM</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">1.8 kg</span>
+</div>
+</div>
+<!-- Item 1 Tile -->
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-low/60">
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Exquisite pure Katan silk Banarasi saree in midnight blue folded neatly with luxurious gold zari border and glossy tamper-proof security seal tag on soft retail studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFY8isQAQyinxzxaDyG2_YEL2VbJi7darLlEOCzIVrUorDL05INcLMXYoLgOn7nFvNXJj2zp886wtzttnC4F50ZCtPFUG5pqErqxvS10Mp8KzPnm4eZBJh3TJEDGfH3hUJBttqWYMoxOKXgpxhNQw_2dJz6VKdiQRl5K6N-DEveG-ZyCLL-Rc_YgBguxaPJL0XxAA7u0zg_H05T6haEwHvcDC-5nWy4iNFU8Wbv8EU"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Pure Katan Silk Banarasi Saree</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Color: Midnight Blue • Security Seal Intact</span>
+<span class="font-label-xs text-label-xs text-primary font-bold mt-0.5">Value: ₹18,999</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<!-- Item 2 Tile -->
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-low/60">
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Premium classic heritage Bandhgala jacket in rich charcoal fabric displayed in an archival structured keepsake gift box with metallic branded accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqnB0KTKX47xIbXklJKqTb86EZepfBAmIMwINCWfjmJIkb8uzg6vu6mnBmtqkwPZnpaybXWljLZeQQ_eyVfrfms-XZOWbFLL7xPpw6Z2uimx8N_DnSVGbpWslsc-aR0P_rl-3FpO8wId5Y75fZwPqkPqMNTSRfuFs9gL3bVVIQ6yfW5T45j_YjUzNr3_ZlW6_m0xUrPz7YJ5z1CKjIpcel4M8LV7h1Mvugum-EosmP"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Heritage Bandhgala Jacket</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Size 40 • Archival Keepsake Box</span>
+<span class="font-label-xs text-label-xs text-primary font-bold mt-0.5">Value: ₹12,500</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+<!-- Open Box Inspection Special Notice -->
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-primary-fixed/40 text-on-primary-fixed">
+<span class="material-symbols-outlined text-[20px] text-primary shrink-0">policy</span>
+<p class="font-label-xs text-label-xs leading-normal">
+<span class="font-bold">Special Protocol:</span> Open-Box Inspection allowed prior to OTP verification. Ensure intact inner labels before collecting COD.
+        </p>
+</div>
+</div>
+<!-- Support & Hub Escalation Footer Section -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">supervisor_account</span>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Hub Manager</span>
+<a class="font-label-md text-label-md text-primary font-bold" href="tel:+919820011223">+91 98200 11223</a>
+</div>
+</div>
+<button class="flex items-center gap-1 text-error font-label-md text-label-md font-semibold bg-error-container/60 px-3 py-1.5 rounded-lg hover:bg-error-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">report_problem</span>
+<span>Raise Issue</span>
+</button>
+</div>
+</div>
+<!-- Bottom Floating CTA Dock -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md px-margin py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex items-center gap-3">
+<div class="flex flex-col shrink-0">
+<span class="font-label-xs text-label-xs text-on-surface-variant uppercase">Order Ref</span>
+<span class="font-label-md text-label-md font-bold text-on-surface font-mono">#982410</span>
+</div>
+<button class="flex-1 h-12 bg-primary-container hover:bg-primary active:scale-[0.98] text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md transition-all" type="button">
+<span>Start Delivery Run</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div></main></body></html>

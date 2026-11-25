@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+}
+::-webkit-scrollbar { display: none; }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary-fixed": "#d9e2ff",
+        "on-surface-variant": "#424754",
+        "surface-tint": "#0059c8",
+        "tertiary": "#0b6b1d",
+        "primary-container": "#1f6feb",
+        "surface-container-lowest": "#ffffff",
+        "on-secondary-fixed-variant": "#673d00",
+        "on-secondary-fixed": "#2b1700",
+        "surface": "#fcf9f8",
+        "on-error": "#ffffff",
+        "surface-container-low": "#f6f3f2",
+        "on-surface": "#1b1c1c",
+        "outline-variant": "#c2c6d6",
+        "on-tertiary-fixed": "#002204",
+        "secondary-fixed-dim": "#ffb866",
+        "surface-container": "#f0eded",
+        "surface-bright": "#fcf9f8",
+        "surface-dim": "#dcd9d9",
+        "background": "#fcf9f8",
+        "on-tertiary-container": "#f7fff1",
+        "on-error-container": "#93000a",
+        "surface-variant": "#e5e2e1",
+        "tertiary-fixed": "#9df898",
+        "tertiary-container": "#2e8534",
+        "inverse-primary": "#afc6ff",
+        "surface-container-highest": "#e5e2e1",
+        "secondary": "#875200",
+        "on-secondary": "#ffffff",
+        "secondary-container": "#fd9e00",
+        "on-primary-fixed-variant": "#004299",
+        "surface-container-high": "#eae7e7",
+        "on-primary-container": "#fefcff",
+        "tertiary-fixed-dim": "#82db7e",
+        "on-background": "#1b1c1c",
+        "on-primary": "#ffffff",
+        "error-container": "#ffdad6",
+        "inverse-on-surface": "#f3f0ef",
+        "outline": "#727786",
+        "on-secondary-container": "#653c00",
+        "on-tertiary": "#ffffff",
+        "on-primary-fixed": "#001944",
+        "primary": "#0056c3",
+        "on-tertiary-fixed-variant": "#005312",
+        "primary-fixed-dim": "#afc6ff",
+        "error": "#ba1a1a",
+        "secondary-fixed": "#ffddba",
+        "inverse-surface": "#303030"
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        full: "9999px"
+      },
+      spacing: {
+        "space-md": "0.75rem",
+        "space-xl": "1.5rem",
+        "space-sm": "0.5rem",
+        gutter: "1rem",
+        "gutter-desktop": "1.5rem",
+        "space-lg": "1rem",
+        "space-2xl": "2rem",
+        "margin-desktop": "2rem",
+        "space-xs": "0.25rem",
+        margin: "1rem"
+      },
+      fontFamily: {
+        "label-sm": ["Inter"],
+        "headline-lg-mobile": ["Inter"],
+        "body-lg": ["Inter"],
+        "title-md": ["Inter"],
+        "price-lg": ["Inter"],
+        "label-md": ["Inter"],
+        "headline-md": ["Inter"],
+        "body-md-bold": ["Inter"],
+        "headline-md-mobile": ["Inter"],
+        "body-md": ["Inter"],
+        "headline-lg": ["Inter"],
+        "price-sm": ["Inter"],
+        "price-md": ["Inter"],
+        "body-lg-bold": ["Inter"],
+        "headline-sm": ["Inter"],
+        display: ["Inter"]
+      },
+      fontSize: {
+        "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }],
+        "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+        "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }],
+        "price-lg": ["28px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "800" }],
+        "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+        "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
+        "body-md-bold": ["14px", { lineHeight: "20px", fontWeight: "700" }],
+        "headline-md-mobile": ["20px", { lineHeight: "28px", letterSpacing: "-0.005em", fontWeight: "700" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "700" }],
+        "price-sm": ["16px", { lineHeight: "20px", fontWeight: "700" }],
+        "price-md": ["20px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "800" }],
+        "body-lg-bold": ["16px", { lineHeight: "24px", fontWeight: "700" }],
+        "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+        display: ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "800" }]
+      }
+    }
+  }
+};
+</script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+<aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none">
+<div class="flex flex-col min-h-0 flex-1">
+<div class="h-16 px-space-xl flex items-center gap-space-md shrink-0 border-b border-surface-container-low">
+<img alt="BharatMart Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBbOntnsfoNneRH4DZNYGLDo6XK8PvDSFAwBCOn6KM240Z_bsIAhD3zh9ctqpDNcdlqosC-9IAdF7K4mq5WBsGHOADkxQmnw2CTTgmhPVMnM_pIZ7c1Vp8Vgb6WvhDSphz8TgaF9M98r0ELI3rqY7hX23s8PE_uTdnrcOt1GdlGoOMxQ5yE5c8dKpxA5JmIWicFCD7lb4ouT_f_qN7BFTJU9AIkY72OM2vU4OuAv46k"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-primary tracking-tight">BharatMart</span>
+<span class="font-label-sm text-label-sm text-outline">Hub Operations Console</span>
+</div>
+</div>
+<div class="overflow-y-auto flex-1 px-space-md py-space-sm">
+<nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-body-md-bold">
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="banners" href="#">Homepage &amp; Banners</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="categories" href="#">Categories</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="products" href="#">Products</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="inventory" href="#">Inventory &amp; Stock</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="orders" href="#">Orders &amp; Returns</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="customers" href="#">Customers &amp; Accounts</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="delivery-partners" href="#">Delivery Partners &amp; Logistics</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="promotions" href="#">Promotions &amp; Coupons</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="payments" href="#">Payments &amp; Settlements</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="reports" href="#">Reports &amp; Analytics</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="reviews" href="#">Customer Reviews</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="support" href="#">Support Tickets</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="notifications" href="#">Notifications &amp; Alerts</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="content-pages" href="#">Content Pages</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="settings" href="#">Store Settings</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="staff" href="#">Staff &amp; Roles</a>
+<a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="audit-logs" href="#">Audit Logs</a>
+</nav>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-low mt-auto shrink-0 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-outline px-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm">v2.4.0 • Live</span>
+</div>
+<span class="font-label-sm text-label-sm">BLR-01 node</span>
+</div>
+<a class="flex items-center justify-center gap-space-sm w-full py-space-sm px-space-md rounded-lg bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors" data-path="logout" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span class="font-label-md text-label-md">Logout Session</span>
+</a>
+</div>
+</aside>
+<div class="pl-72">
+<header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl gap-space-md">
+<div class="flex items-center gap-space-lg flex-1 max-w-2xl">
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-container/10 text-tertiary shrink-0">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm font-medium">Store Live - Bengaluru Hub</span>
+</div>
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full h-10 pl-10 pr-16 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md border-0 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search orders, products, PIN codes, customers..." type="text"/>
+<div class="absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none">
+<kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-outline font-label-sm text-label-sm">⌘K</kbd>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<div class="hidden xl:inline-flex items-center gap-space-xs px-space-sm py-1 rounded-md bg-surface-container-low text-outline text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span>
+<span>RBI / GST Compliant • 256-bit Encrypted</span>
+</div>
+<div class="flex items-center px-space-sm py-1 rounded-lg bg-surface-container-low text-on-surface-variant font-label-md text-label-md cursor-pointer">
+<span>₹ INR</span>
+</div>
+<a class="p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="help" href="#" title="Help &amp; Knowledgebase">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</a>
+<a class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifications" href="#" title="Notifications">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-on-error font-label-sm text-[10px]">3</span>
+</a>
+<div class="flex items-center gap-space-md pl-space-sm border-l border-surface-container-low">
+<div class="flex flex-col text-right leading-tight">
+<span class="font-title-md text-title-md text-on-surface">Rajesh Sharma</span>
+<span class="font-label-sm text-label-sm text-outline">Hub Operations Admin / Owner</span>
+</div>
+<img alt="Rajesh Sharma Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaL5eyhTcykpRqAzC7YV4vBZ-HyGmzGvLSlVOOEeesOd4lM9DV-gRQI8bdg6m_lrjbS7TvAwCbZcHEpmzTkjq4_g3G1UfcYIZLuG2Z0L8i130QPXdoMuaTowshwcBHq0GpI_sndOblmTW-zkUS4g3HqnuYKv-pxQgFEHCp-JP76zunCxq_kwczFTqF5BRyNvxqXlg8hlNI1b4MqMOrR8Vnpg_azLkve7RvHtzZ4bmr"/>
+</div>
+</div>
+</header>
+<main class="relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Upper Header & Command Bar -->
+<div class="px-margin-desktop pt-space-xl pb-space-lg bg-surface-container-lowest shadow-sm">
+<div class="max-w-[1440px] mx-auto flex flex-col gap-space-md">
+<!-- Breadcrumb Navigation -->
+<nav class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="hover:text-primary cursor-pointer transition-colors">Admin</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="hover:text-primary cursor-pointer transition-colors">Notifications &amp; Alerts</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-on-surface font-body-md-bold">Campaign Dispatcher</span>
+</nav>
+<!-- Page Title & Operational Controls -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Notification &amp; Alerts Composer</h1>
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+              Omnichannel Gateway Active
+            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Compose and dispatch omnichannel push notifications, WhatsApp transactional alerts, SMS, and promotional broadcasts across Indian shopper segments.
+          </p>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<button class="inline-flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-title-md text-title-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Broadcast History &amp; Logs</span>
+</button>
+<button class="inline-flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-title-md text-title-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">library_books</span>
+<span>Template Library</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Viewport Body -->
+<div class="px-margin-desktop py-space-xl max-w-[1440px] mx-auto w-full flex flex-col gap-space-xl">
+<!-- Row 1: High-Priority Operational Metrics -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-lg">
+<!-- Metric 1: Delivered Volume -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Delivered Volume (M-T-D)</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-price-lg text-price-lg text-on-surface">1,42,800</span>
+<span class="font-label-md text-label-md text-outline">Sent</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">mark_email_read</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<div class="inline-flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>98.6% delivery success</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">All Channels</span>
+</div>
+</div>
+<!-- Metric 2: WhatsApp Read vs Push -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Avg. Open / Read Rate</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-price-lg text-price-lg text-on-surface">72.4%</span>
+<span class="font-label-sm text-label-sm text-tertiary font-body-md-bold">WhatsApp</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant shrink-0">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">vs 14.2% Web Push</span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium">5.1x higher engagement</span>
+</div>
+</div>
+<!-- Metric 3: Attributed GMV -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Direct Attributed GMV</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-price-lg text-price-lg text-on-surface">₹6,40,250</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant shrink-0">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-tertiary font-medium">+18.4% WoW lift</span>
+<span class="font-label-sm text-label-sm text-outline">Cart Recovery + Diwali Flash</span>
+</div>
+</div>
+<!-- Metric 4: Meta WhatsApp Balance -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">WhatsApp Business Balance</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-price-lg text-price-lg text-on-surface">₹14,250</span>
+<span class="font-label-sm text-label-sm text-outline">Credits</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Synced with Meta API</span>
+<button class="font-label-sm text-label-sm text-primary font-body-md-bold hover:underline">Recharge</button>
+</div>
+</div>
+</div>
+<!-- Row 2: Campaign Composer & Realistic Handset Preview -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Column: Step-by-Step Composer (60% width = 7/12 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-xl">
+<!-- Step 1: Channel Matrix -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center">1</span>
+<h2 class="font-title-md text-title-md text-on-surface">Channel Selection</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Multi-channel routing available</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
+<!-- Channel Option: WhatsApp (Selected) -->
+<label class="relative flex items-start gap-space-md p-space-md rounded-xl bg-primary-container/10 cursor-pointer shadow-sm">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" id="channel-wa" type="checkbox"/>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">WhatsApp Business API</span>
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Meta Verified Green Tick tier • ₹0.55 / msg</span>
+</div>
+</label>
+<!-- Channel Option: Web Push (Selected) -->
+<label class="relative flex items-start gap-space-md p-space-md rounded-xl bg-primary-container/10 cursor-pointer shadow-sm">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" id="channel-push" type="checkbox"/>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">Mobile Web Push</span>
+<span class="material-symbols-outlined text-outline text-[16px]">notifications_active</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Instant browser notifications • ₹0.00 / msg</span>
+</div>
+</label>
+<!-- Channel Option: SMS DLT -->
+<label class="relative flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" id="channel-sms" type="checkbox"/>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">Transactional SMS</span>
+<span class="font-label-sm text-label-sm px-1 rounded bg-surface-container-high text-outline">DLT Approved</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Header: BHRTMART • ₹0.12 / msg</span>
+</div>
+</label>
+<!-- Channel Option: In-App Center -->
+<label class="relative flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+<input class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" id="channel-inapp" type="checkbox"/>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">In-App Notification Center</span>
+<span class="material-symbols-outlined text-outline text-[16px]">apps</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">PWA &amp; Native Inbox sync • ₹0.00 / msg</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Step 2: Target Audience & Indian Regional Segments -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center">2</span>
+<h2 class="font-title-md text-title-md text-on-surface">Target Audience &amp; Regional Segments</h2>
+</div>
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">hub</span>
+<span>Hub Node: BLR-01 South</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-md pt-space-xs">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Customer Cohort Filter</label>
+<div class="relative">
+<select class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer pr-10" id="audience-selector">
+<option value="cart_abandon">Cart Abandoners in last 24h (342 users)</option>
+<option value="festive_shoppers">Festive Diwali Shoppers (&gt;₹2,000 spend in 30d)</option>
+<option value="blr_pincodes">Bengaluru Hub PIN codes (Same-day delivery eligible)</option>
+<option value="all">All Registered Customers (28,450 users)</option>
+<option value="csv">Custom CSV Upload (.csv with mobile + name)</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+</div>
+<!-- Audience Calculation Callout Banner -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-space-md rounded-xl bg-surface-container-low gap-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">342 Shoppers Selected</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-tertiary-container/10 text-tertiary font-label-sm">High Purchase Intent</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Cart value avg: ₹1,870 • Cart staleness &lt; 24h</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 sm:border-l sm:border-surface-container-high sm:pl-space-md">
+<div class="flex flex-col sm:text-right">
+<span class="font-label-sm text-label-sm text-outline">Estimated Dispatch Cost</span>
+<span class="font-body-md-bold text-body-md-bold text-on-surface">₹188.10</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3: Message Content & Indian Personalization -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center">3</span>
+<h2 class="font-title-md text-title-md text-on-surface">Message Content &amp; Personalization</h2>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1 font-body-md-bold">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+              DLT &amp; Meta Pre-Approved
+            </span>
+</div>
+<div class="flex flex-col gap-space-md pt-space-xs">
+<!-- Template Picker -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between">
+<span>Registered Communication Template</span>
+<span class="font-label-sm text-label-sm text-outline">TRAI Template ID: #TL-902183</span>
+</label>
+<div class="relative">
+<select class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer pr-10">
+<option selected="">diwali_cart_recovery_v2 (Approved by Meta &amp; DLT)</option>
+<option>festive_flash_sale_announcement_v1</option>
+<option>order_shipped_live_tracking_v4</option>
+<option>regional_cashback_reminder_v1</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+</div>
+<!-- Campaign Title Input -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant">Notification Headline</label>
+<span class="font-label-sm text-label-sm text-outline">Char count: 58 / 65</span>
+</div>
+<input class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="input-title" type="text" value="Diwali Dhamaka Alert: Your cart items are selling out fast!"/>
+</div>
+<!-- Message Body Textarea with Tokens -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant">Message Body (Indianized Personalization Tokens)</label>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" type="button">+ {{customer_name}}</button>
+<button class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" type="button">+ {{pincode}}</button>
+<button class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" type="button">+ {{cart_item_name}}</button>
+</div>
+</div>
+<textarea class="w-full p-space-md rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary resize-none" id="input-body" rows="4">Namaste {{customer_name}}, items in your BharatMart cart (including {{cart_item_name}}) are on high festive demand. Complete your order in next 2 hours and use code DIWALI300 for flat ₹300 OFF! Free express delivery to {{pincode}}.</textarea>
+<span class="font-label-sm text-label-sm text-outline">Parameters auto-hydrate dynamically based on individual shopper checkout session.</span>
+</div>
+<!-- Media Attachment Strip -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Promotional Header Banner (WebP / 800x400 max 2MB)</label>
+<div class="flex items-center gap-space-md p-space-sm rounded-xl bg-surface-container-low">
+<div class="w-20 h-12 rounded-lg bg-surface-container-high overflow-hidden shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="A festive Indian Diwali shopping promotional web banner with golden glowing diyas, modern gift hampers, warm marigold accents, professional commercial retail advertising style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCENac0ypH3GK1fZZghAC71T8DFIkoGJY7x1_mmSoTbJhY2ODXZ6SxXuhuaoD8b8KV_0JPumvv6athXWWfGQh6TCG7CtziAC51Uhwm5KznYgYHm4dNE-Zxwf9yGDGUlbTfi0sPcPTI7afoF27zCwlRzY4HL33xzsN512bbexi-HsG8pts4rtRQtScqHm6i8UVbays82AOatZ1lvXT8wKw9LwyHEtCEHF2uYHAQs_DCe"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-body-md-bold text-body-md-bold text-on-surface truncate">diwali_dhamaka_offer_800x400.webp</span>
+<span class="font-label-sm text-label-sm text-outline">184 KB • Uploaded and CDN Synced</span>
+</div>
+<button class="px-space-sm py-1 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors shrink-0" type="button">Replace</button>
+</div>
+</div>
+<!-- Interactive CTA Buttons -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Interactive Quick Action Buttons</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1 p-space-sm rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-outline">Primary Button CTA</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">shopping_bag</span>
+<input class="w-full bg-transparent text-on-surface font-body-md-bold text-body-md-bold focus:outline-none" type="text" value="Checkout with ₹300 OFF"/>
+</div>
+<span class="font-label-sm text-label-sm text-outline truncate">Link: bharatmart.in/checkout?code=DIWALI300</span>
+</div>
+<div class="flex flex-col gap-1 p-space-sm rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-outline">Secondary Button CTA</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary">chat</span>
+<input class="w-full bg-transparent text-on-surface font-body-md-bold text-body-md-bold focus:outline-none" type="text" value="Chat on WhatsApp"/>
+</div>
+<span class="font-label-sm text-label-sm text-outline truncate">Action: Open live concierge chat</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 4: Dispatch Scheduling & Operational Launch -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center">4</span>
+<h2 class="font-title-md text-title-md text-on-surface">Dispatch Scheduling &amp; Final Triggers</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline">All times in Indian Standard Time (IST)</span>
+</div>
+<div class="flex flex-col gap-space-md pt-space-xs">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<label class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-low cursor-pointer">
+<input class="mt-1 text-primary focus:ring-primary accent-primary" name="dispatch_schedule" type="radio"/>
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">Send Immediately</span>
+<span class="font-label-sm text-label-sm text-outline">Dispatch queue begins instant fan-out</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-md rounded-xl bg-primary-container/10 cursor-pointer">
+<input checked="" class="mt-1 text-primary focus:ring-primary accent-primary" name="dispatch_schedule" type="radio"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">Schedule for Peak IST</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px]">Optimal</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Today at 07:30 PM IST (Evening Indian traffic peak)</span>
+</div>
+</label>
+</div>
+<!-- Action Buttons Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-md">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-title-md text-title-md transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">smartphone</span>
+<span>Test Send to Admin Phone (+91 98201 54321)</span>
+</button>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-sm px-space-xl py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md transition-all shadow-md" type="button">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span>Schedule Festive Broadcast (342 Users)</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Live Dual Preview Handset Simulation (40% width = 5/12 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg sticky top-20">
+<!-- Preview Switcher Header -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">devices</span>
+<span class="font-body-md-bold text-body-md-bold text-on-surface">Client Viewport Simulation</span>
+</div>
+<div class="flex items-center bg-surface-container-low p-1 rounded-xl">
+<button class="px-space-md py-1 rounded-lg bg-surface-container-lowest shadow-sm text-primary font-label-md text-label-md transition-all" id="btn-toggle-wa" type="button">WhatsApp</button>
+<button class="px-space-md py-1 rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-all" id="btn-toggle-push" type="button">Lockscreen Push</button>
+</div>
+</div>
+<!-- Realistic Handset Shell -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-md flex flex-col items-center">
+<!-- Phone Hardware Mockup Wrapper -->
+<div class="w-full max-w-[340px] rounded-[36px] bg-[#1a1c1e] p-3 shadow-2xl relative">
+<!-- Phone Notch & Dynamic Speaker Grill -->
+<div class="w-28 h-4 bg-[#1a1c1e] rounded-full mx-auto mb-2 flex items-center justify-center gap-2">
+<div class="w-8 h-1 rounded-full bg-surface-container-high/20"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-surface-container-high/30"></div>
+</div>
+<!-- Handset Screen Inner Frame -->
+<div class="w-full bg-[#EFEAE2] rounded-[28px] overflow-hidden min-h-[560px] flex flex-col justify-between relative shadow-inner" id="handset-screen">
+<!-- Screen View 1: WhatsApp Interface Simulation -->
+<div class="flex flex-col h-full w-full" id="view-whatsapp">
+<!-- WhatsApp Top Green Status Header -->
+<div class="bg-[#075E54] text-white px-3 py-2.5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center p-0.5 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="Official round retail storefront logo with bright blue shopping bag and saffron accent mark, high quality branding emblem" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvjVioo4xDvqbdBM6QnDfmHSeMjv9kj1Lhvl-6EI0hlifHfTomZ4EQ3UrNsRyI5L-0wNmAg4wZ-ZO87OA32jQMWa7M3piWew4s_3pvIZnwfTd83235fYUv2GYiXS6NHz5M331I7K26er_GGBuRr4YlS0UbEXD1FovtRzomLrQXG91dhWjmmGS56uN1MxibLEnE-s53-3K0tpyOjSYujtzYMJ3lT52NXPJHdZBsA9ud"/>
+</div>
+<div class="flex flex-col leading-tight">
+<div class="flex items-center gap-1">
+<span class="text-[13px] font-bold text-white tracking-tight">BharatMart</span>
+<span class="material-symbols-outlined text-[13px] text-[#25D366]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="text-[10px] text-white/80">Official Business Account</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</div>
+</div>
+<!-- Chat Canvas Area -->
+<div class="p-3 flex flex-col gap-2 flex-1 overflow-y-auto">
+<!-- Date Badge -->
+<div class="flex justify-center my-1">
+<span class="px-2 py-0.5 rounded-md bg-white/80 text-[10px] text-[#54656f] font-medium shadow-sm">TODAY</span>
+</div>
+<!-- WhatsApp Incoming Verified Bubble -->
+<div class="max-w-[92%] bg-white rounded-xl rounded-tl-none shadow-sm overflow-hidden flex flex-col">
+<!-- Media Header -->
+<div class="w-full h-32 bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="A festive Indian Diwali shopping promotional web banner with golden glowing diyas, modern gift hampers, warm marigold accents, professional commercial retail advertising style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUtAqxofq-W0xh5jQ9eNhuwZtqGxcna9N3fBemjtxLEf5vwSfQdkdKOuvomPaa06JPettRngqhLplcPy9qnoISTNwRD8Ljshf2JfukYxzfQzl2LIplDyZCD1_tedpuINLeaIuHd1-78MPw42tf74KyRF7rSAWpO-hqfV0tGWzjvTQJ297k2QMiotIT_vyQKYppZ6i0IQPJ9rsrNm32lKWKHPcIjWvy--iSCX9khAlM"/>
+<div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-semibold tracking-wide">
+                        DIWALI DHAMAKA
+                      </div>
+</div>
+<!-- Bubble Copy Body -->
+<div class="p-2.5 flex flex-col gap-1">
+<span class="text-[12px] font-bold text-[#111b21] leading-snug" id="preview-wa-title">
+                        Diwali Dhamaka Alert: Your cart items are selling out fast!
+                      </span>
+<p class="text-[11px] text-[#111b21] leading-relaxed" id="preview-wa-body">
+                        Namaste <strong class="text-primary">Ananya</strong>, items in your BharatMart cart (including <strong class="text-on-surface">Brass Peacock Pooja Diya Set</strong>) are on high festive demand. Complete your order in next 2 hours and use code <strong class="text-secondary">DIWALI300</strong> for flat ₹300 OFF! Free express delivery to <strong class="text-on-surface">560034</strong>.
+                      </p>
+<!-- Timestamp and Double Blue Tick -->
+<div class="flex items-center justify-end gap-1 self-end mt-1">
+<span class="text-[9px] text-[#667781]">07:30 PM</span>
+<span class="material-symbols-outlined text-[13px] text-[#53bdeb]">done_all</span>
+</div>
+</div>
+<!-- WhatsApp Interactive Actions below Bubble -->
+<div class="flex flex-col bg-surface-container-lowest">
+<a class="px-3 py-2 text-center text-[#00a884] font-semibold text-[11px] hover:bg-[#f5f6f6] flex items-center justify-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+<span>Checkout with ₹300 OFF</span>
+</a>
+<a class="px-3 py-2 text-center text-[#00a884] font-semibold text-[11px] hover:bg-[#f5f6f6] flex items-center justify-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[14px]">chat</span>
+<span>Chat on WhatsApp</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Fake WhatsApp Input Field -->
+<div class="p-2 bg-[#f0f2f5] flex items-center gap-2">
+<span class="material-symbols-outlined text-[#54656f] text-[20px]">sentiment_satisfied</span>
+<div class="flex-1 h-8 rounded-full bg-white px-3 flex items-center text-[11px] text-outline shadow-sm">
+                    Reply to BharatMart...
+                  </div>
+<div class="w-8 h-8 rounded-full bg-[#00a884] flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined text-[16px]">mic</span>
+</div>
+</div>
+</div>
+<!-- Screen View 2: Android Lockscreen Push Simulation (Hidden by default) -->
+<div class="hidden flex-col h-full w-full bg-[#18181b] text-white p-4 justify-between" id="view-push">
+<!-- Lockscreen Clock -->
+<div class="flex flex-col items-center pt-6">
+<span class="text-[44px] font-bold tracking-tight text-white/90 leading-none">07:30</span>
+<span class="text-[11px] text-white/60 mt-1">Friday, October 27</span>
+</div>
+<!-- Android Push Card -->
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 shadow-lg flex flex-col gap-2 my-auto">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">shopping_cart</span>
+</div>
+<span class="text-[11px] font-bold text-white/90">BharatMart</span>
+<span class="text-[9px] text-white/50">• Peak Deal</span>
+</div>
+<span class="text-[9px] text-white/50">now</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[12px] font-bold text-white leading-tight" id="preview-push-title">
+                      Diwali Dhamaka Alert: Your cart items are selling out fast!
+                    </span>
+<p class="text-[11px] text-white/75 line-clamp-3 leading-snug" id="preview-push-body">
+                      Namaste Ananya, items in your BharatMart cart are on high festive demand. Complete order in 2 hours for flat ₹300 OFF!
+                    </p>
+</div>
+<!-- Quick Action Pills -->
+<div class="flex items-center gap-2 pt-1">
+<button class="px-2.5 py-1 rounded-lg bg-primary text-white text-[10px] font-semibold">Checkout Now</button>
+<button class="px-2.5 py-1 rounded-lg bg-white/10 text-white/80 text-[10px] font-medium">Remind Later</button>
+</div>
+</div>
+<!-- Lockscreen Bottom Indicator -->
+<div class="flex items-center justify-between px-4 pb-2 text-white/60">
+<span class="material-symbols-outlined text-[18px]">flashlight_on</span>
+<div class="w-20 h-1 bg-white/30 rounded-full"></div>
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</div>
+</div>
+</div>
+<!-- Home Swipe Pill Hardware Indicator -->
+<div class="w-24 h-1 bg-surface-container-high/30 rounded-full mx-auto mt-2.5"></div>
+</div>
+<!-- Bottom Micro Caption -->
+<div class="mt-space-md text-center">
+<span class="font-label-sm text-label-sm text-outline">Simulated dynamic rendering for target device BLR-Android-14</span>
+</div>
+</div>
+<!-- Indian DLT Telecom Compliance Regulatory Badge -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/10 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">TRAI &amp; DLT Mandatory Compliance</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">VERIFIED</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+              DLT Entity ID: <code class="px-1 py-0.2 bg-surface-container-high rounded text-on-surface">140156829104</code> • Header: <code class="px-1 py-0.2 bg-surface-container-high rounded text-on-surface">BHRTMART</code> • Category: Service Implicit / Promotional. Fully compliant with Telecom Commercial Communications Customer Preference Regulations (TCCCPR).
+            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Handset Simulation Toggle Logic
+  const btnWa = document.getElementById('btn-toggle-wa');
+  const btnPush = document.getElementById('btn-toggle-push');
+  const viewWa = document.getElementById('view-whatsapp');
+  const viewPush = document.getElementById('view-push');
+
+  btnWa.addEventListener('click', () => {
+    viewWa.classList.remove('hidden');
+    viewPush.classList.add('hidden');
+    btnWa.className = 'px-space-md py-1 rounded-lg bg-surface-container-lowest shadow-sm text-primary font-label-md text-label-md transition-all';
+    btnPush.className = 'px-space-md py-1 rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-all';
+  });
+
+  btnPush.addEventListener('click', () => {
+    viewWa.classList.add('hidden');
+    viewPush.classList.remove('hidden');
+    viewPush.classList.add('flex');
+    btnPush.className = 'px-space-md py-1 rounded-lg bg-surface-container-lowest shadow-sm text-primary font-label-md text-label-md transition-all';
+    btnWa.className = 'px-space-md py-1 rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-all';
+  });
+
+  // Dynamic Content Preview Sync
+  const inputTitle = document.getElementById('input-title');
+  const inputBody = document.getElementById('input-body');
+  const previewWaTitle = document.getElementById('preview-wa-title');
+  const previewPushTitle = document.getElementById('preview-push-title');
+
+  inputTitle.addEventListener('input', (e) => {
+    const val = e.target.value.trim() || 'Festive Alert';
+    previewWaTitle.textContent = val;
+    previewPushTitle.textContent = val;
+  });
+</script></main>
+</div>
+</body></html>

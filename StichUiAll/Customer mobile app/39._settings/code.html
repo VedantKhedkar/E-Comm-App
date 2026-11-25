@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-variant": "#d3e4fe", "surface-container-highest": "#d3e4fe", "on-tertiary-container": "#3fd298", "primary-container": "#1e40af", "on-primary-container": "#a8b8ff", "on-secondary-fixed-variant": "#783200", "tertiary-fixed-dim": "#4edea3", "on-secondary-container": "#5c2400", "tertiary-fixed": "#6ffbbe", "secondary-fixed-dim": "#ffb690", "surface-container-high": "#dce9ff", "on-primary": "#ffffff", "surface-container": "#e5eeff", "surface-tint": "#3755c3", "inverse-primary": "#b8c4ff", "on-tertiary-fixed": "#002113", "surface-bright": "#f8f9ff", "inverse-on-surface": "#eaf1ff", "on-secondary": "#ffffff", "secondary": "#9d4300", "surface": "#f8f9ff", "on-background": "#0b1c30", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#173bab", "secondary-container": "#fd761a", "outline-variant": "#c4c5d5", "surface-container-low": "#eff4ff", "on-surface-variant": "#444653", "on-secondary-fixed": "#341100", "on-error": "#ffffff", "secondary-fixed": "#ffdbca", "inverse-surface": "#213145", "tertiary": "#003d27", "on-tertiary-fixed-variant": "#005236", "on-surface": "#0b1c30", "primary": "#00288e", "error": "#ba1a1a", "on-primary-fixed": "#001453", "background": "#f8f9ff", "on-error-container": "#93000a", "outline": "#757684", "surface-dim": "#cbdbf5", "tertiary-container": "#00563a", "primary-fixed-dim": "#b8c4ff", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "primary-fixed": "#dde1ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-desktop": "2.5rem", "gutter": "1rem", "space-xs": "0.25rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "margin": "1rem", "space-xl": "2.5rem", "space-md": "1rem" }, fontFamily: { "label-lg": ["Inter"], "body-lg": ["Inter"], "price-hero": ["Inter"], "price-card": ["Inter"], "headline-md": ["Inter"], "label-xs": ["Inter"], "body-md": ["Inter"], "headline-lg-mobile": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Inter"], "display-lg": ["Inter"], "headline-sm": ["Inter"], "label-md": ["Inter"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "price-card": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;background-color:#f8f9ff;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><span class="text-headline-sm font-headline-sm tracking-tight text-on-surface line-clamp-1">39. Settings</span></div><div class="flex items-center gap-1"><a aria-label="Help" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors" data-path="faq-and-help-center" href="#"><span class="material-symbols-outlined text-[22px]">help_outline</span></a><a aria-label="Search" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors" data-path="search" href="#"><span class="material-symbols-outlined text-[22px]">search</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Interactive Pill Toast Feedback (Hidden by default) -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-2" id="toastNotification">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed" id="toastIcon">check_circle</span>
+<span class="text-label-md font-label-md" id="toastMessage">Settings updated</span>
+</div>
+<!-- Hero Header Greeting & Profile Badge -->
+<div class="px-4 pt-3 pb-4">
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="relative w-12 h-12 rounded-full overflow-hidden bg-surface-container-high shrink-0">
+<img class="w-full h-full object-cover" data-alt="A dignified close-up portrait of a modern stylish Indian gentleman wearing a tailored raw silk bandhgala, warm subtle studio illumination, soft beige backdrop, high resolution cinematic digital photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBr-ZyyiyohqAsg__at8dSgPDY76DLVlRljMVbM44SIxijxa5e6j-nhRohPh3WN74U-OVjBQWqaZ1HyyRmgEq89Lcmj2Pk4HC31iE62RH46_4sUQ44RCEp7egny3iz9-ZfS2N3HnM_wPqydgEuF8xSO4rFsgg0d-6XvlSjl9NO_6gnVeIw-xTJByLukVHT_hRsuOMzecgJ3YLJs0tQUaTf3NB4YTCDK68-KICeRlV6"/>
+<div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-tertiary-container rounded-full ring-2 ring-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-[9px] text-on-tertiary">verified</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-label-lg font-label-lg text-on-surface truncate">Aarav Singhania</span>
+<span class="bg-surface-container text-primary-container text-label-xs font-label-xs px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">Platinum</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">aarav.singhania@mumbai.co.in</span>
+</div>
+</div>
+<div class="shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-primary-container">
+<span class="material-symbols-outlined text-[20px]">shield_person</span>
+</div>
+</div>
+</div>
+<div class="px-4 space-y-5">
+<!-- 1. Preferences & Regional Settings -->
+<div class="flex flex-col space-y-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary-container text-[18px]">tune</span>
+<span class="text-label-lg font-label-lg text-on-surface uppercase tracking-wider text-[12px]">Preferences &amp; Regional Settings</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<!-- App Language -->
+<button class="w-full flex items-center justify-between p-4 min-h-[56px] text-left hover:bg-surface-container-low/40 active:bg-surface-container-low transition-colors" onclick="showToast('Language selector opened')" type="button">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">App Language</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">English (UK / India)</span>
+<span class="text-label-xs font-label-xs text-primary font-medium mt-0.5">हिन्दी, தமிழ், বাংলা available</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- Currency Display (Locked) -->
+<div class="w-full flex items-center justify-between p-4 min-h-[56px]">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-label-lg font-label-lg text-on-surface">Currency Display</span>
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] font-semibold px-1.5 py-0.2 rounded">LOCKED</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Indian Rupee (₹ INR)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0">lock</span>
+</div>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- Regional Unit -->
+<button class="w-full flex items-center justify-between p-4 min-h-[56px] text-left hover:bg-surface-container-low/40 active:bg-surface-container-low transition-colors" onclick="showToast('Measurement preference updated')" type="button">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">straighten</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Measurement Unit</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">Centimetres &amp; Inches (Imperial/Metric)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- 2. Notifications & Alerts -->
+<div class="flex flex-col space-y-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary-container text-[18px]">notifications_active</span>
+<span class="text-label-lg font-label-lg text-on-surface uppercase tracking-wider text-[12px]">Notifications &amp; Alerts</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<!-- Push Notifications -->
+<label class="flex items-center justify-between p-4 min-h-[56px] cursor-pointer hover:bg-surface-container-low/30 active:bg-surface-container-low transition-colors select-none">
+<div class="flex items-center gap-3 min-w-0 pr-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Push Notifications</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Orders, drops &amp; account alerts</span>
+</div>
+</div>
+<div class="relative shrink-0">
+<input checked="" class="sr-only peer" onchange="toggleFeedback(this, 'Push notifications')" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</div>
+</label>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- WhatsApp Delivery & Tracking Alerts -->
+<label class="flex items-center justify-between p-4 min-h-[56px] cursor-pointer hover:bg-surface-container-low/30 active:bg-surface-container-low transition-colors select-none">
+<div class="flex items-center gap-3 min-w-0 pr-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-label-lg font-label-lg text-on-surface">WhatsApp Tracking</span>
+<span class="bg-tertiary text-on-tertiary text-[10px] font-semibold px-1.5 py-0.2 rounded tracking-wide">FASTEST SLA</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">Instant courier dispatches &amp; OTPs</span>
+</div>
+</div>
+<div class="relative shrink-0">
+<input checked="" class="sr-only peer" onchange="toggleFeedback(this, 'WhatsApp alerts')" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</div>
+</label>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- SMS Order Verification Codes (Locked/Mandatory) -->
+<div class="flex items-center justify-between p-4 min-h-[56px] select-none bg-surface-container-low/20">
+<div class="flex items-center gap-3 min-w-0 pr-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">sms</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-label-lg font-label-lg text-on-surface">SMS Verification</span>
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] font-semibold px-1.5 py-0.2 rounded">MANDATORY</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Required for COD verification &amp; OTP</span>
+</div>
+</div>
+<div class="relative shrink-0 opacity-60">
+<div class="w-12 h-6 bg-primary-container rounded-full relative">
+<div class="absolute top-[2px] right-[2px] bg-surface-container-lowest rounded-full h-5 w-5 shadow-sm"></div>
+</div>
+</div>
+</div>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- Marketing & Exclusive Loom Previews -->
+<label class="flex items-center justify-between p-4 min-h-[56px] cursor-pointer hover:bg-surface-container-low/30 active:bg-surface-container-low transition-colors select-none">
+<div class="flex items-center gap-3 min-w-0 pr-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">loyalty</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Loom Previews &amp; Offers</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">VIP bridal handloom launch access</span>
+</div>
+</div>
+<div class="relative shrink-0">
+<input class="sr-only peer" onchange="toggleFeedback(this, 'VIP previews')" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</div>
+</label>
+</div>
+</div>
+<!-- 3. Security & Biometrics -->
+<div class="flex flex-col space-y-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary-container text-[18px]">security</span>
+<span class="text-label-lg font-label-lg text-on-surface uppercase tracking-wider text-[12px]">Security &amp; Biometrics</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<!-- Biometric App Lock -->
+<label class="flex items-center justify-between p-4 min-h-[56px] cursor-pointer hover:bg-surface-container-low/30 active:bg-surface-container-low transition-colors select-none">
+<div class="flex items-center gap-3 min-w-0 pr-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">fingerprint</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Biometric App Lock</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Fingerprint / Face Unlock for Android</span>
+</div>
+</div>
+<div class="relative shrink-0">
+<input checked="" class="sr-only peer" onchange="toggleFeedback(this, 'Biometric lock')" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-surface-container-lowest after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</div>
+</label>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- 2FA Authentication -->
+<button class="w-full flex items-center justify-between p-4 min-h-[56px] text-left hover:bg-surface-container-low/40 active:bg-surface-container-low transition-colors" onclick="showToast('Two-Factor authentication config')" type="button">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-label-lg font-label-lg text-on-surface">Two-Factor Authentication</span>
+<span class="bg-surface-container text-tertiary text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary inline-block"></span> Enabled
+                </span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Via SMS &amp; WhatsApp</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- Manage Linked Devices -->
+<button class="w-full flex items-center justify-between p-4 min-h-[56px] text-left hover:bg-surface-container-low/40 active:bg-surface-container-low transition-colors" onclick="showToast('Viewing 2 active sessions')" type="button">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">devices</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Manage Linked Devices</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">Samsung Galaxy S24 Ultra • Mumbai</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- Change Account Password -->
+<button class="w-full flex items-center justify-between p-4 min-h-[56px] text-left hover:bg-surface-container-low/40 active:bg-surface-container-low transition-colors" onclick="showToast('Password modification request sent to email')" type="button">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">key</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Change Account Password</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Last updated 4 months ago</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- 4. Data & Privacy -->
+<div class="flex flex-col space-y-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary-container text-[18px]">policy</span>
+<span class="text-label-lg font-label-lg text-on-surface uppercase tracking-wider text-[12px]">Data &amp; Privacy</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<!-- Cache & Storage -->
+<div class="flex items-center justify-between p-4 min-h-[56px]">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">cached</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Cache &amp; Offline Assets</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant" id="cacheSizeText">24.6 MB used</span>
+</div>
+</div>
+<button class="h-9 px-3.5 rounded-lg bg-surface-container text-primary-container text-label-md font-label-md hover:bg-surface-container-high active:scale-95 transition-all shrink-0" id="clearCacheBtn" onclick="handleClearCache()" type="button">
+            Clear Cache
+          </button>
+</div>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- Location Permissions -->
+<button class="w-full flex items-center justify-between p-4 min-h-[56px] text-left hover:bg-surface-container-low/40 active:bg-surface-container-low transition-colors" onclick="showToast('Location permission settings')" type="button">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Location Access</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">Allow While Using App (GPS pincode)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">chevron_right</span>
+</button>
+<div class="h-[1px] bg-surface-container-high/60 mx-4"></div>
+<!-- Download Data -->
+<button class="w-full flex items-center justify-between p-4 min-h-[56px] text-left hover:bg-surface-container-low/40 active:bg-surface-container-low transition-colors" onclick="showToast('Data export initiated. Email delivery in 24h.')" type="button">
+<div class="flex items-center gap-3 min-w-0 pr-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">download_for_offline</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface">Download My Personal Data</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate">DPDP Act 2023 &amp; GDPR Compliant</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- 5. App Information & Updates -->
+<div class="flex flex-col space-y-2">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary-container text-[18px]">info</span>
+<span class="text-label-lg font-label-lg text-on-surface uppercase tracking-wider text-[12px]">Application Details</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-bold tracking-tight">
+              BL
+            </div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface">Bharat Luxe Commerce</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Version 2.4.1 (Build 8920)</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container text-tertiary px-2.5 py-1 rounded-full text-label-xs font-label-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Latest</span>
+</div>
+</div>
+<button class="w-full h-11 rounded-lg bg-surface-container-low text-primary-container text-label-md font-label-md hover:bg-surface-container transition-colors flex items-center justify-center gap-2" onclick="showToast('You are running the newest build!')" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+          Check for System Updates
+        </button>
+</div>
+</div>
+<!-- 6. Sign Out & Danger Zone -->
+<div class="flex flex-col space-y-3 pt-2">
+<!-- Log Out All Devices -->
+<button class="w-full min-h-[48px] rounded-lg bg-surface-container text-on-surface-variant font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-high active:scale-[0.99] transition-all" onclick="showToast('Active sessions terminated across all devices')" type="button">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+        Log Out from All Devices
+      </button>
+<!-- Deactivate / Delete Account -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm text-center">
+<button class="text-error font-label-md text-label-md flex items-center justify-center gap-1.5 mx-auto hover:opacity-80 active:opacity-60 transition-opacity" onclick="showToast('Deactivation protocol triggered. Check registered email.')" type="button">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+          Deactivate or Delete Account
+        </button>
+<p class="text-label-xs font-label-xs text-outline mt-1.5">
+          Permanently removes wallet credits, order invoice histories and loyalty status.
+        </p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function showToast(msg) {
+    const toast = document.getElementById('toastNotification');
+    const toastMessage = document.getElementById('toastMessage');
+    if (!toast || !toastMessage) return;
+    
+    toastMessage.textContent = msg;
+    toast.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    
+    setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+    }, 2400);
+  }
+
+  function toggleFeedback(checkbox, name) {
+    showToast(name + (checkbox.checked ? ' enabled' : ' disabled'));
+  }
+
+  function handleClearCache() {
+    const btn = document.getElementById('clearCacheBtn');
+    const text = document.getElementById('cacheSizeText');
+    if (!btn || !text) return;
+    
+    btn.disabled = true;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">progress_activity</span>';
+    
+    setTimeout(() => {
+      text.textContent = '0.0 KB used';
+      btn.innerHTML = 'Cleared';
+      btn.classList.add('bg-tertiary', 'text-on-tertiary');
+      showToast('Cache memory cleared completely');
+    }, 600);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(15,23,42,0.06)]" data-active-classes="text-primary-container font-semibold"><div class="flex justify-around items-center h-16 px-2"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-on-surface-variant transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">storefront</span><span class="text-label-xs font-label-xs">Home</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-on-surface-variant transition-colors" data-path="categories" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="text-label-xs font-label-xs">Categories</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-on-surface-variant transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[22px]">favorite_border</span><span class="text-label-xs font-label-xs">Wishlist</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-on-surface-variant transition-colors relative" data-path="cart" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute -top-1 -right-2 bg-secondary-container text-on-secondary text-[10px] font-bold px-1.5 py-0.2 rounded-full min-w-[16px] text-center">2</span></div><span class="text-label-xs font-label-xs">Cart</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] h-12 text-on-surface-variant transition-colors" data-path="32-account-home" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="text-label-xs font-label-xs">Account</span></a></div></nav></body></html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"inverse-surface":"#303030","tertiary-fixed-dim":"#82db7e","tertiary-fixed":"#9df898","outline-variant":"#c2c6d6","on-error-container":"#93000a","on-secondary-fixed":"#2b1700","on-primary-container":"#fefcff","primary-fixed":"#d9e2ff","on-primary-fixed-variant":"#004299","surface-tint":"#0059c8","secondary-fixed":"#ffddba","on-background":"#1b1c1c","background":"#fcf9f8","on-tertiary-fixed":"#002204","outline":"#727786","primary":"#0056c3","error-container":"#ffdad6","surface-bright":"#fcf9f8","on-tertiary-fixed-variant":"#005312","surface-container-high":"#eae7e7","on-error":"#ffffff","inverse-on-surface":"#f3f0ef","tertiary":"#0b6b1d","error":"#ba1a1a","on-secondary-container":"#653c00","secondary-fixed-dim":"#ffb866","surface-container":"#f0eded","tertiary-container":"#2e8534","primary-fixed-dim":"#afc6ff","surface-container-lowest":"#ffffff","surface-dim":"#dcd9d9","on-primary-fixed":"#001944","surface-container-low":"#f6f3f2","surface-container-highest":"#e5e2e1","on-primary":"#ffffff","on-tertiary":"#ffffff","on-secondary":"#ffffff","on-surface-variant":"#424754","inverse-primary":"#afc6ff","on-surface":"#1b1c1c","secondary":"#875200","on-tertiary-container":"#f7fff1","secondary-container":"#fd9e00","surface":"#fcf9f8","primary-container":"#1f6feb","on-secondary-fixed-variant":"#673d00","surface-variant":"#e5e2e1"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter":"1rem","space-xs":"0.25rem","space-lg":"1rem","space-xl":"1.5rem","space-md":"0.75rem","space-2xl":"2rem","space-sm":"0.5rem","margin-desktop":"2rem","gutter-desktop":"1.5rem","margin":"1rem"},fontFamily:{"body-lg-bold":["Inter"],"headline-md-mobile":["Inter"],"body-md":["Inter"],"body-md-bold":["Inter"],"price-lg":["Inter"],"display":["Inter"],"body-lg":["Inter"],"headline-lg":["Inter"],"label-sm":["Inter"],"price-md":["Inter"],"headline-lg-mobile":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"price-sm":["Inter"],"title-md":["Inter"]},fontSize:{"body-lg-bold":["16px",{lineHeight:"24px",fontWeight:"700"}],"headline-md-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-md-bold":["14px",{lineHeight:"20px",fontWeight:"700"}],"price-lg":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"800"}],"display":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"600"}],"price-md":["20px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"800"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"500"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"700"}],"price-sm":["16px",{lineHeight:"20px",fontWeight:"700"}],"title-md":["16px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col min-h-0 flex-1"><div class="h-16 px-space-xl flex items-center gap-space-md border-b-0 shrink-0"><img alt="StoreAdmin Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBbOntnsfoNneRH4DZNYGLDo6XK8PvDSFAwBCOn6KM240Z_bsIAhD3zh9ctqpDNcdlqosC-9IAdF7K4mq5WBsGHOADkxQmnw2CTTgmhPVMnM_pIZ7c1Vp8Vgb6WvhDSphz8TgaF9M98r0ELI3rqY7hX23s8PE_uTdnrcOt1GdlGoOMxQ5yE5c8dKpxA5JmIWicFCD7lb4ouT_f_qN7BFTJU9AIkY72OM2vU4OuAv46k"/><div class="flex flex-col"><span class="font-title-md text-title-md text-primary tracking-tight">BharatMart Admin</span><span class="font-label-sm text-label-sm text-outline">E-Commerce Console</span></div></div><div class="overflow-y-auto flex-1 px-space-md py-space-sm"><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-body-md-bold"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-body-md text-body-md">Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="homepage-banners" href="#"><span class="material-symbols-outlined text-[20px]">view_carousel</span><span class="font-body-md text-body-md">Homepage &amp; Banners</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="categories" href="#"><span class="material-symbols-outlined text-[20px]">category</span><span class="font-body-md text-body-md">Categories</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="products" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-body-md text-body-md">Products</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="inventory-stock" href="#"><span class="material-symbols-outlined text-[20px]">warehouse</span><span class="font-body-md text-body-md">Inventory &amp; Stock</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-body-md text-body-md">Orders</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="customers" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-body-md text-body-md">Customers</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="delivery-partners" href="#"><span class="material-symbols-outlined text-[20px]">local_shipping</span><span class="font-body-md text-body-md">Delivery Partners</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="promotions-coupons" href="#"><span class="material-symbols-outlined text-[20px]">sell</span><span class="font-body-md text-body-md">Promotions &amp; Coupons</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="payments-settlements" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-body-md text-body-md">Payments &amp; Settlements</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reports-analytics" href="#"><span class="material-symbols-outlined text-[20px]">insights</span><span class="font-body-md text-body-md">Reports &amp; Analytics</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="customer-reviews" href="#"><span class="material-symbols-outlined text-[20px]">rate_review</span><span class="font-body-md text-body-md">Customer Reviews</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="support-tickets" href="#"><span class="material-symbols-outlined text-[20px]">support_agent</span><span class="font-body-md text-body-md">Support Tickets</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifications-alerts" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="font-body-md text-body-md">Notifications &amp; Alerts</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="content-pages" href="#"><span class="material-symbols-outlined text-[20px]">article</span><span class="font-body-md text-body-md">Content Pages</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="store-settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-md text-body-md">Store Settings</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="staff-roles" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-body-md text-body-md">Staff &amp; Roles</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audit-logs" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-body-md text-body-md">Audit Logs</span></a></nav></div></div><div class="p-space-md bg-surface-container-low mt-auto shrink-0 flex flex-col gap-space-sm"><div class="flex items-center justify-between text-outline px-space-xs"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm">v2.4.0 • Live</span></div><span class="font-label-sm text-label-sm">BLR-01</span></div><a class="flex items-center justify-center gap-space-sm w-full py-space-sm px-space-md rounded-lg bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-label-md text-label-md">Logout Session</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-container/10 text-tertiary"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm">Store Live - Bangalore Hub</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full h-10 pl-10 pr-12 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md border-0 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search orders, products, PIN codes..." type="text"/><div class="absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none"><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-outline font-label-sm text-label-sm">⌘K</kbd></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center px-space-sm py-1 rounded-lg bg-surface-container-low text-on-surface-variant"><span class="font-label-sm text-label-sm">INR ₹</span></div><a class="p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="documentation" href="#"><span class="material-symbols-outlined text-[20px]">help</span></a><a class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifications-alerts" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-on-error font-label-sm text-[10px]">3</span></a><div class="flex items-center gap-space-md pl-space-sm"><div class="flex flex-col text-right"><span class="font-title-md text-title-md text-on-surface leading-tight">Rajesh Sharma</span><span class="font-label-sm text-label-sm text-outline">Owner</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaL5eyhTcykpRqAzC7YV4vBZ-HyGmzGvLSlVOOEeesOd4lM9DV-gRQI8bdg6m_lrjbS7TvAwCbZcHEpmzTkjq4_g3G1UfcYIZLuG2Z0L8i130QPXdoMuaTowshwcBHq0GpI_sndOblmTW-zkUS4g3HqnuYKv-pxQgFEHCp-JP76zunCxq_kwczFTqF5BRyNvxqXlg8hlNI1b4MqMOrR8Vnpg_azLkve7RvHtzZ4bmr"/></div></div></header><main class="relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="px-space-2xl py-space-xl flex flex-col gap-space-xl max-w-[1600px] mx-auto w-full">
+<!-- Top Action & Navigation Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<nav class="flex items-center gap-space-xs text-outline font-label-md text-label-md">
+<span class="hover:text-primary transition-colors cursor-pointer">Admin</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface-variant font-body-md-bold">Homepage &amp; Banners</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-body-md-bold">Create New Banner</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Create Promotional Banner</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Configure promotional assets, schedule visibility dates, target links, and view simulated storefront rendering in real-time.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="h-11 px-space-lg rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-body-md-bold text-body-md flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+          Discard Changes
+        </button>
+<button class="h-11 px-space-lg rounded-xl bg-surface-container-highest text-on-surface hover:bg-surface-dim transition-colors font-body-md-bold text-body-md flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+          Save as Draft
+        </button>
+<button class="h-11 px-space-xl rounded-xl bg-primary text-on-primary hover:bg-surface-tint active:scale-[0.98] transition-all font-body-md-bold text-body-md flex items-center gap-space-xs shadow-md" type="button">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+          Publish Banner
+        </button>
+</div>
+</div>
+<!-- Main Workspace Split Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-start">
+<!-- Left Column: Banner Configuration Form (approx 60%) -->
+<form class="lg:col-span-7 flex flex-col gap-space-xl min-w-0" onsubmit="event.preventDefault();">
+<!-- SECTION 1: Basic Campaign Info -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+</span>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Basic Campaign Information</h2>
+<p class="font-label-md text-label-md text-outline">Define internal campaign keys, taxonomy and position priority.</p>
+</div>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant font-body-md-bold">Step 1 of 4</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="md:col-span-2 flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between" for="bannerTitle">
+<span>Banner Title <span class="text-error">*</span></span>
+<span class="text-outline font-label-sm text-label-sm" id="titleCharCount">46 / 80 chars</span>
+</label>
+<div class="relative">
+<input class="w-full h-12 px-space-lg rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-sm" id="bannerTitle" placeholder="e.g. Diwali Mega Electronics Fest" type="text" value="Diwali Mega Electronics Fest - Up to 60% Off"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="campaignTag">Campaign Tag / Identifier</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">sell</span>
+<input class="w-full h-12 pl-10 pr-space-lg rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md uppercase tracking-wider focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-sm font-body-md-bold" id="campaignTag" type="text" value="FESTIVE_DIWALI_HERO_01"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="placementDropdown">Storefront Placement <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full h-12 px-space-lg rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all appearance-none cursor-pointer shadow-sm" id="placementDropdown">
+<option selected="">Main Hero Top Carousel</option>
+<option>Mid-Page Grid Banner</option>
+<option>Category Highlight Ribbon</option>
+<option>Checkout Upsell Strip</option>
+<option>Cart Page Sticky Offer</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="displayOrder">Display Priority Order</label>
+<div class="flex items-center gap-space-sm">
+<input class="w-24 h-12 px-space-lg rounded-xl bg-surface-container-low text-on-surface font-body-md-bold text-body-md text-center focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-sm" id="displayOrder" max="99" min="1" type="number" value="1"/>
+<span class="font-label-sm text-label-sm text-outline">Priority 1 displays as first slide in carousel</span>
+</div>
+</div>
+<div class="flex flex-col justify-end">
+<div class="flex items-center justify-between p-space-sm px-space-md rounded-xl bg-surface-container-low">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold">Auto-Rotation Loop</span>
+<span class="font-label-sm text-label-sm text-outline">Cycle every 4.5 seconds</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Creative & Asset Uploads -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">photo_library</span>
+</span>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Creative &amp; Responsive Media Assets</h2>
+<p class="font-label-md text-label-md text-outline">Upload dedicated desktop &amp; mobile formats for optimal core web vitals.</p>
+</div>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-fixed/50 font-label-sm text-label-sm text-secondary font-body-md-bold">High Impact</span>
+</div>
+<!-- Desktop Asset Upload -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant font-body-md-bold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">desktop_windows</span>
+                Desktop Creative (Landscape)
+              </label>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-body-md-bold">16:5 Ratio</span>
+<span>1920 × 600 px (Max 400KB)</span>
+</div>
+</div>
+<!-- Uploaded State Card -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md w-full sm:w-auto">
+<div class="w-24 h-12 rounded-lg bg-surface-container-high overflow-hidden relative shrink-0">
+<img class="w-full h-full object-cover" data-alt="Vibrant Indian festival Diwali decorative background featuring sparkling diyas, golden electronics gadgets, smartphone silhouettes, in rich navy blue and festive gold palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5WZJt_a62YYppU3j_avKEeiK_FffggCQcZ5uHCqFaeGo_I20ROXw_44zslAnYhq-xAXBvM_KirvbwhhTq70awo-Utuf6XASuGCUXYB-d7H7WLE3gxPwcGO8B41dhlV2aUIBn5ZKHlmy6ofVBhnwB20mq2v5FgbeTgGLZUjDSdLcfK6ZrzfiMEtCPbzVwEMyaEL6XB6r5sER5d9LQ7bYykZcG6CyVFEmatK8seY-qI"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md-bold text-body-md text-on-surface truncate">diwali_hero_desktop_1920x600.webp</span>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span class="text-tertiary font-body-md-bold flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">check_circle</span> 240 KB</span>
+<span>• WebP • 1920×600 px</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs w-full sm:w-auto justify-end">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors shadow-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span> Replace
+                </button>
+<button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container/30 transition-colors" title="Delete Asset" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mobile Asset Upload (Crucial Focus) -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant font-body-md-bold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">smartphone</span>
+                Mobile Dedicated Creative (Square / Compact) <span class="text-error">*</span>
+</label>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-body-md-bold">1:1 Ratio Recommended</span>
+<span>800 × 800 px (Max 200KB)</span>
+</div>
+</div>
+<!-- Uploaded State Card Mobile -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md w-full sm:w-auto">
+<div class="w-14 h-14 rounded-lg bg-surface-container-high overflow-hidden relative shrink-0">
+<img class="w-full h-full object-cover" data-alt="Mobile high-contrast Diwali festival celebration graphic showing modern wireless noise-canceling headphones, smartwatch, with glowing festive festive sparklers, saffron orange and midnight blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD69aQmLG5MYZ2r-ZQdUpU66ntbXQWp9yfp44yD4dy_-BafAavSsD6eZsDebABi0kqdYzgO_8QEkX0EXTx0Knuf-p82pqQt98e9vJ7u4gktIQ8pF2DtXnuVPZ1ouoZpwoqumV__-yb9E_L6eyuJHIoldLm_xRV7WuQ6m0G7USFweKfXULY1OUwC9KSF7Zty-jdnkSSFRFyifS0VTZq1CzIyxr8K7hyZBuOtUFUmJ1td"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-md-bold text-body-md text-on-surface truncate">diwali_hero_mobile_800x800.webp</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-[10px]">Active Preview</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline mt-0.5">
+<span class="text-tertiary font-body-md-bold flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">check_circle</span> 110 KB</span>
+<span>• WebP • 800×800 px</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs w-full sm:w-auto justify-end">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors shadow-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">crop</span> Crop / Adjust
+                </button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors shadow-sm flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span> Replace
+                </button>
+</div>
+</div>
+</div>
+<!-- Alt text for SEO -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between" for="altText">
+<span>Alt Text for SEO &amp; Screen Readers <span class="text-error">*</span></span>
+<span class="text-outline font-label-sm text-label-sm">Essential for Tier 2/3 low-bandwidth fallback</span>
+</label>
+<input class="w-full h-11 px-space-lg rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-sm" id="altText" type="text" value="Diwali festival discounts on smartphones, audio, and kitchen appliances"/>
+</div>
+</div>
+<!-- SECTION 3: Scheduling & Audience Visibility -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+</span>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Scheduling &amp; Geo-Audience Visibility</h2>
+<p class="font-label-md text-label-md text-outline">Automate time windows aligned to Indian Standard Time (IST).</p>
+</div>
+</div>
+<!-- Global Enable Toggle -->
+<div class="flex items-center gap-space-sm">
+<span class="font-body-md-bold text-body-md text-on-surface">Live Status:</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="liveStatusToggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between">
+<span>Start Date &amp; Time (IST) <span class="text-error">*</span></span>
+<span class="text-tertiary font-label-sm text-label-sm font-body-md-bold">Starts In 2 Days</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">calendar_today</span>
+<input class="w-full h-12 pl-10 pr-space-lg rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-sm" type="text" value="24 Oct 2024, 00:00 IST"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center justify-between">
+<span>End Date &amp; Time (IST) <span class="text-error">*</span></span>
+<span class="text-outline font-label-sm text-label-sm">Campaign Duration: 12d</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">event_busy</span>
+<input class="w-full h-12 pl-10 pr-space-lg rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-sm" type="text" value="05 Nov 2024, 23:59 IST"/>
+</div>
+</div>
+<!-- Regional Selection -->
+<div class="md:col-span-2 flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Regional Delivery Hubs &amp; State Filters</label>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-wrap items-center gap-space-sm">
+<button class="px-space-md py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1 shadow-sm" type="button">
+<span>Pan-India (All 28 States)</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+<button class="px-space-md py-1 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-md text-label-md flex items-center gap-1 shadow-sm" type="button">
+<span>Karnataka (BLR-01)</span>
+</button>
+<button class="px-space-md py-1 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-md text-label-md flex items-center gap-1 shadow-sm" type="button">
+<span>Maharashtra (BOM-02)</span>
+</button>
+<button class="px-space-md py-1 rounded-full bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors font-label-md text-label-md flex items-center gap-1 shadow-sm" type="button">
+<span>Delhi NCR (DEL-01)</span>
+</button>
+<button class="px-space-sm py-1 rounded-full text-primary hover:bg-primary-fixed/30 font-label-md text-label-md flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span> Add State Filter
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 4: CTA & Deep Link -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg mb-space-2xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[18px]">touch_app</span>
+</span>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Call to Action (CTA) &amp; Deep Link</h2>
+<p class="font-label-md text-label-md text-outline">Direct shoppers to high-conversion catalog destinations.</p>
+</div>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-low font-label-sm text-label-sm text-outline font-body-md-bold">Final Step</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="ctaLabel">CTA Button Label <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full h-12 px-space-lg rounded-xl bg-surface-container-low text-on-surface font-body-md-bold text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-sm" id="ctaLabel" type="text" value="Shop Festive Deals"/>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="font-label-sm text-label-sm text-outline">Suggestions:</span>
+<button class="text-primary hover:underline font-label-sm text-label-sm" onclick="document.getElementById('ctaLabel').value='Explore Offers'; updateCtaText();" type="button">Explore Offers</button>
+<span class="text-outline text-[10px]">•</span>
+<button class="text-primary hover:underline font-label-sm text-label-sm" onclick="document.getElementById('ctaLabel').value='Claim ₹500 Off'; updateCtaText();" type="button">Claim ₹500 Off</button>
+</div>
+</div>
+<!-- Link Target Type Segmented Control -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Target Type</label>
+<div class="grid grid-cols-3 p-1 rounded-xl bg-surface-container-low h-12 items-center">
+<button class="h-full rounded-lg bg-surface-container-lowest font-body-md-bold text-label-md text-primary shadow-sm flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">category</span> Category
+                </button>
+<button class="h-full rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span> Product
+                </button>
+<button class="h-full rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">link</span> Custom URL
+                </button>
+</div>
+</div>
+<div class="md:col-span-2 flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Target Destination Selection</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary text-[20px]">folder_open</span>
+<select class="w-full h-12 pl-10 pr-space-lg rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all appearance-none cursor-pointer shadow-sm">
+<option selected="">Category &gt; Consumer Electronics &amp; Audio (68 Products active)</option>
+<option>Category &gt; Festival Lighting &amp; Decor (142 Products active)</option>
+<option>Category &gt; Smart Televisions &amp; Home Cinema (29 Products active)</option>
+<option>Category &gt; Kitchen &amp; Home Essentials (190 Products active)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[20px]">unfold_more</span>
+</div>
+</div>
+<!-- UTM Tracker Details -->
+<div class="md:col-span-2 flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">analytics</span>
+                  Auto-Generated UTM Campaign Analytics Parameters
+                </label>
+<button class="text-primary hover:underline font-label-sm text-label-sm" type="button">Edit UTM Schema</button>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container font-mono text-label-sm text-on-surface-variant select-all break-all border-0 shadow-inner flex items-center justify-between gap-space-md">
+<span>?utm_source=bharatmart&amp;utm_medium=hero_banner&amp;utm_campaign=diwali2024&amp;utm_content=festive_hero_01</span>
+<button class="p-1 rounded hover:bg-surface-container-highest text-outline hover:text-on-surface shrink-0" title="Copy UTM String" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</form>
+<!-- Right Column: Interactive Live Mobile Preview Panel (approx 40%) -->
+<div class="lg:col-span-5 sticky top-20 flex flex-col gap-space-lg">
+<!-- Live Preview Header & Device Switcher -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-title-md text-title-md text-on-surface">Storefront Live Preview</span>
+</div>
+<!-- Viewport Mode Tabs -->
+<div class="flex items-center p-1 rounded-xl bg-surface-container-low">
+<button class="h-8 px-space-md rounded-lg bg-surface-container-lowest font-body-md-bold text-label-md text-primary shadow-sm flex items-center gap-1" id="tabMobile" type="button">
+<span class="material-symbols-outlined text-[16px]">smartphone</span>
+              Mobile (390px)
+            </button>
+<button class="h-8 px-space-md rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" id="tabDesktop" type="button">
+<span class="material-symbols-outlined text-[16px]">laptop</span>
+              Desktop
+            </button>
+</div>
+</div>
+<!-- Realistic Mobile Phone Mockup Device (390px simulated) -->
+<div class="flex justify-center w-full">
+<div class="w-[390px] bg-inverse-surface rounded-[46px] p-3 shadow-2xl relative select-none">
+<!-- Mobile Hardware Notch & Speaker -->
+<div class="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-4 bg-inverse-surface rounded-full z-30 flex items-center justify-center gap-2">
+<div class="w-10 h-1 bg-outline-variant/30 rounded-full"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant/20"></div>
+</div>
+<!-- Inner Phone Screen Canvas -->
+<div class="w-full bg-[#f1f3f6] rounded-[36px] overflow-hidden flex flex-col h-[740px] relative shadow-inner text-[#212121]">
+<!-- 1. Indian Native Delivery Strip -->
+<div class="bg-[#1f6feb] text-white px-4 pt-8 pb-2 flex items-center justify-between text-[11px] shrink-0 font-medium">
+<div class="flex items-center gap-1 truncate">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="truncate">Deliver to <strong class="font-bold">Rajesh</strong>, Bengaluru 560001</span>
+</div>
+<span class="material-symbols-outlined text-[14px] shrink-0">expand_more</span>
+</div>
+<!-- 2. Storefront App Header -->
+<div class="bg-white px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm shrink-0">
+<div class="flex items-center gap-1.5">
+<div class="w-6 h-6 rounded bg-[#0056c3] flex items-center justify-center text-white text-[11px] font-black italic">BM</div>
+<span class="font-bold text-[14px] tracking-tight text-[#0056c3]">BharatMart</span>
+</div>
+<div class="flex items-center gap-2.5 text-[#424754]">
+<span class="material-symbols-outlined text-[19px]">search</span>
+<span class="material-symbols-outlined text-[19px]">favorite_border</span>
+<div class="relative">
+<span class="material-symbols-outlined text-[19px]">shopping_cart</span>
+<span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-[#ba1a1a] text-white text-[9px] flex items-center justify-center font-bold">3</span>
+</div>
+</div>
+</div>
+<!-- 3. Category Quick Filter Pills -->
+<div class="flex items-center gap-2 px-3 py-2 bg-white border-t border-[#f0f0f0] overflow-x-hidden text-[11px] font-medium shrink-0">
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0056c3]/10 text-[#0056c3] font-bold shrink-0">
+<span class="material-symbols-outlined text-[13px]">bolt</span> Festive Sale
+                </div>
+<div class="px-2.5 py-1 rounded-full bg-[#f1f3f6] text-[#424754] shrink-0">Mobiles</div>
+<div class="px-2.5 py-1 rounded-full bg-[#f1f3f6] text-[#424754] shrink-0">Audio</div>
+<div class="px-2.5 py-1 rounded-full bg-[#f1f3f6] text-[#424754] shrink-0">Appliances</div>
+<div class="px-2.5 py-1 rounded-full bg-[#f1f3f6] text-[#424754] shrink-0">Fashion</div>
+</div>
+<!-- 4. LIVE HERO CAROUSEL CONTAINER (Dynamic Preview Target) -->
+<div class="p-3 bg-[#f1f3f6] shrink-0">
+<div class="relative w-full rounded-2xl overflow-hidden shadow-md bg-gradient-to-br from-[#002244] via-[#004299] to-[#0a1828] text-white flex flex-col justify-between p-4 h-[280px]">
+<!-- Creative Visual Layer -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60 mix-blend-luminosity" data-alt="Dynamic preview background of Diwali celebration with golden diyas, modern wireless gadgets, electronics deals with festive sparkles in indigo and gold." id="livePreviewImg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA30pK82GcK7DDPAquR5WSbS3H5-8Ali4aKsBdfaA0FCGllRaO33aEbuM-RtxQnyKeEN1i4Pt_H0kfUC61Yp5CiPjX5LMzgtczzcko77QNt4vfJ0-SJ8etYMVfrRAaATNmeyES408v9ZLbr82Wj8o0y7O4BTTsERSAlyeY7hKTvm0WpPvYYGIJ1qbzkq4WsfkcfK0mMqp24PJdXLfTJY08vUgZWH3uQxqXa6tB1_Ah"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
+</div>
+<!-- Top Tag & Sparkle -->
+<div class="relative z-10 flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-[#fd9e00] text-black font-extrabold text-[10px] tracking-wide uppercase flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[12px]">local_fire_department</span>
+                      DIWALI DHAMAKA
+                    </span>
+<span class="px-2 py-0.5 rounded-md bg-black/40 backdrop-blur-md text-white font-mono text-[9px]">Sponsored</span>
+</div>
+<!-- Banner Dynamic Content -->
+<div class="relative z-10 flex flex-col gap-1.5 mt-auto">
+<span class="text-[#82db7e] font-bold text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                      Extra ₹1,500 off on SBI &amp; HDFC Cards
+                    </span>
+<h3 class="font-bold text-[18px] leading-tight text-white tracking-tight drop-shadow-sm" id="liveTitleText">
+                      Diwali Mega Electronics Fest - Up to 60% Off
+                    </h3>
+<div class="pt-2 flex items-center justify-between">
+<button class="px-4 py-2 rounded-xl bg-[#2874F0] hover:bg-[#1a5bc4] text-white text-[12px] font-bold shadow-md flex items-center gap-1 active:scale-95 transition-all" id="liveCtaBtn" type="button">
+<span id="liveCtaText">Shop Festive Deals</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+<span class="text-white/80 text-[10px] font-medium">*T&amp;C Apply • Limited Stock</span>
+</div>
+</div>
+<!-- Carousel Dots -->
+<div class="absolute bottom-2 right-3 z-10 flex items-center gap-1">
+<span class="w-3.5 h-1.5 rounded-full bg-[#2874F0]"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+</div>
+</div>
+</div>
+<!-- 5. Mock Storefront Feed Underneath (Simulated Consumer Journey) -->
+<div class="px-3 flex flex-col gap-2.5 overflow-hidden flex-1 pb-14">
+<div class="flex items-center justify-between pt-1">
+<span class="font-bold text-[13px] text-[#212121]">Flash Festive Deals</span>
+<span class="text-[#0056c3] text-[11px] font-bold flex items-center">View All <span class="material-symbols-outlined text-[12px]">chevron_right</span></span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<!-- Product Card Mock 1 -->
+<div class="p-2 bg-white rounded-xl shadow-sm flex flex-col gap-1.5">
+<div class="h-20 bg-[#f1f3f6] rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="High quality ANC Wireless Over-ear Headphones in sleek matte black packaging with gold metallic branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9by_L8hX9iOy9_5hoi59BDWrewAwUcmLd3lUYGS3kiWGRJ3D2_Gq8NQwIeUyn4zgnVZCitYXNEd8hbmQlEKEXj9gWMOnS35fXDkd9DScRyW0cFJwTsleGz0lwhuFLO60aNpr69q5Mh2G82oEfXHbo42rZPGULgIvatIGqjHHiCdufzXzNDejB-T11biUnVfbu0O9GFWtE1z3HuzqjE_7B1FHLzc78E2P65Oe5GDAq"/>
+<span class="absolute top-1 left-1 bg-[#388e3c] text-white text-[9px] font-bold px-1 rounded">4.4 ★</span>
+</div>
+<span class="text-[11px] font-semibold text-[#212121] truncate">Sony WH-1000XM4 ANC</span>
+<div class="flex items-baseline gap-1">
+<span class="text-[13px] font-bold text-[#212121]">₹19,990</span>
+<span class="text-[10px] text-[#878787] line-through">₹29,990</span>
+</div>
+<span class="text-[10px] font-bold text-[#388e3c]">33% Off with Card</span>
+</div>
+<!-- Product Card Mock 2 -->
+<div class="p-2 bg-white rounded-xl shadow-sm flex flex-col gap-1.5">
+<div class="h-20 bg-[#f1f3f6] rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Latest flagship 5G smartphone with bezel-less AMOLED display showing colorful wallpaper on clean studio surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtQAIJSngo0oGVl_3NImxdNAIO0UMtOdQFBzxD4EjyUbnlUfUllWjd4OJCmIQjWcFKmmBId_rgq_Nea-SgjwAapCpVd83vyuy2JxLkCwBkMueXikTy-SyR5xG7xXdW1ePJnBhX_95TYUr0_xiq1SzAtn1JwPj_9K8RWKcYG6raftutuLcVZPJBPrJf3bLaZro8UginKOASc5s1bQMxkIKUfQf3tvAZOnVf74ZX71JS"/>
+<span class="absolute top-1 left-1 bg-[#388e3c] text-white text-[9px] font-bold px-1 rounded">4.6 ★</span>
+</div>
+<span class="text-[11px] font-semibold text-[#212121] truncate">Galaxy S23 5G 256GB</span>
+<div class="flex items-baseline gap-1">
+<span class="text-[13px] font-bold text-[#212121]">₹49,999</span>
+<span class="text-[10px] text-[#878787] line-through">₹74,999</span>
+</div>
+<span class="text-[10px] font-bold text-[#388e3c]">₹5,000 Exchange Bonus</span>
+</div>
+</div>
+</div>
+<!-- 6. Mobile Bottom App Bar -->
+<div class="absolute bottom-0 left-0 right-0 h-14 bg-white/95 backdrop-blur-md border-t border-[#e0e0e0] flex items-center justify-around text-[#727786] text-[10px]">
+<div class="flex flex-col items-center gap-0.5 text-[#0056c3] font-bold">
+<span class="material-symbols-outlined text-[19px]">home</span>
+<span>Home</span>
+</div>
+<div class="flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined text-[19px]">category</span>
+<span>Categories</span>
+</div>
+<div class="flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+<span>Offers</span>
+</div>
+<div class="flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined text-[19px]">person</span>
+<span>Account</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Validation & Compliance Indicator Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-body-md-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+              Automated Storefront UX Validation
+            </span>
+<span class="px-space-xs py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-body-md-bold">100% Ready</span>
+</div>
+<div class="grid grid-cols-1 gap-1.5 text-label-md font-body-md">
+<div class="flex items-center justify-between text-on-surface-variant py-0.5">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">image_aspect_ratio</span>
+                Mobile resolution optimal (800 × 800 px)
+              </span>
+<span class="text-tertiary font-body-md-bold">Passed</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-0.5">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">touch_app</span>
+                Interactive touch target &gt; 48px
+              </span>
+<span class="text-tertiary font-body-md-bold">52px OK</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant py-0.5">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">contrast</span>
+                Text contrast ratio 5.1:1 on dark scrim
+              </span>
+<span class="text-tertiary font-body-md-bold">WCAG AA</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Synchronization Script -->
+<script>
+    (function initBannerPreviewSync() {
+      const titleInput = document.getElementById('bannerTitle');
+      const liveTitleText = document.getElementById('liveTitleText');
+      const charCounter = document.getElementById('titleCharCount');
+      
+      const ctaInput = document.getElementById('ctaLabel');
+      const liveCtaText = document.getElementById('liveCtaText');
+
+      if (titleInput && liveTitleText) {
+        titleInput.addEventListener('input', function(e) {
+          const val = e.target.value.trim();
+          liveTitleText.textContent = val.length > 0 ? val : 'Festive Deals - Up to 60% Off';
+          if (charCounter) {
+            charCounter.textContent = e.target.value.length + ' / 80 chars';
+          }
+        });
+      }
+
+      window.updateCtaText = function() {
+        if (ctaInput && liveCtaText) {
+          liveCtaText.textContent = ctaInput.value;
+        }
+      };
+
+      if (ctaInput && liveCtaText) {
+        ctaInput.addEventListener('input', function(e) {
+          liveCtaText.textContent = e.target.value.trim() || 'Shop Now';
+        });
+      }
+
+      // Tab switcher preview mock
+      const tabMobile = document.getElementById('tabMobile');
+      const tabDesktop = document.getElementById('tabDesktop');
+
+      if (tabMobile && tabDesktop) {
+        tabDesktop.addEventListener('click', function() {
+          tabDesktop.className = 'h-8 px-space-md rounded-lg bg-surface-container-lowest font-body-md-bold text-label-md text-primary shadow-sm flex items-center gap-1';
+          tabMobile.className = 'h-8 px-space-md rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1';
+        });
+
+        tabMobile.addEventListener('click', function() {
+          tabMobile.className = 'h-8 px-space-md rounded-lg bg-surface-container-lowest font-body-md-bold text-label-md text-primary shadow-sm flex items-center gap-1';
+          tabDesktop.className = 'h-8 px-space-md rounded-lg text-outline hover:text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1';
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

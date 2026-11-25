@@ -1,0 +1,148 @@
+### BharatEcommerce Admin Catalogue & CMS API Requests
+@baseUrl = http://localhost:4000/api/v1/admin
+@authUrl = http://localhost:4000/api/v1/auth
+@token = {{adminLogin.response.body.data.accessToken}}
+
+### 1. Admin Login (Owner) to acquire Bearer Token
+# @name adminLogin
+POST {{authUrl}}/admin/login
+Content-Type: application/json
+
+{
+  "email": "owner@bharatecommerce.in",
+  "password": "{{$dotenv DEFAULT_DEV_PASSWORD}}",
+  "clientType": "web"
+}
+
+### 2. Admin Categories: List All
+GET {{baseUrl}}/categories
+Authorization: Bearer {{token}}
+
+### 3. Admin Categories: Create New Category
+POST {{baseUrl}}/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Handloom Sarees",
+  "slug": "handloom-sarees",
+  "description": "Authentic Indian handwoven sarees",
+  "icon": "sparkles",
+  "sortOrder": 1,
+  "isActive": true
+}
+
+### 4. Admin Categories: Reorder
+POST {{baseUrl}}/categories/reorder
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "orders": [
+    { "id": "sample-cat-id-1", "sortOrder": 1 },
+    { "id": "sample-cat-id-2", "sortOrder": 2 }
+  ]
+}
+
+### 5. Admin Products: List with Filters & Pagination
+GET {{baseUrl}}/products?page=1&limit=20&status=ACTIVE
+Authorization: Bearer {{token}}
+
+### 6. Admin Products: Create Product
+POST {{baseUrl}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Kanchipuram Pure Mulberry Silk Saree",
+  "slug": "kanchipuram-pure-mulberry-silk-saree",
+  "sku": "BHR-KAN-001",
+  "categoryId": "sample-category-id",
+  "brand": "Bharat Heritage",
+  "description": "Handwoven pure silk saree with zari border",
+  "mrpPaise": 1899900,
+  "pricePaise": 1499900,
+  "stock": 10,
+  "hsnCode": "5007",
+  "gstRate": 5,
+  "status": "ACTIVE",
+  "isFeatured": true,
+  "variants": [
+    {
+      "name": "Royal Maroon",
+      "sku": "BHR-KAN-001-MRN",
+      "mrpPaise": 1899900,
+      "pricePaise": 1499900,
+      "stock": 5,
+      "options": { "color": "Maroon" }
+    },
+    {
+      "name": "Peacock Green",
+      "sku": "BHR-KAN-001-GRN",
+      "mrpPaise": 1899900,
+      "pricePaise": 1499900,
+      "stock": 5,
+      "options": { "color": "Green" }
+    }
+  ],
+  "specifications": [
+    { "key": "Fabric", "value": "Pure Mulberry Silk" },
+    { "key": "Weave", "value": "Kanchipuram Handloom" },
+    { "key": "Zari", "value": "Pure Silver Dipped Gold" }
+  ]
+}
+
+### 7. Admin Products: Duplicate Product
+POST {{baseUrl}}/products/sample-product-id/duplicate
+Authorization: Bearer {{token}}
+
+### 8. Admin Products: Bulk Status Update
+POST {{baseUrl}}/products/bulk-status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "productIds": ["sample-id-1", "sample-id-2"],
+  "status": "ARCHIVED"
+}
+
+### 9. Admin Products: Export CSV
+GET {{baseUrl}}/products/export?category=ethnic-wear
+Authorization: Bearer {{token}}
+
+### 10. Admin Banners: List All
+GET {{baseUrl}}/banners
+Authorization: Bearer {{token}}
+
+### 11. Admin Banners: Create Banner
+POST {{baseUrl}}/banners
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Grand Handloom Festival",
+  "subtitle": "Flat 30% Off Authentic Weaves",
+  "placement": "HERO_MAIN",
+  "imageUrl": "/uploads/banners/handloom-hero.webp",
+  "targetType": "CATEGORY",
+  "targetValue": "ethnic-wear",
+  "sortOrder": 1,
+  "isActive": true
+}
+
+### 12. Admin Homepage Sections: List All
+GET {{baseUrl}}/homepage-sections
+Authorization: Bearer {{token}}
+
+### 13. Admin Homepage Sections: Toggle Visibility
+PATCH {{baseUrl}}/homepage-sections/sample-section-id/visibility
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "isVisible": false
+}
+
+### 14. Admin Campaigns: List All
+GET {{baseUrl}}/campaigns
+Authorization: Bearer {{token}}

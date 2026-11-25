@@ -1,0 +1,68 @@
+export const INITIAL_CATEGORIES = [
+  {
+    id: 'cat_ethnic',
+    name: 'Ethnic & Festive Wear',
+    slug: 'ethnic-wear',
+    itemCount: 18,
+    active: true,
+    displayOrder: 1,
+    image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300',
+    subcategories: [
+      { id: 'sub_banarasi', name: 'Banarasi Sarees', count: 8 },
+      { id: 'sub_kanjeevaram', name: 'Kanjeevaram Silk', count: 6 },
+      { id: 'sub_chanderi', name: 'Chanderi Brocade', count: 4 },
+    ],
+  },
+  {
+    id: 'cat_mens',
+    name: 'Men Handloom & Kurtas',
+    slug: 'mens-handloom',
+    itemCount: 10,
+    active: true,
+    displayOrder: 2,
+    image: 'https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=300',
+    subcategories: [
+      { id: 'sub_kurta_sets', name: 'Kurta Pajama Sets', count: 6 },
+      { id: 'sub_nehru_jackets', name: 'Nehru Jackets & Bandhgalas', count: 4 },
+    ],
+  },
+  {
+    id: 'cat_shawls',
+    name: 'Heritage Shawls & Dupattas',
+    slug: 'shawls-dupattas',
+    itemCount: 7,
+    active: true,
+    displayOrder: 3,
+    image: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=300',
+    subcategories: [
+      { id: 'sub_pashmina', name: 'Kashmiri Pashmina', count: 4 },
+      { id: 'sub_tussar', name: 'Tussar Silk Dupattas', count: 3 },
+    ],
+  },
+  {
+    id: 'cat_jewellery',
+    name: 'Temple & Kundan Jewellery',
+    slug: 'jewellery',
+    itemCount: 8,
+    active: true,
+    displayOrder: 4,
+    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300',
+    subcategories: [
+      { id: 'sub_temple_sets', name: 'Gold-Plated Temple Sets', count: 5 },
+      { id: 'sub_kundan', name: 'Jadau & Kundan Chokers', count: 3 },
+    ],
+  },
+  {
+    id: 'cat_home',
+    name: 'Handcrafted Home Decor',
+    slug: 'home-decor',
+    itemCount: 6,
+    active: true,
+    displayOrder: 5,
+    image: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=300',
+    subcategories: [
+      { id: 'sub_brass', name: 'Brass Diyas & Idols', count: 3 },
+      { id: 'sub_cushions', name: 'Embroidered Cushion Covers', count: 3 },
+    ],
+  },
+];

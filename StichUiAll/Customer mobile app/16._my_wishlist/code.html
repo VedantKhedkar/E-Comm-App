@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-dim': '#cbdbf5', 'surface-container-lowest': '#ffffff', 'on-primary-fixed': '#001453', 'on-tertiary-container': '#3fd298', 'on-tertiary-fixed': '#002113', 'surface-container-high': '#dce9ff', 'on-primary': '#ffffff', 'on-tertiary': '#ffffff', 'on-primary-fixed-variant': '#173bab', 'primary': '#00288e', 'inverse-surface': '#213145', 'primary-fixed-dim': '#b8c4ff', 'inverse-on-surface': '#eaf1ff', 'inverse-primary': '#b8c4ff', 'surface-bright': '#f8f9ff', 'secondary-fixed': '#ffdbca', 'on-primary-container': '#a8b8ff', 'on-background': '#0b1c30', 'outline-variant': '#c4c5d5', 'tertiary-fixed': '#6ffbbe', 'tertiary': '#003d27', 'on-secondary-fixed': '#341100', 'tertiary-container': '#00563a', 'on-secondary': '#ffffff', 'on-error-container': '#93000a', 'surface-tint': '#3755c3', 'surface-container-highest': '#d3e4fe', 'on-tertiary-fixed-variant': '#005236', 'primary-container': '#1e40af', 'error-container': '#ffdad6', 'on-surface': '#0b1c30', 'primary-fixed': '#dde1ff', 'surface': '#f8f9ff', 'on-surface-variant': '#444653', 'secondary-fixed-dim': '#ffb690', 'on-error': '#ffffff', 'surface-container-low': '#eff4ff', 'background': '#f8f9ff', 'surface-container': '#e5eeff', 'surface-variant': '#d3e4fe', 'on-secondary-fixed-variant': '#783200', 'secondary': '#9d4300', 'outline': '#757684', 'tertiary-fixed-dim': '#4edea3', 'error': '#ba1a1a', 'on-secondary-container': '#5c2400', 'secondary-container': '#fd761a' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'space-xl': '2.5rem', 'margin': '1rem', 'space-xs': '0.25rem', 'space-md': '1rem', 'gutter': '1rem', 'space-sm': '0.5rem', 'gutter-desktop': '1.5rem', 'margin-desktop': '2.5rem', 'space-lg': '1.5rem' }, fontFamily: { 'label-md': ['Inter'], 'price-hero': ['Inter'], 'display-lg': ['Inter'], 'headline-lg': ['Inter'], 'body-lg': ['Inter'], 'body-md': ['Inter'], 'label-xs': ['Inter'], 'body-sm': ['Inter'], 'label-lg': ['Inter'], 'headline-lg-mobile': ['Inter'], 'price-card': ['Inter'], 'headline-md': ['Inter'], 'headline-sm': ['Inter'] }, fontSize: { 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'price-hero': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }], 'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '700' }], 'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }], 'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }], 'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'label-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }], 'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }], 'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }], 'price-card': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }], 'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }], 'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">My Wishlist</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Search" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Share" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 pb-20 bg-surface"><div class="flex flex-col w-full pb-6">
+<!-- Subtle Trust Ribbon -->
+<div class="bg-surface-container-high px-gutter py-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="font-label-xs text-label-xs text-on-surface truncate">
+      Guaranteed 100% Genuine Handloom <span class="text-on-surface-variant">•</span> Free Express Returns
+    </p>
+</div>
+<!-- Wishlist Summary & Action Header -->
+<div class="px-gutter pt-3 pb-2 flex items-center justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Saved Creations</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary-container"></span>
+        4 Handcrafted Items Saved
+      </p>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-9 px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center transition-colors active:scale-95" id="select-btn" onclick="toggleBulkSelect()">
+        Select
+      </button>
+<button class="h-9 px-3 rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md flex items-center gap-1 shadow-sm transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span>Move All</span>
+</button>
+</div>
+</div>
+<!-- Price Drop Micro Alert Banner -->
+<div class="px-gutter py-1.5">
+<div class="bg-gradient-to-r from-tertiary-container/10 via-tertiary-fixed-dim/20 to-surface-container rounded-xl p-3 flex items-start gap-2.5 shadow-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]">trending_down</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-tertiary font-bold">Price Drop Alert</span>
+<span class="px-1.5 py-0.2 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs">Saved ₹1,500</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+          Good news! Price dropped on your saved Banarasi Saree since you added it.
+        </p>
+</div>
+</div>
+</div>
+<!-- 2-Column Luxury Product Grid -->
+<div class="px-gutter py-3">
+<div class="grid grid-cols-2 gap-3">
+<!-- Item 1: Midnight Blue Banarasi Saree -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between overflow-hidden group">
+<div class="relative w-full aspect-[4/5] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Exquisite royal midnight blue Katan silk Banarasi saree draped on a vintage royal brass bust, showing intricate real zari brocade floral jaal motifs and an opulent pallu with gold threads, dramatic Indian editorial lighting, soft deep navy and rich gold tones, high-end fashion catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCawpZmP-DiP6Nijp3VzJ7nE96XvynhGYhznuiXQZikVC6WUtoRQ7M3kqJH9yx5_whXaJDNiPgJ3zk5G7HN5oFPUbAA8MPD4x7xZFCZAcjGqfJtmFvPGujwLbzwMDH8EnEMhasksrwZDTp8f5CTOT6TAg79mKzg3fnNQ2eeT9LfGeG3fg5IAVEKLPQnGO0-YQ-ZjQ3RqQ0f8OxgWS21HY3AX0Xr0yqC97xWUzcmTm6L"/>
+<!-- Discount Pill -->
+<span class="absolute top-2 left-2 bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs px-1.5 py-0.5 rounded-full font-bold shadow-sm">
+            45% OFF
+          </span>
+<!-- Wishlist Toggle / Remove Button -->
+<button aria-label="Remove item" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-secondary shadow-sm active:scale-90 transition-transform" onclick="toggleWishItem(this)">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<!-- Urgency stock badge -->
+<div class="absolute bottom-2 left-2 right-2">
+<span class="inline-flex items-center gap-1 bg-error-container text-on-error-container font-label-xs text-label-xs px-2 py-0.5 rounded-md backdrop-blur-sm shadow-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+              Only 2 Left
+            </span>
+</div>
+</div>
+<div class="p-2.5 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.9</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">(420)</span>
+</div>
+<h2 class="font-label-lg text-label-lg text-on-surface line-clamp-2 mt-1 leading-snug">
+              Royal Midnight Blue Katan Silk Banarasi Saree
+            </h2>
+<div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+<span class="font-price-card text-price-card text-on-surface">₹14,499</span>
+<span class="font-label-xs text-label-xs text-outline line-through">₹26,500</span>
+</div>
+</div>
+<button class="mt-2.5 w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-transform">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Move to Bag</span>
+</button>
+</div>
+</div>
+<!-- Item 2: Crimson Raw Silk Lehenga -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between overflow-hidden group">
+<div class="relative w-full aspect-[4/5] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Regal crimson red hand-embroidered raw silk bridal lehenga with heavy zardozi, dabka, and pearl embellishments, exhibited in a minimalist Indian royal palace archway with soft warm sunbeams, warm amber shadows, rich crimson fabric, heirloom craft aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9dVhbhELNXGMJlmAs0R7yoBH0LmI-pAgn7gdYoLhmcAA-t8u2_z2SNe-dUKYjvb8tKK1vhfoq9G3tZriXErmJZu9Wuk_ZsxEoe2PvPKz_vsgPckwqvKWs5lXUlQ8-0Kg3PpU0ENjsBAKe3byaGkXPAOBzr_3caLsTzCfXMeOpYjoXUx55UM_J-kYfl2geYq9xj0tPkr73-v84ASLcbcmyb6aNjOzrv_fCizgHt0mQ"/>
+<span class="absolute top-2 left-2 bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs px-1.5 py-0.5 rounded-full font-bold shadow-sm">
+            35% OFF
+          </span>
+<button aria-label="Remove item" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-secondary shadow-sm active:scale-90 transition-transform" onclick="toggleWishItem(this)">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 right-2">
+<span class="inline-flex items-center gap-1 bg-surface-container-highest text-on-surface font-label-xs text-label-xs px-2 py-0.5 rounded-md backdrop-blur-sm shadow-xs font-semibold">
+<span class="material-symbols-outlined text-[12px] text-secondary">update</span>
+              Restock 28 Oct
+            </span>
+</div>
+</div>
+<div class="p-2.5 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.8</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">(188)</span>
+</div>
+<h2 class="font-label-lg text-label-lg text-on-surface line-clamp-2 mt-1 leading-snug">
+              Crimson Hand-embroidered Raw Silk Lehenga
+            </h2>
+<div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+<span class="font-price-card text-price-card text-on-surface">₹38,999</span>
+<span class="font-label-xs text-label-xs text-outline line-through">₹59,999</span>
+</div>
+</div>
+<button class="mt-2.5 w-full h-10 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-transform">
+<span class="material-symbols-outlined text-[18px] text-primary">notifications_active</span>
+<span>Pre-order</span>
+</button>
+</div>
+</div>
+<!-- Item 3: Heritage Bandhgala Jacket -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between overflow-hidden group">
+<div class="relative w-full aspect-[4/5] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Imperial navy blue bandhgala tailored suit jacket tailored from pure raw silk with intricately carved antique brass button detailing, positioned neatly on a dark wooden mannequin, premium bespoke menswear photography, studio rim lighting, luxury craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsxR4AMOFDy-_H24gZYWZzYlAtvGEqNB-MG15KKsuj2C8LgaQe8BohTBEhwMxN-W_bbFCI2rLs2Pj7OkuNzqOOIUORVhNqGpWTLkWxLAPo7UfQIcE5N7KLio_hLe2PRwy8xQ4ZeJaHbrMC_HcvcfAClvU2-kQmaCpl1Vgk8zkF6XE0RYE2ULGZXA1Brpr9xapuRCvG-CetAGw1fzdYwwLdFP1Y4eFNMJBmP_jMaNDB"/>
+<span class="absolute top-2 left-2 bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs px-1.5 py-0.5 rounded-full font-bold shadow-sm">
+            30% OFF
+          </span>
+<button aria-label="Remove item" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-secondary shadow-sm active:scale-90 transition-transform" onclick="toggleWishItem(this)">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 right-2">
+<span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-label-xs text-label-xs px-2 py-0.5 rounded-md backdrop-blur-sm shadow-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+              Sizes 38, 40, 42
+            </span>
+</div>
+</div>
+<div class="p-2.5 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.9</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">(312)</span>
+</div>
+<h2 class="font-label-lg text-label-lg text-on-surface line-clamp-2 mt-1 leading-snug">
+              Heritage Bandhgala Jacket in Pure Raw Silk
+            </h2>
+<div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+<span class="font-price-card text-price-card text-on-surface">₹18,500</span>
+<span class="font-label-xs text-label-xs text-outline line-through">₹26,500</span>
+</div>
+</div>
+<button class="mt-2.5 w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-transform">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Move to Bag</span>
+</button>
+</div>
+</div>
+<!-- Item 4: Festive Sage Emerald Chanderi Kurta Set -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between overflow-hidden group">
+<div class="relative w-full aspect-[4/5] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Refined sage green Chanderi silk festive men kurta set with subtle zari border work along the placket and cuffs, laid out over handmade ivory cotton paper with marigold petal accents, organic natural daylight, warm minimalist luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyMPdBl-wQqCy4RfoToyxZYjc8VnJ2zu7mx4LtnhsTV2LoZ0j2POJ1eLZbnA1Y77jAmAlXJn7_mizt602jnJ8I50JaNkkA5Rq2AXUF-XM-Zbv6Ge5jprfZt9ds_GUcSxGScAvbRMoJ5F_1CNA5_8XjGBfN2eikD6r7G0Naa9inUOeDrv6TD61twyT4mynLY0tsV11Y0jh-BG4BDW4737kKHtPyGWeoYl52jRm70IMH"/>
+<span class="absolute top-2 left-2 bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs px-1.5 py-0.5 rounded-full font-bold shadow-sm">
+            40% OFF
+          </span>
+<button aria-label="Remove item" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center text-secondary shadow-sm active:scale-90 transition-transform" onclick="toggleWishItem(this)">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-2 left-2 right-2">
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-on-tertiary-container font-label-xs text-label-xs px-2 py-0.5 rounded-md backdrop-blur-sm shadow-xs font-semibold">
+<span class="material-symbols-outlined text-[12px] text-tertiary">local_shipping</span>
+              Next-Day Delivery
+            </span>
+</div>
+</div>
+<div class="p-2.5 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.7</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">(95)</span>
+</div>
+<h2 class="font-label-lg text-label-lg text-on-surface line-clamp-2 mt-1 leading-snug">
+              Handwoven Chanderi Silk Festive Kurta Set
+            </h2>
+<div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+<span class="font-price-card text-price-card text-on-surface">₹6,299</span>
+<span class="font-label-xs text-label-xs text-outline line-through">₹10,500</span>
+</div>
+</div>
+<button class="mt-2.5 w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-transform">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span>Move to Bag</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Reassurance Micro-banner -->
+<div class="px-gutter py-2">
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">handyman</span>
+</div>
+<div class="min-w-0">
+<h3 class="font-label-md text-label-md text-on-surface">Artisan Direct Sourcing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Crafted by award-winning master weavers across Varanasi &amp; Chanderi.</p>
+</div>
+</div>
+</div>
+<!-- Recommendations Carousel: Recently Viewed -->
+<div class="mt-4">
+<div class="px-gutter flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">history</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recently Viewed by You</h2>
+</div>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Explore All</a>
+</div>
+<!-- Horizontal Scrollable Rail -->
+<div class="flex gap-3 overflow-x-auto px-gutter pb-2 no-scrollbar scroll-smooth">
+<!-- Mini Reco Card 1 -->
+<div class="shrink-0 w-36 bg-surface-container-lowest rounded-xl shadow-sm p-2 flex flex-col justify-between">
+<div class="w-full aspect-square bg-surface-container rounded-lg overflow-hidden relative mb-2">
+<img class="w-full h-full object-cover" data-alt="Kashmiri pure pashmina hand-spun shawl draped elegantly over dark velvet, featuring delicate micro sozni needlework embroidery along borders, soft morning window light, high-end Indian winter wear, muted warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1TY6_mzxFfDyFjaqfPj17-UwP7oZMIfBL1zWfB_8KMouo7K5su0DgdrBoZPAQ3Hl1741Rtcjn0aUwrEcfrb1HSUX9rM6SxOY19JiI4urAsz0aN5vYN-32Y81czC1okhlGLxQn4tmV7DPGG3ShXnPR8fuWsk2dLQU5q4jXWXKB813vh-EfOGLZZX4EODh4Yupl5zGM3INlW2SaVRBGswdNY9F4bxRY5zba8pPT-kXq"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/80 text-on-surface font-label-xs text-label-xs px-1 rounded">Pure Pashmina</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface line-clamp-1">Sozni Embroidered Shawl</p>
+<span class="font-price-card text-[15px] leading-5 text-on-surface mt-0.5">₹22,900</span>
+<button class="mt-2 w-full h-8 rounded-lg bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Wishlist</span>
+</button>
+</div>
+<!-- Mini Reco Card 2 -->
+<div class="shrink-0 w-36 bg-surface-container-lowest rounded-xl shadow-sm p-2 flex flex-col justify-between">
+<div class="w-full aspect-square bg-surface-container rounded-lg overflow-hidden relative mb-2">
+<img class="w-full h-full object-cover" data-alt="Traditional handcrafted polki and emerald choker necklace placed on raw sandstone block, fine Indian bridal kundan jewelry with micro seed pearls, golden shimmer reflections, artisan heritage styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSyiRX4nyXMM2AN58nNYGj_xS_23qonsfxLut2c2UedgyfDGYa_punMvNGRVmZWnhbypWP4XuYM8neHqDZ8iMQ2QNAKrCwb81vcfmagPptyUIJWzUFd5mLaHTK6GvSiATjnnvQB7AflPazKFpcdn4AI49IfeeGGmq0d5KDM74mKQNymNEKoeck1RhRWfHIBY2hMMMZnJErtubrJabS3a3DTce2Cgchc7-WXGfbcksm"/>
+<span class="absolute top-1 left-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs px-1 rounded font-bold">20% OFF</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface line-clamp-1">Kundan Jadau Choker</p>
+<span class="font-price-card text-[15px] leading-5 text-on-surface mt-0.5">₹45,000</span>
+<button class="mt-2 w-full h-8 rounded-lg bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Wishlist</span>
+</button>
+</div>
+<!-- Mini Reco Card 3 -->
+<div class="shrink-0 w-36 bg-surface-container-lowest rounded-xl shadow-sm p-2 flex flex-col justify-between">
+<div class="w-full aspect-square bg-surface-container rounded-lg overflow-hidden relative mb-2">
+<img class="w-full h-full object-cover" data-alt="Mustard yellow tussar silk saree with tribal temple border weaving, displayed draped with clay pottery accents, rich natural warm lighting, earthy Indian handloom aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5BzH-sJRZzS2x8kjIejP6b5txMZFRnVEf5q7flDDgwNS5zMZVvrOwQUiMkBydEVXQPd6Fvu_uONxAvaeJ5I8RhKkRNKGVjrWfbKwIRNLsKaYvRLpKmc2f4YUQlyNZSbls6OFu7kq0Dbe9VeOdlYeBP1FyOD5TkaI38Wn_eW5BtX0Rf_VfAKX9hh7l--9XzYF3MNNf31OopmF3JyKmos-7iG4rqPChJ8SASYlR5fLK"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface line-clamp-1">Tussar Silk Temple Saree</p>
+<span class="font-price-card text-[15px] leading-5 text-on-surface mt-0.5">₹8,750</span>
+<button class="mt-2 w-full h-8 rounded-lg bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Wishlist</span>
+</button>
+</div>
+<!-- Mini Reco Card 4 -->
+<div class="shrink-0 w-36 bg-surface-container-lowest rounded-xl shadow-sm p-2 flex flex-col justify-between">
+<div class="w-full aspect-square bg-surface-container rounded-lg overflow-hidden relative mb-2">
+<img class="w-full h-full object-cover" data-alt="Handcrafted leather Kolhapuri sandals with intricate braided weave and antique brass embellishments, photographed on a terracotta tile, earthy tones, luxury Indian footwear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9ECi6j0jdvw84uyfMjSQYY66uPGY_9YcuRO3lj5QamjxJppPQW-BGEXe1Jh5EI7x5WtrJ580uTCIfA1c3FvNERANKIBXXtjD4roCxUndpTXQlEWwBCLKFU9bP-nSds4RirDO5xcILWu4DWsnHj3IY2GSmbzXVCD2mktJmVgee4Y48lL-VF4yPYZ6L673iWk5mLnZOVTsaihFTabnXzjXbfrC3vXx5XXFC0pPUceCv"/>
+</div>
+<p class="font-label-md text-label-md text-on-surface line-clamp-1">Artisan Kolhapuri Mojari</p>
+<span class="font-price-card text-[15px] leading-5 text-on-surface mt-0.5">₹3,499</span>
+<button class="mt-2 w-full h-8 rounded-lg bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Wishlist</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function toggleWishItem(button) {
+    const icon = button.querySelector('.material-symbols-outlined');
+    if (icon) {
+      const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+      if (isFilled) {
+        icon.style.fontVariationSettings = "'FILL' 0";
+        icon.textContent = "favorite";
+        button.classList.remove("text-secondary");
+        button.classList.add("text-on-surface-variant");
+      } else {
+        icon.style.fontVariationSettings = "'FILL' 1";
+        icon.textContent = "favorite";
+        button.classList.add("text-secondary");
+        button.classList.remove("text-on-surface-variant");
+      }
+    }
+  }
+
+  let isSelecting = false;
+  function toggleBulkSelect() {
+    isSelecting = !isSelecting;
+    const btn = document.getElementById('select-btn');
+    if (btn) {
+      if (isSelecting) {
+        btn.textContent = "Done";
+        btn.classList.add("bg-primary", "text-on-primary");
+        btn.classList.remove("bg-surface-container", "text-on-surface");
+      } else {
+        btn.textContent = "Select";
+        btn.classList.remove("bg-primary", "text-on-primary");
+        btn.classList.add("bg-surface-container", "text-on-surface");
+      }
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)]" data-active-classes="text-primary font-bold"><div class="h-14 px-space-xs flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-xs text-label-xs">Home</span></a><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="categories" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="font-label-xs text-label-xs">Categories</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[48px] min-h-[44px] gap-0.5 transition-colors text-primary font-bold" data-path="my-wishlist" href="#"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="font-label-xs text-label-xs">Wishlist</span></a><a class="relative flex flex-col items-center justify-center min-w-[48px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="empty-cart" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute -top-1.5 -right-2 bg-secondary text-on-secondary font-label-xs text-[10px] min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center font-bold">2</span></div><span class="font-label-xs text-label-xs">Cart</span></a><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="account" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-label-xs text-label-xs">Account</span></a></div></nav></body></html>

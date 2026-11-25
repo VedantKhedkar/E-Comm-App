@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_partner_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#b8c4ff", "tertiary-fixed": "#6ffbbe", "surface-container": "#e5eeff", "on-secondary-container": "#5c2400", "on-tertiary": "#ffffff", "on-error": "#ffffff", "secondary-fixed": "#ffdbca", "on-surface": "#0b1c30", "surface-dim": "#cbdbf5", "tertiary-fixed-dim": "#4edea3", "surface-bright": "#f8f9ff", "inverse-surface": "#213145", "surface-tint": "#3755c3", "on-primary-container": "#a8b8ff", "primary": "#00288e", "surface-container-high": "#dce9ff", "on-secondary-fixed": "#341100", "background": "#f8f9ff", "outline-variant": "#c4c5d5", "surface-container-low": "#eff4ff", "on-background": "#0b1c30", "on-secondary-fixed-variant": "#783200", "on-tertiary-fixed": "#002113", "error-container": "#ffdad6", "inverse-primary": "#b8c4ff", "on-surface-variant": "#444653", "primary-container": "#1e40af", "surface-variant": "#d3e4fe", "on-tertiary-container": "#3fd298", "tertiary": "#003d27", "inverse-on-surface": "#eaf1ff", "on-error-container": "#93000a", "surface": "#f8f9ff", "on-tertiary-fixed-variant": "#005236", "tertiary-container": "#00563a", "primary-fixed": "#dde1ff", "secondary": "#9d4300", "surface-container-highest": "#d3e4fe", "secondary-container": "#fd761a", "on-primary-fixed-variant": "#173bab", "on-secondary": "#ffffff", "secondary-fixed-dim": "#ffb690", "outline": "#757684", "error": "#ba1a1a", "on-primary-fixed": "#001453", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin": "1rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "space-md": "1rem", "gutter-desktop": "1.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "price-hero": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "price-card": ["Inter"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"], "label-xs": ["Inter"] }, "fontSize": { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "price-card": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate max-w-[170px]">Active Navigation</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Emergency SOS" class="min-h-[44px] px-2.5 py-1 rounded-full bg-error-container text-error hover:bg-error/20 flex items-center gap-1 transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">sos</span><span class="font-label-md text-label-md font-bold uppercase">SOS</span></button><button aria-label="Call Rider Support" class="w-11 h-11 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">support_agent</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full relative pb-28">
+<!-- Top Live Guidance Card (Stacked below app shell header) -->
+<div class="px-margin pt-space-xs pb-space-sm">
+<div class="bg-primary text-on-primary rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+<!-- Glow decoration -->
+<div class="absolute -right-12 -top-12 w-32 h-32 rounded-full bg-primary-container/40 blur-2xl pointer-events-none"></div>
+<!-- Customer Dispatch Target -->
+<div class="flex items-center justify-between text-primary-fixed">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">near_me</span>
+<span class="font-label-md text-label-md tracking-wide uppercase">In Transit • Order #DEL-9082</span>
+</div>
+<span class="bg-surface-container/20 text-surface-bright px-2 py-0.5 rounded-full font-label-xs text-label-xs uppercase">Live GPS</span>
+</div>
+<!-- Turn-by-Turn Instruction -->
+<div class="flex items-start gap-space-md mt-0.5">
+<div class="w-12 h-12 rounded-xl bg-surface-bright text-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[32px] font-bold">turn_right</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-headline-sm text-headline-sm text-surface-bright font-bold leading-tight">In 250m turn right</p>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim truncate">onto Perry Cross Road, Bandra West</p>
+</div>
+</div>
+<!-- Distance and Estimated Delivery Time Progress -->
+<div class="flex items-center justify-between pt-space-xs text-on-primary bg-primary-container/30 px-3 py-2 rounded-lg">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">schedule</span>
+<span class="font-label-lg text-label-lg font-bold">6 mins</span>
+<span class="text-primary-fixed-dim font-body-sm text-body-sm">• 1.2 km left</span>
+</div>
+<span class="font-label-md text-label-md text-tertiary-fixed bg-tertiary-container/80 px-2 py-0.5 rounded-md font-semibold">ETA 11:45 AM</span>
+</div>
+</div>
+</div>
+<!-- Interactive Map Canvas Container -->
+<div class="relative w-full h-[330px] overflow-hidden bg-surface-container-low select-none">
+<!-- Stylized Vector Map SVG Layout (Bandra West neighborhood simulation) -->
+<svg class="w-full h-full" fill="none" viewbox="0 0 400 330" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#EBF2FA" height="330" width="400"></rect>
+<!-- Coastal / Water Body Zone (Bandra Talao / Arabian Sea Edge) -->
+<path d="M0,0 C60,40 40,180 0,260 Z" fill="#D3E4FE" opacity="0.6"></path>
+<path d="M260,30 C300,10 370,40 400,20 L400,0 L240,0 Z" fill="#D3E4FE" opacity="0.6"></path>
+<text class="font-label-xs text-label-xs font-semibold" fill="#757684" opacity="0.6" transform="rotate(-75 14,110)" x="14" y="110">ARABIAN SEA COAST</text>
+<!-- Green Spaces (Parks) -->
+<!-- Joggers Park -->
+<rect fill="#D2F9E5" height="55" rx="12" width="85" x="75" y="45"></rect>
+<text class="font-label-xs text-label-xs font-bold" fill="#00563A" x="88" y="78">Joggers Park</text>
+<!-- Bandra Talao Water Reserve -->
+<path d="M280,180 C320,170 360,195 350,240 C335,270 290,260 275,230 C265,205 270,185 280,180 Z" fill="#C0DCFD"></path>
+<text class="font-label-xs text-label-xs font-semibold" fill="#173BAB" x="290" y="222">Bandra Talao</text>
+<!-- Road Grid Geometry -->
+<!-- Secondary Avenues -->
+<path d="M0,90 L400,90" stroke="#FFFFFF" stroke-linecap="round" stroke-width="12"></path>
+<path d="M0,190 L400,180" stroke="#FFFFFF" stroke-linecap="round" stroke-width="14"></path>
+<path d="M80,0 L70,330" stroke="#FFFFFF" stroke-linecap="round" stroke-width="10"></path>
+<path d="M190,0 L180,330" stroke="#FFFFFF" stroke-linecap="round" stroke-width="14"></path>
+<path d="M300,0 L310,330" stroke="#FFFFFF" stroke-linecap="round" stroke-width="12"></path>
+<!-- Tertiary Connecting Streets -->
+<path d="M70,140 L310,135" stroke="#FFFFFF" stroke-width="7"></path>
+<path d="M185,250 L400,265" stroke="#FFFFFF" stroke-width="8"></path>
+<!-- Active In-Transit Delivery Route Polyline -->
+<!-- Completed Trajectory (Green - Normal Traffic) -->
+<path d="M90,285 L180,240 L180,185" opacity="0.4" stroke="#00563A" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path>
+<!-- Current Remaining Route with Traffic Conditions -->
+<!-- Moderate traffic stretch (Orange) -->
+<path d="M180,185 L180,135" stroke="#FD761A" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path>
+<!-- Smooth traffic stretch (Deep Primary Blue Navigation Line) -->
+<path d="M180,135 L260,135 L265,80 L290,80" stroke="#1E40AF" stroke-dasharray="1 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path>
+<!-- Turn Junction Arrow Pointer Indicator -->
+<circle cx="180" cy="135" fill="#FFFFFF" r="5"></circle>
+<circle cx="180" cy="135" fill="#1E40AF" r="3"></circle>
+<!-- Landmark Labels -->
+<text class="font-label-xs text-label-xs" fill="#444653" x="195" y="152">Perry Cross Rd</text>
+<text class="font-label-xs text-label-xs" fill="#757684" x="82" y="206">Carter Rd</text>
+<!-- Courier Live Position Marker (Bike/Pulse) -->
+<g transform="translate(180, 185)">
+<circle class="animate-ping" fill="#1E40AF" fill-opacity="0.18" r="18"></circle>
+<circle fill="#1E40AF" r="12" stroke="#FFFFFF" stroke-width="2.5"></circle>
+<!-- Directional Pointer Triangle -->
+<path d="M0,-6 L5,5 L0,3 L-5,5 Z" fill="#FFFFFF"></path>
+</g>
+<!-- Customer Destination Pin (House Icon) -->
+<g transform="translate(290, 80)">
+<ellipse cx="0" cy="10" fill="#0B1C30" opacity="0.25" rx="9" ry="4"></ellipse>
+<path d="M0,8 C-9,8 -14,0 -14,-10 C-14,-20 0,-28 0,-28 C0,-28 14,-20 14,-10 C14,0 9,8 0,8 Z" fill="#FD761A"></path>
+<circle cx="0" cy="-11" fill="#FFFFFF" r="7"></circle>
+<!-- House glyph inside destination pin -->
+<path d="M-4,-9 L0,-13 L4,-9 L4,-6 L-4,-6 Z M-2,-6 L-2,-8 L2,-8 L2,-6 Z" fill="#9D4300"></path>
+</g>
+</svg>
+<!-- Floating Map Quick Control Buttons (Vertical Floating Dock on right) -->
+<div class="absolute right-margin top- space-y-2 flex flex-col items-center z-10 pt-3">
+<!-- Recenter Button -->
+<button aria-label="Recenter GPS" class="w-11 h-11 bg-surface-container-lowest text-on-surface rounded-full shadow-md flex items-center justify-center hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+<!-- Mute Voice Guidance -->
+<button aria-label="Mute Voice Guidance" class="w-11 h-11 bg-surface-container-lowest text-on-surface rounded-full shadow-md flex items-center justify-center hover:bg-surface-container-low active:scale-95 transition-all" id="muteToggle" onclick="toggleMuteVoice()" type="button">
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant" id="muteIcon">volume_up</span>
+</button>
+<!-- Traffic Toggle -->
+<button aria-label="Traffic Layer On" class="w-11 h-11 bg-surface-container-lowest text-on-surface rounded-full shadow-md flex items-center justify-center hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[22px] text-secondary" style="font-variation-settings: 'FILL' 1;">traffic</span>
+</button>
+</div>
+<!-- Live Speed Pill (Bottom-left of map) -->
+<div class="absolute left-margin bottom-3 bg-surface-container-lowest/95 backdrop-blur-md px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-2">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-none">28</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">km/h</span>
+</div>
+<div class="w-[1px] h-6 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-tertiary font-bold flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Moderate
+        </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Live Traffic</span>
+</div>
+</div>
+</div>
+<!-- In-Transit Details Stack -->
+<div class="px-margin flex flex-col gap-space-sm -mt-2 z-20">
+<!-- Customer Quick Actions Overlay Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-headline-sm shrink-0">
+            RS
+          </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Rahul Sharma</h2>
+<span class="bg-surface-container text-primary font-label-xs text-label-xs px-2 py-0.5 rounded-full">Customer</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Flat 402, Sea Breeze Apts, Perry Cross Rd</p>
+</div>
+</div>
+<button aria-label="Customer Delivery Instructions" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[18px]">info</span>
+</button>
+</div>
+<!-- Action Buttons: Masked Call & Quick SMS -->
+<div class="grid grid-cols-2 gap-space-sm pt-1">
+<a class="h-11 bg-primary text-on-primary rounded-lg flex items-center justify-center gap-2 font-label-lg text-label-lg shadow-sm active:scale-95 transition-all" href="tel:02269871234">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">phone_in_talk</span>
+          Call (Masked)
+        </a>
+<button class="h-11 bg-surface-container text-primary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-all" onclick="sendQuickSMS(this)" type="button">
+<span class="material-symbols-outlined text-[20px]">sms</span>
+<span id="smsBtnText">SMS: "In 5 Mins"</span>
+</button>
+</div>
+<!-- COD Collection Alert Banner -->
+<div class="bg-secondary-fixed/50 rounded-lg p-3 flex items-start gap-space-sm mt-0.5">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-secondary-fixed font-bold uppercase tracking-wider">Cash On Delivery</span>
+<span class="font-price-card text-price-card text-secondary font-bold">₹31,499</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-secondary-fixed-variant leading-snug mt-0.5">
+            Collect cash or prompt rider app QR code for instant UPI payment before package handover.
+          </p>
+</div>
+</div>
+</div>
+<!-- Safety & Support Micro-Strip -->
+<div class="bg-surface-container-low rounded-xl px-space-md py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">shield</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Safe Partner Shield Active</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface bg-surface-container-lowest rounded-md font-label-xs text-label-xs flex items-center gap-1 shadow-sm" onclick="reportBreakdown()" type="button">
+<span class="material-symbols-outlined text-[14px]">car_crash</span>
+          Report Issue
+        </button>
+<button class="px-2.5 py-1 text-error bg-error-container/50 rounded-md font-label-xs text-label-xs font-bold flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+          SOS
+        </button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Interactive Slider / Arrive Confirmation Action -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest shadow-[0_-4px_16px_rgba(15,23,42,0.08)] px-margin py-3 pb-safe">
+<!-- Slider Interaction Container -->
+<div class="relative w-full h-14 bg-surface-container rounded-full p-1 flex items-center select-none overflow-hidden" id="sliderTrack">
+<!-- Pulsing Shimmer Track Hint -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none pl-8">
+<span class="font-label-lg text-label-lg text-primary font-bold tracking-wide uppercase flex items-center gap-1 transition-opacity" id="sliderPrompt">
+          Slide to Confirm Arrival
+          <span class="material-symbols-outlined text-[18px] animate-pulse">chevron_right</span>
+<span class="material-symbols-outlined text-[18px] -ml-2.5 animate-pulse">chevron_right</span>
+</span>
+</div>
+<!-- Drag Thumb Knob -->
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md cursor-grab active:cursor-grabbing z-10 transition-transform duration-75" id="sliderThumb">
+<span class="material-symbols-outlined text-[24px]" id="thumbIcon">double_arrow</span>
+</div>
+</div>
+<!-- Success Modal Notification (Hidden by default) -->
+<div class="hidden absolute inset-x-margin bottom-20 bg-inverse-surface text-inverse-on-surface p-space-md rounded-xl shadow-xl flex items-center justify-between animate-bounce" id="arrivalConfirmationToast">
+<div class="flex items-center gap- space-sm">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-label-lg text-label-lg font-bold">Arrived at Doorstep</p>
+<p class="font-body-sm text-body-sm text-surface-dim">Alerted Rahul Sharma via push notification.</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs bg-primary px-2 py-1 rounded text-on-primary font-bold uppercase">Ready</span>
+</div>
+</div>
+</div>
+<script>
+  // Simple Voice Mute Interaction
+  let isMuted = false;
+  function toggleMuteVoice() {
+    isMuted = !isMuted;
+    const icon = document.getElementById('muteIcon');
+    if (isMuted) {
+      icon.textContent = 'volume_off';
+      icon.classList.add('text-error');
+      icon.classList.remove('text-on-surface-variant');
+    } else {
+      icon.textContent = 'volume_up';
+      icon.classList.remove('text-error');
+      icon.classList.add('text-on-surface-variant');
+    }
+  }
+
+  // Quick SMS Feedback Interaction
+  function sendQuickSMS(btn) {
+    const textSpan = document.getElementById('smsBtnText');
+    const originalText = textSpan.innerText;
+    textSpan.innerText = 'Sent to Rahul!';
+    btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+    setTimeout(() => {
+      textSpan.innerText = originalText;
+      btn.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+    }, 2500);
+  }
+
+  // Breakdown Report Notification
+  function reportBreakdown() {
+    alert("Breakdown Ticket Generated. Nearby support runner dispatched to your coordinates.");
+  }
+
+  // Slide to Arrive Touch / Mouse Drag Logic
+  (function initSlideToArrive() {
+    const track = document.getElementById('sliderTrack');
+    const thumb = document.getElementById('sliderThumb');
+    const prompt = document.getElementById('sliderPrompt');
+    const toast = document.getElementById('arrivalConfirmationToast');
+    const thumbIcon = document.getElementById('thumbIcon');
+
+    if (!track || !thumb) return;
+
+    let isDragging = false;
+    let startX = 0;
+    let maxDistance = 0;
+    let currentX = 0;
+
+    function getClientX(e) {
+      return e.touches ? e.touches[0].clientX : e.clientX;
+    }
+
+    function onStart(e) {
+      isDragging = true;
+      startX = getClientX(e);
+      maxDistance = track.clientWidth - thumb.clientWidth - 8;
+      thumb.style.transition = 'none';
+    }
+
+    function onMove(e) {
+      if (!isDragging) return;
+      const clientX = getClientX(e);
+      let delta = clientX - startX;
+      if (delta < 0) delta = 0;
+      if (delta > maxDistance) delta = maxDistance;
+
+      currentX = delta;
+      thumb.style.transform = `translateX(${delta}px)`;
+
+      // Fade out the helper prompt text as thumb slides
+      const progress = delta / maxDistance;
+      prompt.style.opacity = Math.max(0, 1 - progress * 1.8);
+    }
+
+    function onEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      thumb.style.transition = 'transform 0.25s ease-out';
+
+      if (currentX >= maxDistance * 0.82) {
+        // Complete Arrival Transition
+        thumb.style.transform = `translateX(${maxDistance}px)`;
+        thumb.classList.remove('bg-primary');
+        thumb.classList.add('bg-tertiary');
+        thumbIcon.textContent = 'check';
+        prompt.textContent = 'DOORSTEP ARRIVAL CONFIRMED';
+        prompt.style.opacity = '1';
+        prompt.classList.add('text-tertiary', 'font-black');
+
+        if (toast) {
+          toast.classList.remove('hidden');
+          setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 3500);
+        }
+      } else {
+        // Snap back to left reset
+        thumb.style.transform = 'translateX(0px)';
+        prompt.style.opacity = '1';
+      }
+      currentX = 0;
+    }
+
+    // Touch Event Listeners
+    thumb.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('touchend', onEnd);
+
+    // Mouse Event Listeners for Desktop simulator preview
+    thumb.addEventListener('mousedown', onStart);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onEnd);
+  })();
+</script></main></body></html>

@@ -1,0 +1,65 @@
+### BharatEcommerce - Admin Coupons HTTP Requests
+
+@baseUrl = http://localhost:4000/api/v1
+@adminToken = {{adminLogin.response.body.data.accessToken}}
+
+### 1. Admin Login
+# @name adminLogin
+POST {{baseUrl}}/auth/admin/login
+Content-Type: application/json
+
+{
+  "email": "owner@bharatecommerce.in",
+  "password": "Admin@Bharat2026!"
+}
+
+### 2. List Coupons
+GET {{baseUrl}}/admin/coupons
+Authorization: Bearer {{adminToken}}
+
+### 3. Get Coupon KPI Stats
+GET {{baseUrl}}/admin/coupons/stats
+Authorization: Bearer {{adminToken}}
+
+### 4. Create Coupon
+# @name createCoupon
+POST {{baseUrl}}/admin/coupons
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "code": "DIWALI25",
+  "description": "25% discount on Diwali festive items",
+  "discountType": "PERCENTAGE",
+  "discountValue": 25,
+  "maxDiscountPaise": 50000,
+  "minOrderValuePaise": 99900,
+  "totalUsageLimit": 2500,
+  "perUserLimit": 1,
+  "firstOrderOnly": false,
+  "validFrom": "2026-10-01T00:00:00.000Z",
+  "validTo": "2026-11-30T23:59:59.000Z",
+  "terms": "Valid once per user during Diwali week."
+}
+
+### 5. Toggle Coupon Status
+PATCH {{baseUrl}}/admin/coupons/{{createCoupon.response.body.data.id}}/toggle
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "isActive": false
+}
+
+### 6. Duplicate Coupon
+POST {{baseUrl}}/admin/coupons/{{createCoupon.response.body.data.id}}/duplicate
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "code": "DIWALI25_EXTRA"
+}
+
+### 7. Delete Coupon
+DELETE {{baseUrl}}/admin/coupons/{{createCoupon.response.body.data.id}}
+Authorization: Bearer {{adminToken}}

@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"inverse-surface":"#303030","tertiary-fixed-dim":"#82db7e","tertiary-fixed":"#9df898","outline-variant":"#c2c6d6","on-error-container":"#93000a","on-secondary-fixed":"#2b1700","on-primary-container":"#fefcff","primary-fixed":"#d9e2ff","on-primary-fixed-variant":"#004299","surface-tint":"#0059c8","secondary-fixed":"#ffddba","on-background":"#1b1c1c","background":"#fcf9f8","on-tertiary-fixed":"#002204","outline":"#727786","primary":"#0056c3","error-container":"#ffdad6","surface-bright":"#fcf9f8","on-tertiary-fixed-variant":"#005312","surface-container-high":"#eae7e7","on-error":"#ffffff","inverse-on-surface":"#f3f0ef","tertiary":"#0b6b1d","error":"#ba1a1a","on-secondary-container":"#653c00","secondary-fixed-dim":"#ffb866","surface-container":"#f0eded","tertiary-container":"#2e8534","primary-fixed-dim":"#afc6ff","surface-container-lowest":"#ffffff","surface-dim":"#dcd9d9","on-primary-fixed":"#001944","surface-container-low":"#f6f3f2","surface-container-highest":"#e5e2e1","on-primary":"#ffffff","on-tertiary":"#ffffff","on-secondary":"#ffffff","on-surface-variant":"#424754","inverse-primary":"#afc6ff","on-surface":"#1b1c1c","secondary":"#875200","on-tertiary-container":"#f7fff1","secondary-container":"#fd9e00","surface":"#fcf9f8","primary-container":"#1f6feb","on-secondary-fixed-variant":"#673d00","surface-variant":"#e5e2e1"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"gutter":"1rem","space-xs":"0.25rem","space-lg":"1rem","space-xl":"1.5rem","space-md":"0.75rem","space-2xl":"2rem","space-sm":"0.5rem","margin-desktop":"2rem","gutter-desktop":"1.5rem","margin":"1rem"},fontFamily:{"body-lg-bold":["Inter"],"headline-md-mobile":["Inter"],"body-md":["Inter"],"body-md-bold":["Inter"],"price-lg":["Inter"],"display":["Inter"],"body-lg":["Inter"],"headline-lg":["Inter"],"label-sm":["Inter"],"price-md":["Inter"],"headline-lg-mobile":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"price-sm":["Inter"],"title-md":["Inter"]},fontSize:{"body-lg-bold":["16px",{lineHeight:"24px",fontWeight:"700"}],"headline-md-mobile":["20px",{lineHeight:"28px",letterSpacing:"-0.005em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],"body-md-bold":["14px",{lineHeight:"20px",fontWeight:"700"}],"price-lg":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"800"}],"display":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.015em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"600"}],"price-md":["20px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"800"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"500"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-md":["24px",{lineHeight:"32px",letterSpacing:"-0.01em",fontWeight:"700"}],"price-sm":["16px",{lineHeight:"20px",fontWeight:"700"}],"title-md":["16px",{lineHeight:"22px",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col min-h-0 flex-1"><div class="h-16 px-space-xl flex items-center gap-space-md border-b-0 shrink-0"><img alt="StoreAdmin Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBbOntnsfoNneRH4DZNYGLDo6XK8PvDSFAwBCOn6KM240Z_bsIAhD3zh9ctqpDNcdlqosC-9IAdF7K4mq5WBsGHOADkxQmnw2CTTgmhPVMnM_pIZ7c1Vp8Vgb6WvhDSphz8TgaF9M98r0ELI3rqY7hX23s8PE_uTdnrcOt1GdlGoOMxQ5yE5c8dKpxA5JmIWicFCD7lb4ouT_f_qN7BFTJU9AIkY72OM2vU4OuAv46k"/><div class="flex flex-col"><span class="font-title-md text-title-md text-primary tracking-tight">BharatMart Admin</span><span class="font-label-sm text-label-sm text-outline">E-Commerce Console</span></div></div><div class="overflow-y-auto flex-1 px-space-md py-space-sm"><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-body-md-bold"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-body-md text-body-md">Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="homepage-banners" href="#"><span class="material-symbols-outlined text-[20px]">view_carousel</span><span class="font-body-md text-body-md">Homepage &amp; Banners</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="categories" href="#"><span class="material-symbols-outlined text-[20px]">category</span><span class="font-body-md text-body-md">Categories</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="products" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-body-md text-body-md">Products</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="inventory-stock" href="#"><span class="material-symbols-outlined text-[20px]">warehouse</span><span class="font-body-md text-body-md">Inventory &amp; Stock</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-body-md text-body-md">Orders</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="customers" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-body-md text-body-md">Customers</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="delivery-partners" href="#"><span class="material-symbols-outlined text-[20px]">local_shipping</span><span class="font-body-md text-body-md">Delivery Partners</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="promotions-coupons" href="#"><span class="material-symbols-outlined text-[20px]">sell</span><span class="font-body-md text-body-md">Promotions &amp; Coupons</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="payments-settlements" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span class="font-body-md text-body-md">Payments &amp; Settlements</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reports-analytics" href="#"><span class="material-symbols-outlined text-[20px]">insights</span><span class="font-body-md text-body-md">Reports &amp; Analytics</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="customer-reviews" href="#"><span class="material-symbols-outlined text-[20px]">rate_review</span><span class="font-body-md text-body-md">Customer Reviews</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="support-tickets" href="#"><span class="material-symbols-outlined text-[20px]">support_agent</span><span class="font-body-md text-body-md">Support Tickets</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifications-alerts" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="font-body-md text-body-md">Notifications &amp; Alerts</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="content-pages" href="#"><span class="material-symbols-outlined text-[20px]">article</span><span class="font-body-md text-body-md">Content Pages</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="store-settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-body-md text-body-md">Store Settings</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="staff-roles" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-body-md text-body-md">Staff &amp; Roles</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="audit-logs" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-body-md text-body-md">Audit Logs</span></a></nav></div></div><div class="p-space-md bg-surface-container-low mt-auto shrink-0 flex flex-col gap-space-sm"><div class="flex items-center justify-between text-outline px-space-xs"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm">v2.4.0 • Live</span></div><span class="font-label-sm text-label-sm">BLR-01</span></div><a class="flex items-center justify-center gap-space-sm w-full py-space-sm px-space-md rounded-lg bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[18px]">logout</span><span class="font-label-md text-label-md">Logout Session</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-container/10 text-tertiary"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm text-label-sm">Store Live - Bangalore Hub</span></div><div class="relative flex-1"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full h-10 pl-10 pr-12 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md border-0 focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search orders, products, PIN codes..." type="text"/><div class="absolute right-space-md top-1/2 -translate-y-1/2 pointer-events-none"><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-outline font-label-sm text-label-sm">⌘K</kbd></div></div></div><div class="flex items-center gap-space-md"><div class="flex items-center px-space-sm py-1 rounded-lg bg-surface-container-low text-on-surface-variant"><span class="font-label-sm text-label-sm">INR ₹</span></div><a class="p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="documentation" href="#"><span class="material-symbols-outlined text-[20px]">help</span></a><a class="relative p-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="notifications-alerts" href="#"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-error text-on-error font-label-sm text-[10px]">3</span></a><div class="flex items-center gap-space-md pl-space-sm"><div class="flex flex-col text-right"><span class="font-title-md text-title-md text-on-surface leading-tight">Rajesh Sharma</span><span class="font-label-sm text-label-sm text-outline">Owner</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaL5eyhTcykpRqAzC7YV4vBZ-HyGmzGvLSlVOOEeesOd4lM9DV-gRQI8bdg6m_lrjbS7TvAwCbZcHEpmzTkjq4_g3G1UfcYIZLuG2Z0L8i130QPXdoMuaTowshwcBHq0GpI_sndOblmTW-zkUS4g3HqnuYKv-pxQgFEHCp-JP76zunCxq_kwczFTqF5BRyNvxqXlg8hlNI1b4MqMOrR8Vnpg_azLkve7RvHtzZ4bmr"/></div></div></header><main class="relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="p-space-2xl flex flex-col gap-space-xl">
+<!-- Top Context & Header Action Bar -->
+<div class="flex flex-col gap-space-md">
+<!-- Breadcrumb Navigation -->
+<nav class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="hover:text-primary cursor-pointer transition-colors">Admin</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="hover:text-primary cursor-pointer transition-colors">Homepage &amp; Banners</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-on-surface font-body-md-bold">Promotional Banners</span>
+</nav>
+<!-- Title & Global Controls -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex flex-col max-w-2xl">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Promotional Banners &amp; Sliders</h1>
+<span class="px-space-sm py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">5 Live Carousels</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Manage web and mobile storefront promotional carousels, seasonal offers, and flash sale ribbons across India.
+          </p>
+</div>
+<!-- Action CTAs -->
+<div class="flex items-center gap-space-sm flex-wrap shrink-0">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface font-body-md-bold text-body-md shadow-sm hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px] text-outline">reorder</span>
+<span>Reorder Live Banners</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface font-body-md-bold text-body-md shadow-sm hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[18px] text-outline">open_in_new</span>
+<span>Preview Live Storefront</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-xl bg-primary text-on-primary font-body-md-bold text-body-md shadow-md hover:bg-primary-container hover:shadow-lg transition-all">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Create New Banner</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Filter Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs no-scrollbar">
+<button class="px-space-md py-space-sm rounded-xl bg-primary text-on-primary font-body-md-bold text-body-md shrink-0 shadow-sm">
+        All Banners <span class="ml-1 opacity-80">(14)</span>
+</button>
+<button class="px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-body-md text-body-md shrink-0 shadow-sm hover:bg-surface-container-high transition-colors">
+        Hero Sliders <span class="ml-1 text-tertiary font-body-md-bold">(5 Active)</span>
+</button>
+<button class="px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-body-md text-body-md shrink-0 shadow-sm hover:bg-surface-container-high transition-colors">
+        Category Highlights <span class="ml-1 text-outline font-label-md">(4)</span>
+</button>
+<button class="px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-body-md text-body-md shrink-0 shadow-sm hover:bg-surface-container-high transition-colors">
+        Flash Offer Ribbons <span class="ml-1 text-secondary font-body-md-bold">(3)</span>
+</button>
+<button class="px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-body-md text-body-md shrink-0 shadow-sm hover:bg-surface-container-high transition-colors">
+        Festive Special <span class="ml-1 text-primary font-body-md-bold">(2 Scheduled)</span>
+</button>
+<button class="px-space-md py-space-sm rounded-xl bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-body-md text-body-md shrink-0 shadow-sm hover:bg-surface-container-high transition-colors">
+        Inactive / Expired <span class="ml-1 text-outline font-label-md">(4)</span>
+</button>
+</div>
+<!-- Filter & Bulk Action Toolbar Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-center">
+<!-- Search -->
+<div class="md:col-span-5 relative">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-11 pl-11 pr-space-md rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Search banners by campaign name, tag, or target URL..." type="text"/>
+</div>
+<!-- Placement Filter -->
+<div class="md:col-span-2">
+<div class="relative">
+<select class="w-full h-11 px-space-md pr-8 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>All Placements</option>
+<option>Main Hero Carousel</option>
+<option>Mid-Page Grid</option>
+<option>Top Promo Ribbon</option>
+<option>Footer Sticky</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Status Filter -->
+<div class="md:col-span-2">
+<div class="relative">
+<select class="w-full h-11 px-space-md pr-8 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>All Statuses</option>
+<option>Active / Live</option>
+<option>Scheduled</option>
+<option>Paused</option>
+<option>Expired</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Platform Filter -->
+<div class="md:col-span-3">
+<div class="relative">
+<select class="w-full h-11 px-space-md pr-8 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>Platform: Web &amp; Mobile</option>
+<option>App Only (Android &amp; iOS)</option>
+<option>Desktop Web Only</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Secondary Sub-toolbar: Active Period & Bulk Operations -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-xs border-t-0">
+<div class="flex items-center gap-space-md flex-wrap">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+<span>Active Period: <strong class="font-body-md-bold">Diwali Dhamaka 2024</strong></span>
+<span class="material-symbols-outlined text-[16px] text-outline cursor-pointer hover:text-error ml-1">close</span>
+</div>
+<div class="inline-flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Sync Status: Real-time Edge CDN Active</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body-md text-body-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+<span>Select All</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-error font-body-md text-body-md hover:bg-error-container/30 transition-colors">
+<span class="material-symbols-outlined text-[18px]">pause_circle</span>
+<span>Bulk Pause</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-space-sm py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body-md text-body-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Export Audit Report</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Rich Banner Data Table Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[1100px]">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider select-none">
+<th class="py-space-md px-space-md w-12 text-center">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer align-middle" type="checkbox"/>
+</th>
+<th class="py-space-md px-space-xs w-8 text-center text-outline">
+<span class="material-symbols-outlined text-[16px]">drag_indicator</span>
+</th>
+<th class="py-space-md px-space-md min-w-[320px]">Thumbnail &amp; Campaign Info</th>
+<th class="py-space-md px-space-md min-w-[200px]">Placement Slot</th>
+<th class="py-space-md px-space-md min-w-[190px]">Target Destination</th>
+<th class="py-space-md px-space-md min-w-[210px]">Schedule &amp; Duration</th>
+<th class="py-space-md px-space-md min-w-[170px]">Performance Metrics</th>
+<th class="py-space-md px-space-md min-w-[140px] text-center">Status</th>
+<th class="py-space-md px-space-md w-28 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-md text-body-md">
+<!-- Row 1: Main Hero Slot 1 (Diwali Dhamaka) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-lg px-space-md text-center align-middle">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer align-middle" type="checkbox"/>
+</td>
+<td class="py-space-lg px-space-xs text-center align-middle text-outline cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex items-center gap-space-md">
+<div class="relative w-28 h-16 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Indian festive Diwali electronics sale e-commerce marketing banner preview with deep saffron and royal blue neon illumination, sparkling diyas, and smartphone mockups in 16:9 format" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-tjksNSnB9Mv7ifVSnF4bqYZlXjB30iOUu-k0N5w1D2CmpyU9gHUqTEz6sqY9fCKz1_LCih3KkB_HQzEH6IYUkjT61tv9PSYiQOmaJFku00uxhuHwqmOpMHwZ25OKZS_APEcVZrUv8sUHXkV9-pdpXeiSzPnD6EBUwE9GoBFhKc0TLVm_wHWgU0g_QDR6y0AIGJEJvHKkoqe8rU3XciTyrRdFseqGBoM9brkoDSg"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-[10px]">16:9</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md-bold text-body-md text-on-surface truncate">Diwali Super Sale 70% Off</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px]">Hero Priority #1</span>
+</div>
+<span class="font-label-md text-label-md text-outline truncate">Campaign: Diwali Festive Extravaganza 2024</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Desktop: 1920x600 • Mobile: 800x800</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md text-primary">Main Hero Carousel</span>
+<span class="font-label-sm text-label-sm text-outline">Slot 1 • All Devices</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col items-start gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">local_mall</span>
+<span>Campaign Page</span>
+</span>
+<a class="font-label-md text-label-md text-primary hover:underline truncate max-w-[180px] inline-flex items-center gap-0.5" href="#">
+<span>/offers/diwali-dhamaka</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md">20 Oct - 05 Nov 2024</span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Ends in 12 days
+                  </span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-outline">Views</span>
+<span class="font-body-md-bold text-on-surface">4.2 Lakh</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">CTR</span>
+<span class="font-body-md-bold text-tertiary">4.8%</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">Rev.</span>
+<span class="font-body-md-bold text-on-surface">₹3,45,200</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-center">
+<div class="flex flex-col items-center gap-1">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">Live Now</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Edit Banner">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-tertiary" title="Analytics View">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg transition-colors hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Main Hero Slot 2 (Smartphone Festival) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-lg px-space-md text-center align-middle">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer align-middle" type="checkbox"/>
+</td>
+<td class="py-space-lg px-space-xs text-center align-middle text-outline cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex items-center gap-space-md">
+<div class="relative w-28 h-16 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Indian modern smartphone festival banner visual with sleek 5G mobile devices, no-cost EMI badge, clean studio product photography with vibrant blue and warm yellow lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-gMNFr__pP6D07Iu3-dtnaO1IHuglXFzliIhmvaABWi6UNXgJ2Rgb0zfSlO2bJDwnWRbKvvTktCpGrxpYFOyvt9OvfguHH_dNIjO6b6e5YvgNqktQVBT71VfjwnOUCI1fRZjQ1k3yG_8aMSbWWAtPwmBNbekrtdl665O_NDapt5Igm8DfRnukayA3syq2092JxIR5JUn5z1YoAzpJ61io81-ErUVMzntcR05UrSfz"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-[10px]">16:9</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md-bold text-body-md text-on-surface truncate">Smartphone Festival Mega Rush</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-[10px]">Slot #2</span>
+</div>
+<span class="font-label-md text-label-md text-outline truncate">Campaign: Mobile Bonanza Q3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Desktop: 1920x600 • Mobile: 800x800</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md text-primary">Main Hero Carousel</span>
+<span class="font-label-sm text-label-sm text-outline">Slot 2 • App &amp; Web</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col items-start gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">category</span>
+<span>Category: Mobiles</span>
+</span>
+<a class="font-label-md text-label-md text-primary hover:underline truncate max-w-[180px] inline-flex items-center gap-0.5" href="#">
+<span>/category/smartphones-5g</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md">18 Oct - 31 Oct 2024</span>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Ends in 7 days
+                  </span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-outline">Views</span>
+<span class="font-body-md-bold text-on-surface">3.8 Lakh</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">CTR</span>
+<span class="font-body-md-bold text-tertiary">5.2%</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">Rev.</span>
+<span class="font-body-md-bold text-on-surface">₹5,18,900</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-center">
+<div class="flex flex-col items-center gap-1">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">Live Now</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Edit Banner">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-tertiary" title="Analytics View">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg transition-colors hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Mid-Page Grid (Festive Ethnic Wear) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-lg px-space-md text-center align-middle">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer align-middle" type="checkbox"/>
+</td>
+<td class="py-space-lg px-space-xs text-center align-middle text-outline cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex items-center gap-space-md">
+<div class="relative w-28 h-16 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Traditional Indian ethnic wear collection showcase banner featuring ornate silk kurtas, sarees, festive marigold accents, warm golden glow, and premium retail presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI49q5cFkzdYTpS7ouWXmnLO_faWSv7v-6jG11L66tS1rZ-PNhhV1GUzSG5Tra0rtSl3C0d7MjotNq6RMg54_LFpek18Ijx_J_vGXF-XTrwDpxsAaj55TWN5FTfzPkYpgkUGvpjGV0EKyPUkv6wmcsbH4NRQVxHt_f31zo48Vvs9k4GXBRrwae4RiLclTd7T5NW-oGIEg9fqnj4glX7pQ9NgXQL2diEt30vkrG3oDe"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-[10px]">16:9</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md-bold text-body-md text-on-surface truncate">Festive Ethnic Wear Showcase</span>
+</div>
+<span class="font-label-md text-label-md text-outline truncate">Campaign: Riwaaz Festive 2024</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Desktop: 1200x500 • Mobile: 600x600</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md text-on-surface">Mid-Page Category Grid</span>
+<span class="font-label-sm text-label-sm text-outline">Featured Strip • Fashion</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col items-start gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">styler</span>
+<span>Category: Fashion</span>
+</span>
+<a class="font-label-md text-label-md text-primary hover:underline truncate max-w-[180px] inline-flex items-center gap-0.5" href="#">
+<span>/fashion/ethnic-wear</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md">24 Oct - 10 Nov 2024</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Starts in 3 days
+                  </span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-outline">Views</span>
+<span class="font-body-md-bold text-outline">--</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">CTR</span>
+<span class="font-body-md-bold text-outline">--</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">Rev.</span>
+<span class="font-body-md-bold text-outline">₹0</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-center">
+<div class="flex flex-col items-center gap-1">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Scheduled</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Edit Banner">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-tertiary" title="Analytics View">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg transition-colors hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Top Promo Ribbon (Audio Bonanza & Instant Cashback) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group">
+<td class="py-space-lg px-space-md text-center align-middle">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer align-middle" type="checkbox"/>
+</td>
+<td class="py-space-lg px-space-xs text-center align-middle text-outline cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex items-center gap-space-md">
+<div class="relative w-28 h-16 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High quality audio headsets and true wireless earbuds promo graphic banner with pulsating sound waves, flat modern Indian e-commerce layout with RuPay 10% discount badge" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKNIR7xv9C8rsKP-S92WwVC_sISnDTOmYif7ergtdulOEkTMzhy24URIzfxBbYBRKvm0UIFpviCjojENptGcEDE_i1I379uxnmhruxrJtW-1PkDhtV50xxLq9_0Pnyexz2GiypYFBjbHM_ym9mwSkHn-IwcCFW6FKnsRvftgOXAeN7EFtB88-KGCTikacLOtcLCSUXNx2hDo-YjSnz1-Sheq5upsD9p0ynEuQK6wGx"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-[10px]">16:9</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md-bold text-body-md text-on-surface truncate">Audio Bonanza + RuPay 10% Cashback</span>
+</div>
+<span class="font-label-md text-label-md text-outline truncate">Campaign: SoundTech Flash Fest</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Desktop: 1440x120 • Mobile: 720x160</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md text-secondary">Top Promo Ribbon</span>
+<span class="font-label-sm text-label-sm text-outline">Sticky Header • Web &amp; App</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col items-start gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">sell</span>
+<span>SKU: #BM-AUDIO-99</span>
+</span>
+<a class="font-label-md text-label-md text-primary hover:underline truncate max-w-[180px] inline-flex items-center gap-0.5" href="#">
+<span>/promos/sound-bonanza</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md">15 Oct - 25 Oct 2024</span>
+<span class="font-label-sm text-label-sm text-secondary font-body-md-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Ends in 24 hours
+                  </span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-outline">Views</span>
+<span class="font-body-md-bold text-on-surface">6.1 Lakh</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">CTR</span>
+<span class="font-body-md-bold text-tertiary">6.4%</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">Rev.</span>
+<span class="font-body-md-bold text-on-surface">₹4,89,350</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-center">
+<div class="flex flex-col items-center gap-1">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">Live Now</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Edit Banner">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-tertiary" title="Analytics View">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg transition-colors hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Paused Item (Home Appliances Super Deals) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group opacity-75 hover:opacity-100">
+<td class="py-space-lg px-space-md text-center align-middle">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer align-middle" type="checkbox"/>
+</td>
+<td class="py-space-lg px-space-xs text-center align-middle text-outline cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex items-center gap-space-md">
+<div class="relative w-28 h-16 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-high filter grayscale-[30%]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern Indian home kitchen appliances showcase with refrigerators, microwaves and water purifiers on clean minimal background with festive price discount tags" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHTNohPwnFHedJLnXt7usOvqiQkeoEV8Kvo8Ype8KpqJRr925bufbBphzfxCmP8sUVDEA2I3jErZYVVSCwlO6AYHzs3pF-op1IvpnlX5kbeKW6MQh_HGTyA6sQx5P7i1ZCyc2po_bTcG3v7N0JE0SiEjhD_kbWK8u1itnUhlp2hVnW0-4OTTP1EwtzppdXVQzzYsnirevy3n37wuhgS9z6EtDfAcSV4lPcQQN_xmLx"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-[10px]">16:9</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md-bold text-body-md text-on-surface truncate">Kitchen &amp; Home Essentials</span>
+</div>
+<span class="font-label-md text-label-md text-outline truncate">Campaign: Great Indian Home 2024</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Desktop: 1920x600 • Mobile: 800x800</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md text-on-surface">Main Hero Carousel</span>
+<span class="font-label-sm text-label-sm text-outline">Slot 4 • Paused by Operations</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col items-start gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">kitchen</span>
+<span>Category: Appliances</span>
+</span>
+<a class="font-label-md text-label-md text-outline hover:underline truncate max-w-[180px] inline-flex items-center gap-0.5" href="#">
+<span>/category/home-kitchen</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md text-outline">10 Oct - 20 Oct 2024</span>
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Paused manually
+                  </span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-outline">Views</span>
+<span class="font-body-md-bold text-on-surface">1.9 Lakh</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">CTR</span>
+<span class="font-body-md-bold text-outline">2.9%</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">Rev.</span>
+<span class="font-body-md-bold text-on-surface">₹1,12,400</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-center">
+<div class="flex flex-col items-center gap-1">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm">Paused</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Edit Banner">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-tertiary" title="Analytics View">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg transition-colors hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Expired Item (Navratri Special Dandiya Nights) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group opacity-60">
+<td class="py-space-lg px-space-md text-center align-middle">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer align-middle" type="checkbox"/>
+</td>
+<td class="py-space-lg px-space-xs text-center align-middle text-outline cursor-grab active:cursor-grabbing">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex items-center gap-space-md">
+<div class="relative w-28 h-16 rounded-lg overflow-hidden shrink-0 shadow-sm bg-surface-container-high filter grayscale">
+<img class="w-full h-full object-cover" data-alt="Vibrant Navratri Dandiya festive celebration graphic with colorful traditional attire, dandiya sticks, mirrored patterns, e-commerce celebration aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIPLJLv2CKQU8ylyF4u6ryWMJtuJq5NCeOadYHAD5uAhPuerw_XMoMgcU_O_XIvNvyxTkzswW7YbNxscp8tkoAdlzF2zsK4kLVjbZqjSasytwsvp1nFcQhM2j2hzCTGvW7P59b1PmX3MvxsShvXHUX_uMyGXTEOQ380rmdic-3veN6tVPVAXUnuhKP7VhYi1Ha-CnzHFt0aGNhiHbBOnMKma6Jyw3kP0Fumh7rWuY2"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-[10px]">16:9</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md-bold text-body-md text-on-surface truncate">Navratri Dandiya Flash Offers</span>
+</div>
+<span class="font-label-md text-label-md text-outline truncate">Campaign: Navratri UTSAV 2024</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Desktop: 1920x600 • Mobile: 800x800</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-outline">Main Hero Carousel</span>
+<span class="font-label-sm text-label-sm text-outline">Slot 3 • Auto-archived</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col items-start gap-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">local_activity</span>
+<span>Campaign Page</span>
+</span>
+<a class="font-label-md text-label-md text-outline hover:underline truncate max-w-[180px] inline-flex items-center gap-0.5" href="#">
+<span>/festival/navratri-sale</span>
+</a>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-outline">03 Oct - 12 Oct 2024</span>
+<span class="font-label-sm text-label-sm text-error flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Expired 8 days ago
+                  </span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle">
+<div class="flex flex-col">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-outline">Views</span>
+<span class="font-body-md-bold text-on-surface">8.4 Lakh</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">CTR</span>
+<span class="font-body-md-bold text-on-surface">5.9%</span>
+</div>
+<div class="flex items-center justify-between text-label-sm font-label-sm mt-0.5">
+<span class="text-outline">Rev.</span>
+<span class="font-body-md-bold text-on-surface">₹7,82,100</span>
+</div>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-center">
+<div class="flex flex-col items-center gap-1">
+<label class="relative inline-flex items-center cursor-not-allowed opacity-50">
+<input class="sr-only peer" disabled="" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4"></div>
+</label>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Expired</span>
+</div>
+</td>
+<td class="py-space-lg px-space-md align-middle text-right">
+<div class="flex items-center justify-end gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="View Archive">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-primary" title="Duplicate as Draft">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container rounded-lg transition-colors hover:text-tertiary" title="Historical Stats">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg transition-colors hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Toolbar -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md select-none">
+<div class="flex items-center gap-space-sm text-on-surface-variant font-body-md text-body-md">
+<span>Showing <strong class="text-on-surface font-body-md-bold">1 to 6</strong> of <strong class="text-on-surface font-body-md-bold">14</strong> total promotional banners</span>
+<span class="text-outline">•</span>
+<div class="flex items-center gap-1">
+<span class="font-label-md text-label-md">Rows:</span>
+<select class="bg-surface-container-lowest px-2 py-1 rounded-lg text-on-surface font-label-md text-label-md focus:outline-none cursor-pointer">
+<option>6</option>
+<option>12</option>
+<option>24</option>
+</select>
+</div>
+</div>
+<!-- Pager Controls -->
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg bg-surface-container-lowest text-outline hover:text-on-surface disabled:opacity-40 disabled:pointer-events-none transition-colors" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-body-md-bold text-body-md flex items-center justify-center shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-body-md text-body-md flex items-center justify-center transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-body-md text-body-md flex items-center justify-center transition-colors">3</button>
+<button class="p-2 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Operational Notice & Performance Guidelines Helper Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Compression & Latency Guide -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm text-primary">
+<span class="material-symbols-outlined text-[24px]">speed</span>
+<h3 class="font-title-md text-title-md text-on-surface">Storefront Performance Guard</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            To guarantee sub-1.2s loading speeds across Indian 4G/5G tier-2 &amp; tier-3 connections (Jio &amp; Airtel), ensure desktop assets are saved under <strong>180 KB</strong> in WebP format and mobile assets stay under <strong>85 KB</strong>.
+          </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Auto-WebP Compression: <strong class="text-tertiary">Active</strong></span>
+<button class="text-primary font-body-md-bold hover:underline">Compression Rules</button>
+</div>
+</div>
+<!-- Quick Aspect Ratio Cheat-sheet -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm text-secondary">
+<span class="material-symbols-outlined text-[24px]">aspect_ratio</span>
+<h3 class="font-title-md text-title-md text-on-surface">Standard Creative Ratios</h3>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-label-md text-label-md mt-1">
+<div class="p-2 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-outline">Main Hero:</span>
+<span class="font-body-md-bold text-on-surface">1920 x 600 px (3.2:1)</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-outline">Mobile Hero:</span>
+<span class="font-body-md-bold text-on-surface">800 x 800 px (1:1)</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-outline">Promo Ribbon:</span>
+<span class="font-body-md-bold text-on-surface">1440 x 120 px (12:1)</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low flex flex-col">
+<span class="text-outline">Mid Grid:</span>
+<span class="font-body-md-bold text-on-surface">600 x 600 px (1:1)</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Design Template PSD/Figma</span>
+<button class="text-secondary font-body-md-bold hover:underline">Download Kit</button>
+</div>
+</div>
+<!-- Live Campaign Snapshot Micro Chart -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-tertiary">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<h3 class="font-title-md text-title-md text-on-surface">Diwali 2024 Traffic Surge</h3>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary">+28.4% WoW</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Total Impressions delivered today: <strong class="text-on-surface font-body-md-bold">14.65 Lakh</strong> across all 5 active slots.
+          </p>
+<!-- Inline Lightweight Sparkline SVG -->
+<div class="h-16 w-full mt-2">
+<svg class="w-full h-full text-tertiary" fill="none" preserveaspectratio="none" viewbox="0 0 300 60">
+<path d="M0 45 C40 40, 60 50, 90 32 C120 18, 150 35, 180 20 C210 8, 240 16, 270 4 C285 2, 295 1, 300 0 L300 60 L0 60 Z" fill="currentColor" fill-opacity="0.08"></path>
+<path d="M0 45 C40 40, 60 50, 90 32 C120 18, 150 35, 180 20 C210 8, 240 16, 270 4 C285 2, 295 1, 300 0" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Est. Attributed Sales: <strong class="text-on-surface font-body-md-bold">₹16.4 Lakh</strong></span>
+<button class="text-primary font-body-md-bold hover:underline">View Funnel</button>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

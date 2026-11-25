@@ -1,0 +1,27 @@
+PHASE 13: ALL REMAINING ADMIN AND CUSTOMER MODULES (replaces static data). Follow docs/PROJECT_RULES.md and docs/dev/module-template.md. Admin screens use docs/design/admin-ui-standards.md (use the shared v2 components; do not polish beyond that). Mobile UI stays frozen. No deployment, no online payments, no push notifications.
+
+SPEED RULES FOR THIS PHASE
+Write only the tests listed at the end. No Playwright, no screenshots, no responsive audits. Keep the report to 40 lines.
+
+MODULES (each: Prisma migration if needed, Zod strict validation, deny-by-default permissions, AuditLog on every admin mutation, admin screen connected with its demo badge and mock imports removed, mobile screen connected where listed)
+1. Store settings: store profile (name, legal name, GSTIN, PAN, CIN, address), hours, helplines, order settings (prefix, return window days, low stock threshold, max quantity per line), notification toggles, maintenance mode, customer tier thresholds. Public endpoint GET /store/public-info (support phone, email, hours, store name) used by the mobile app instead of constants.
+2. Tax and delivery: GST slabs (edit HSN defaults and active flag; rates are statutory so only edit with a confirm dialog), delivery fee rules, free delivery threshold, COD rules, delivery zones CRUD with PIN lists, real PIN checker.
+3. Content pages: CRUD with draft and publish and structured FAQ. Public GET /pages and /pages/:slug. Mobile policies, FAQ and grievance screens read from it.
+4. Staff and roles: staff list, create (temporary password flow), edit, activate and deactivate, reset password; role permission matrix editing enforced by the server; protections: the Owner role cannot be removed or lose permissions and nobody can lock themselves out.
+5. Audit logs: read API with filters (staff, module, action, date), search, before and after diff, CSV export (formula-injection safe).
+6. Returns and refunds: customer return request for delivered orders within the return window (per item, reason, up to 3 photos using the same validated image upload, one open request per item); admin returns desk (approve, reject with reason, record pickup note, mark received, QC pass or fail, refund); restock through StockMovement on QC pass; refund is a RECORD with method (original method or manual UPI or bank), reference text and amount in paise (no gateway). Customer status timeline in the mobile return and refund screens. Payments screen in admin: payments list (COD and others, status), refunds list, summary cards from real data; remove or disable fake gateway features with a "Coming with online payments" note.
+7. Reviews: only customers with a delivered order item can review it, one review per order item, rating 1 to 5, title, text, up to 3 photos; statuses PENDING, APPROVED, REJECTED, FEATURED; admin moderation (approve, reject with reason, feature, reply); public product reviews API with rating summary and distribution, sort, filter by stars and photos, helpful votes (one per user); product average rating and count updated on approval; mobile reviews list, product page rating summary and write-review screen connected.
+8. Support: customer tickets (optional order link, category, priority from category), list, conversation thread; admin inbox (search, filters, assign to staff, status, priority, reply, internal notes, canned replies stored in the database, first response time computed); mobile support screens connected. Remove WhatsApp, IVR and call-center UI elements that have no backend (hide them).
+9. Notifications: in-app notifications per user (order status, return and refund updates, support replies, offers); a single notify(userId, type, payload) service called from the order, return, support and review flows; mobile notifications screen connected (read and unread, mark all read, badge count); admin broadcast composer limited to the in-app channel with simple audience filters (all customers, ordered in last 30 days, never ordered), stored history. Hide SMS, WhatsApp and push channels with a "Coming later" note.
+
+SEED DATA
+Extend db:seed:demo (deterministic, dev and test only) with returns, about 100 varied reviews tied to real delivered purchases, support tickets with message threads, notifications, staff and audit entries, content pages with real-looking policy and FAQ text (flag as sample text needing a lawyer's review in docs/placeholders.md). Reference seed gets default content pages and role permissions. Keep invariants consistent (ratings equal the average of approved reviews, stock equals movements).
+
+STATIC DATA REMOVAL
+Delete the mock data and mock services for every module in this phase from admin and mobile. Update docs/static-data-status.md and the mock-import guard (no allowlist entries for these modules). Only the delivery partner module may still be on mock data.
+
+TESTS (write only these, real output)
+Return window and one-open-request rules plus restock on QC pass; review eligibility (delivered buyers only, one per order item) and rating aggregate; support ticket IDOR (customer A cannot read customer B's ticket); staff protections (owner cannot be removed, no self lockout); notification created on order status change; the service smoke test extended to the new services. Then run pnpm verify once.
+
+REPORT AND STOP
+docs/reports/phase-13.md, at most 40 lines. Update PHASE_STATUS.md. Show the report and STOP.

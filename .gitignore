@@ -1,0 +1,14 @@
+node_modules/
+.pnpm-store/
+.expo/
+dist/
+dist-test/
+.next/
+out/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+apps/api/uploads/
+uploads/

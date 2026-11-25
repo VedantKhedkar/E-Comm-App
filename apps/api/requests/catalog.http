@@ -1,0 +1,54 @@
+### BharatEcommerce Public Catalogue & CMS API Requests
+@baseUrl = http://localhost:4000/api/v1
+
+### 1. Home Feed (Ordered Sections with Resolved Content)
+# Cacheable with ETag and Cache-Control
+GET {{baseUrl}}/home
+Accept: application/json
+
+### 2. Home Feed with Conditional ETag (Test 304 Not Modified)
+# Replace ETag value with actual W/"..." from response of #1
+GET {{baseUrl}}/home
+If-None-Match: "sample-etag-placeholder"
+Accept: application/json
+
+### 3. Categories Tree (Hierarchical)
+GET {{baseUrl}}/categories
+Accept: application/json
+
+### 4. Category Details by Slug
+GET {{baseUrl}}/categories/ethnic-wear
+Accept: application/json
+
+### 5. Products Listing (Default Pagination)
+GET {{baseUrl}}/products?page=1&limit=12
+Accept: application/json
+
+### 6. Products Filtered by Category & Price Range (in paise)
+GET {{baseUrl}}/products?category=ethnic-wear&minPrice=100000&maxPrice=500000&inStock=true
+Accept: application/json
+
+### 7. Products Sorted by Price (Low to High)
+GET {{baseUrl}}/products?sortBy=price_asc&limit=10
+Accept: application/json
+
+### 8. Products Search Query (Case-insensitive across title, brand, SKU)
+GET {{baseUrl}}/products?q=saree&page=1&limit=10
+Accept: application/json
+
+### 9. Product Details by Slug or ID
+GET {{baseUrl}}/products/kanjeevaram-temple-border-pure-silk-saree-bhr-sku-810-red
+Accept: application/json
+
+### 10. Similar Products
+# Use a valid product ID
+GET {{baseUrl}}/products/90b48e49-6866-4d05-886c-190843772f9f/similar
+Accept: application/json
+
+### 11. Search Suggestions
+GET {{baseUrl}}/search/suggestions?q=silk
+Accept: application/json
+
+### 12. Active Brands Roster with Product Counts
+GET {{baseUrl}}/brands
+Accept: application/json

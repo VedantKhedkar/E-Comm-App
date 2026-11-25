@@ -1,0 +1,116 @@
+export const INITIAL_CUSTOMERS = [
+  {
+    id: 'cust_1',
+    name: 'Rahul Sharma',
+    email: 'rahul.sharma@gmail.com',
+    phone: '+91 98201 88921',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    ordersCount: 6,
+    totalSpend: 142500,
+    status: 'Active',
+    tier: 'Bharat Elite Club',
+    registeredDate: '2026-03-12',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100',
+  },
+  {
+    id: 'cust_2',
+    name: 'Ananya Deshmukh',
+    email: 'ananya.d@outlook.com',
+    phone: '+91 98192 44321',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    ordersCount: 4,
+    totalSpend: 78900,
+    status: 'Active',
+    tier: 'Bharat Gold Member',
+    registeredDate: '2026-04-18',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100',
+  },
+  {
+    id: 'cust_3',
+    name: 'Vikram Patel',
+    email: 'vikram.patel@adani.com',
+    phone: '+91 98334 11223',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    ordersCount: 8,
+    totalSpend: 215000,
+    status: 'Active',
+    tier: 'Bharat Elite Club',
+    registeredDate: '2026-02-05',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100',
+  },
+  {
+    id: 'cust_4',
+    name: 'Priya Iyer',
+    email: 'priya.iyer@tcs.com',
+    phone: '+91 98450 11223',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    ordersCount: 5,
+    totalSpend: 64500,
+    status: 'Active',
+    tier: 'Bharat Gold Member',
+    registeredDate: '2026-05-22',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100',
+  },
+  {
+    id: 'cust_5',
+    name: 'Sunita Nair',
+    email: 'sunita.nair@godrej.com',
+    phone: '+91 98205 66778',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    ordersCount: 3,
+    totalSpend: 31200,
+    status: 'Active',
+    tier: 'Bharat Member',
+    registeredDate: '2026-07-01',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100',
+  },
+  {
+    id: 'cust_6',
+    name: 'Rajesh Iyer',
+    email: 'rajesh.iyer@gmail.com',
+    phone: '+91 98199 22334',
+    city: 'Mumbai',
+    state: 'Maharashtra',
+    ordersCount: 1,
+    totalSpend: 2499,
+    status: 'Flagged (Unresponsive Doorstep)',
+    tier: 'Bharat Member',
+    registeredDate: '2026-08-14',
+    avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100',
+  },
+  // Auto-generate items 7 to 26 for 26 realistic patrons
+  ...Array.from({ length: 20 }).map((_, i) => {
+    const idx = 7 + i;
+    const names = [
+      'Pooja Mehta', 'Deepa Shah', 'Rohan Gupta', 'Kavita Chawla', 'Siddharth Rao',
+      'Meera Nair', 'Aditya Verma', 'Sneha Kapoor', 'Gautam Singhania', 'Ritu Dalmia',
+      'Manish Malhotra', 'Swati Piramal', 'Harish Salve', 'Alka Yagnik', 'Karan Johar',
+      'Nandita Das', 'Tarun Tahiliani', 'Anita Dongre', 'Sabyasachi Mukherjee', 'Farah Khan'
+    ];
+    const cities = ['Mumbai', 'Delhi NCR', 'Bengaluru', 'Kolkata', 'Chennai', 'Hyderabad', 'Pune', 'Jaipur'];
+    const name = names[i % names.length];
+    const city = cities[i % cities.length];
+    const orders = 1 + (i % 7);
+    const spend = orders * (4500 + i * 500);
+
+    return {
+      id: `cust_${idx}`,
+      name: name,
+      email: `${name.toLowerCase().replace(/\s+/g, '.')}@example.in`,
+      phone: `+91 98${(30000000 + i * 4921).toString().substring(0, 8)}`,
+      city: city,
+      state: city === 'Mumbai' || city === 'Pune' ? 'Maharashtra' : city === 'Bengaluru' ? 'Karnataka' : city === 'Jaipur' ? 'Rajasthan' : 'Delhi',
+      ordersCount: orders,
+      totalSpend: spend,
+      status: i === 12 ? 'Blocked (Suspicious Activity)' : 'Active',
+      tier: spend > 100000 ? 'Bharat Elite Club' : spend > 40000 ? 'Bharat Gold Member' : 'Bharat Member',
+      registeredDate: `2026-0${Math.min(9, (i % 8) + 2)}-${String(10 + (i % 18)).padStart(2, '0')}`,
+      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100',
+    };
+  }),
+];

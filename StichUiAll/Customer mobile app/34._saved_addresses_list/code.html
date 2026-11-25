@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-variant": "#d3e4fe", "surface-container-highest": "#d3e4fe", "on-tertiary-container": "#3fd298", "primary-container": "#1e40af", "on-primary-container": "#a8b8ff", "on-secondary-fixed-variant": "#783200", "tertiary-fixed-dim": "#4edea3", "on-secondary-container": "#5c2400", "tertiary-fixed": "#6ffbbe", "secondary-fixed-dim": "#ffb690", "surface-container-high": "#dce9ff", "on-primary": "#ffffff", "surface-container": "#e5eeff", "surface-tint": "#3755c3", "inverse-primary": "#b8c4ff", "on-tertiary-fixed": "#002113", "surface-bright": "#f8f9ff", "inverse-on-surface": "#eaf1ff", "on-secondary": "#ffffff", "secondary": "#9d4300", "surface": "#f8f9ff", "on-background": "#0b1c30", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#173bab", "secondary-container": "#fd761a", "outline-variant": "#c4c5d5", "surface-container-low": "#eff4ff", "on-surface-variant": "#444653", "on-secondary-fixed": "#341100", "on-error": "#ffffff", "secondary-fixed": "#ffdbca", "inverse-surface": "#213145", "tertiary": "#003d27", "on-tertiary-fixed-variant": "#005236", "on-surface": "#0b1c30", "primary": "#00288e", "error": "#ba1a1a", "on-primary-fixed": "#001453", "background": "#f8f9ff", "on-error-container": "#93000a", "outline": "#757684", "surface-dim": "#cbdbf5", "tertiary-container": "#00563a", "primary-fixed-dim": "#b8c4ff", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "primary-fixed": "#dde1ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin-desktop": "2.5rem", "gutter": "1rem", "space-xs": "0.25rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "margin": "1rem", "space-xl": "2.5rem", "space-md": "1rem" }, fontFamily: { "label-lg": ["Inter"], "body-lg": ["Inter"], "price-hero": ["Inter"], "price-card": ["Inter"], "headline-md": ["Inter"], "label-xs": ["Inter"], "body-md": ["Inter"], "headline-lg-mobile": ["Inter"], "body-sm": ["Inter"], "headline-lg": ["Inter"], "display-lg": ["Inter"], "headline-sm": ["Inter"], "label-md": ["Inter"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "price-card": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;background-color:#f8f9ff;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-4 flex items-center justify-between"><div class="flex items-center gap-1.5 flex-1 min-w-0"><button aria-label="Go back" class="w-11 h-11 -ml-1 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="text-headline-sm font-headline-sm text-on-surface truncate pr-2">34. Saved Addresses List</h1></div><div class="flex items-center gap-1 shrink-0"><a aria-label="Help" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors" data-path="faq-and-help-center" href="#"><span class="material-symbols-outlined text-[22px]">help_outline</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-safe">
+<!-- Sub-Header / Action Context Row -->
+<section class="px-4 py-3 bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Delivery Destination</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant">3 Saved Locations</p>
+</div>
+</div>
+<button class="h-9 px-3.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md flex items-center gap-1.5 transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add New</span>
+</button>
+</section>
+<div class="p-4 flex flex-col gap-4">
+<!-- Top Callout Note -->
+<div class="bg-surface-container-low rounded-xl p-3.5 flex items-start gap-3 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">info</span>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong class="font-semibold text-primary">Quick Checkout:</strong> Default delivery address is used automatically at checkout with eligible regional express slots.
+        </p>
+</div>
+</div>
+<!-- Address Cards List -->
+<div class="flex flex-col gap-3.5" id="address-list">
+<!-- Address 1: Default (Home) -->
+<article class="relative bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3 transition-all duration-200" id="card-addr-1">
+<!-- Header row with Badges & Radio Indicator -->
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2 flex-wrap min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Rahul Sharma</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-xs text-label-xs tracking-wide">HOME</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              DEFAULT
+            </span>
+</div>
+<!-- Radio Selector Visual -->
+<div class="shrink-0 pt-0.5">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+</div>
+</div>
+<!-- Address Body -->
+<div class="flex flex-col gap-1.5">
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+            Flat 402, Sea Breeze Apartments, Perry Cross Road, Bandra West, Mumbai, Maharashtra - 400050
+          </p>
+<div class="flex items-center gap-2 pt-0.5">
+<span class="material-symbols-outlined text-outline text-[16px]">call</span>
+<p class="font-label-md text-label-md text-on-surface-variant">+91 98765 43210</p>
+<span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-label-xs font-semibold">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Verified
+            </span>
+</div>
+</div>
+<!-- Delivery Capability Tag -->
+<div class="bg-surface-container-low rounded-lg px-3 py-2 flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+<span class="font-label-xs text-label-xs text-tertiary-container font-semibold truncate">Guaranteed Next-Day Express Delivery Available</span>
+</div>
+<!-- Action Buttons Bar -->
+<div class="pt-2 flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary text-[16px]">verified_user</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Active Delivery Point</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-11 px-3 rounded-lg hover:bg-surface-container text-primary font-label-md text-label-md flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+              Edit
+            </button>
+<button class="h-11 px-3 rounded-lg hover:bg-error-container text-error font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="confirmDelete(1)" type="button">
+<span class="material-symbols-outlined text-[16px]">delete_outline</span>
+              Remove
+            </button>
+</div>
+</div>
+</article>
+<!-- Address 2: Work/Office -->
+<article class="relative bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3 transition-all duration-200" id="card-addr-2">
+<!-- Header row with Badges & Radio Indicator -->
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2 flex-wrap min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Rahul Sharma</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-xs text-label-xs tracking-wide">WORK / OFFICE</span>
+</div>
+<!-- Radio Selector (Set as Default Target) -->
+<button aria-label="Set Rahul Sharma Work address as default" class="shrink-0 pt-0.5 group focus:outline-none" onclick="setDefaultAddress(2)" type="button">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest group-hover:bg-primary-fixed-dim flex items-center justify-center transition-colors">
+<div class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+</button>
+</div>
+<!-- Address Body -->
+<div class="flex flex-col gap-1.5">
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+            12th Floor, Tower B, Maker Maxity, Bandra Kurla Complex (BKC), Mumbai, Maharashtra - 400051
+          </p>
+<div class="flex items-center gap-2 pt-0.5">
+<span class="material-symbols-outlined text-outline text-[16px]">call</span>
+<p class="font-label-md text-label-md text-on-surface-variant">+91 98765 43210</p>
+</div>
+</div>
+<!-- Delivery Notes -->
+<div class="bg-surface-container-low rounded-lg px-3 py-2 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">schedule</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">Deliver between 9:00 AM - 6:00 PM only (Security Desk accepted)</span>
+</div>
+<!-- Action Buttons Bar -->
+<div class="pt-2 flex items-center justify-between">
+<button class="h-11 px-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="setDefaultAddress(2)" type="button">
+<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>
+            Set as Default
+          </button>
+<div class="flex items-center gap-2">
+<button class="h-11 px-3 rounded-lg hover:bg-surface-container text-primary font-label-md text-label-md flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+              Edit
+            </button>
+<button class="h-11 px-3 rounded-lg hover:bg-error-container text-error font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="confirmDelete(2)" type="button">
+<span class="material-symbols-outlined text-[16px]">delete_outline</span>
+              Remove
+            </button>
+</div>
+</div>
+</article>
+<!-- Address 3: Parents / Other -->
+<article class="relative bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3 transition-all duration-200" id="card-addr-3">
+<!-- Header row with Badges & Radio Indicator -->
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2 flex-wrap min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Sunita Sharma</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-xs text-label-xs tracking-wide">PARENTS / OTHER</span>
+</div>
+<!-- Radio Selector (Set as Default Target) -->
+<button aria-label="Set Sunita Sharma address as default" class="shrink-0 pt-0.5 group focus:outline-none" onclick="setDefaultAddress(3)" type="button">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest group-hover:bg-primary-fixed-dim flex items-center justify-center transition-colors">
+<div class="w-2.5 h-2.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+</button>
+</div>
+<!-- Address Body -->
+<div class="flex flex-col gap-1.5">
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+            B-14, Shanti Kunj, Civil Lines, Jaipur, Rajasthan - 302006
+          </p>
+<div class="flex items-center gap-2 pt-0.5">
+<span class="material-symbols-outlined text-outline text-[16px]">call</span>
+<p class="font-label-md text-label-md text-on-surface-variant">+91 98290 12345</p>
+</div>
+</div>
+<!-- Delivery Notes -->
+<div class="bg-surface-container-low rounded-lg px-3 py-2 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">flight_takeoff</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">Regional Delivery via Air Cargo (3-5 days)</span>
+</div>
+<!-- Action Buttons Bar -->
+<div class="pt-2 flex items-center justify-between">
+<button class="h-11 px-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="setDefaultAddress(3)" type="button">
+<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span>
+            Set as Default
+          </button>
+<div class="flex items-center gap-2">
+<button class="h-11 px-3 rounded-lg hover:bg-surface-container text-primary font-label-md text-label-md flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+              Edit
+            </button>
+<button class="h-11 px-3 rounded-lg hover:bg-error-container text-error font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="confirmDelete(3)" type="button">
+<span class="material-symbols-outlined text-[16px]">delete_outline</span>
+              Remove
+            </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Add New Delivery Address Prominent Card -->
+<button class="w-full bg-surface-container-low hover:bg-surface-container-high rounded-xl p-4 shadow-sm flex items-center justify-center gap-2.5 text-primary font-label-lg text-label-lg active:scale-[0.99] transition-all" type="button">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">add_location_alt</span>
+</div>
+<span>Add New Delivery Address</span>
+</button>
+<!-- Trust Marker Badge -->
+<div class="mt-2 mb-6 flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">lock</span>
+<span class="font-label-xs text-label-xs">Saved addresses are encrypted and strictly shared with certified logistics partners</span>
+</div>
+</div>
+<!-- Notification Toast for Interaction Delight -->
+<aside class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50" id="toast-msg">
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span id="toast-text">Address set as default</span>
+</aside>
+<script>
+    function showToast(message) {
+      const toast = document.getElementById('toast-msg');
+      const text = document.getElementById('toast-text');
+      if (toast && text) {
+        text.innerText = message;
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'pointer-events-none');
+        }, 2200);
+      }
+    }
+
+    function setDefaultAddress(id) {
+      showToast('Default delivery address updated');
+    }
+
+    function confirmDelete(id) {
+      const card = document.getElementById('card-addr-' + id);
+      if (card) {
+        card.style.opacity = '0.4';
+        setTimeout(() => {
+          showToast('Address removed successfully');
+        }, 300);
+      }
+    }
+  </script>
+</div></main></body></html>

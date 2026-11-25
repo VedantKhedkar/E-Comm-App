@@ -1,0 +1,47 @@
+### Orders API Requests
+
+@baseUrl = http://localhost:4000/api/v1
+@authToken = {{customerToken}}
+
+### 1. Get Checkout Quote
+POST {{baseUrl}}/checkout/quote
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "addressId": "09cfc90a-2be5-4cf4-b86e-9ab1d1c33f20",
+  "isExpress": false
+}
+
+### 2. Place Cash on Delivery (COD) Order
+POST {{baseUrl}}/orders
+Authorization: Bearer {{authToken}}
+Idempotency-Key: ORD_REQ_{{$datetime iso8601}}
+Content-Type: application/json
+
+{
+  "addressId": "09cfc90a-2be5-4cf4-b86e-9ab1d1c33f20",
+  "paymentMethod": "COD",
+  "customerNotes": "Please ring doorbell twice"
+}
+
+### 3. List Customer Orders
+GET {{baseUrl}}/orders?status=PLACED&page=1&limit=10
+Authorization: Bearer {{authToken}}
+
+### 4. Get Order By ID
+GET {{baseUrl}}/orders/b9a0bcdd-e4c4-4b70-a498-1e155653a37a
+Authorization: Bearer {{authToken}}
+
+### 5. Cancel Order
+POST {{baseUrl}}/orders/b9a0bcdd-e4c4-4b70-a498-1e155653a37a/cancel
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "reason": "Ordered wrong color variant"
+}
+
+### 6. Get Tax Invoice JSON
+GET {{baseUrl}}/orders/b9a0bcdd-e4c4-4b70-a498-1e155653a37a/invoice
+Authorization: Bearer {{authToken}}

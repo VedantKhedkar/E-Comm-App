@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed": "#001453", "surface-container-low": "#eff4ff", "inverse-on-surface": "#eaf1ff", "on-tertiary": "#ffffff", "on-primary-container": "#a8b8ff", "on-secondary-fixed-variant": "#783200", "surface-container-highest": "#d3e4fe", "on-background": "#0b1c30", "secondary-fixed": "#ffdbca", "error": "#ba1a1a", "surface-dim": "#cbdbf5", "on-primary-fixed-variant": "#173bab", "primary-container": "#1e40af", "on-surface-variant": "#444653", "primary-fixed-dim": "#b8c4ff", "on-error": "#ffffff", "on-tertiary-fixed": "#002113", "on-secondary-fixed": "#341100", "primary": "#00288e", "on-primary": "#ffffff", "primary-fixed": "#dde1ff", "surface-container-high": "#dce9ff", "on-tertiary-container": "#3fd298", "on-surface": "#0b1c30", "tertiary-fixed-dim": "#4edea3", "secondary-fixed-dim": "#ffb690", "outline-variant": "#c4c5d5", "error-container": "#ffdad6", "on-secondary-container": "#5c2400", "tertiary": "#003d27", "on-secondary": "#ffffff", "tertiary-fixed": "#6ffbbe", "outline": "#757684", "inverse-surface": "#213145", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "secondary": "#9d4300", "on-error-container": "#93000a", "tertiary-container": "#00563a", "surface-tint": "#3755c3", "on-tertiary-fixed-variant": "#005236", "inverse-primary": "#b8c4ff", "surface-bright": "#f8f9ff", "surface-container-lowest": "#ffffff", "surface": "#f8f9ff", "surface-container": "#e5eeff", "secondary-container": "#fd761a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin-desktop": "2.5rem", "space-lg": "1.5rem", "margin": "1rem", "gutter-desktop": "1.5rem", "space-sm": "0.5rem", "gutter": "1rem" }, "fontFamily": { "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "price-hero": ["Inter"], "label-lg": ["Inter"], "body-lg": ["Inter"], "price-card": ["Inter"], "display-lg": ["Inter"], "label-xs": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], "headline-sm": ["Inter"] }, "fontSize": { "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "price-card": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }] } } } };</script><style>body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Go back" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors flex-shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-label-lg text-label-lg text-on-surface truncate">13. Product Details (Out Of Stock)</h1></div><div class="flex items-center gap-0.5 flex-shrink-0"><a aria-label="Search" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors" data-path="10-search-results" href="#"><span class="material-symbols-outlined text-[22px]">search</span></a><button aria-label="Wishlist" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[22px]">favorite_border</span></button><button aria-label="Share" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[22px]">share</span></button><a aria-label="Cart" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors relative" data-path="cart" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="absolute top-2 right-2 bg-secondary-container text-on-primary font-label-xs text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span></a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-28">
+<!-- 1. HERO IMAGE GALLERY -->
+<section class="relative w-full aspect-[4/5] bg-surface-container-low overflow-hidden">
+<!-- Image Tray with Soft Scrim -->
+<div class="relative w-full h-full">
+<img alt="Crimson Raw Silk Bridal Lehenga Set" class="w-full h-full object-cover filter contrast-[0.92] brightness-[0.98]" data-alt="Luxury handcrafted Indian bridal lehenga in rich crimson raw silk, adorned with elaborate antique gold Zardozi needlework and semi-precious stone embellishments, draped elegantly on an artisan wooden mannequin against a warm cream architectural Jaipur heritage courtyard backdrop with soft diffused sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC40IuKa0Gbfhc6EwXZm_QlQ5ZPHQ2_QuKYDBzaCmrHvzaufTCjdxZpNAUTgiBY_UlTmczif2pcaA-r59Xai4rVIJTG6dnwJRE_2GOX1A13gxg-H8gJ_Y89ayIMpVrHjnQvhwUhA8caLMlnMuLB0vOfEJ40-8prAzWWal47JLVtmQEYfOAB6cMO3gyjYBtKkWQrghJBaIHXim32pStrRZ3bohlRI5SRxVYGarAnJSU"/>
+<!-- Subtle muted veil indicating stock state without obscuring beauty -->
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/60 via-transparent to-black/10"></div>
+</div>
+<!-- Floating Badge: Sold Out Indicator -->
+<div class="absolute top-4 left-4 z-10">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-inverse-surface/90 backdrop-blur-md text-inverse-on-surface font-label-md text-label-md tracking-wider uppercase shadow-md">
+<span class="material-symbols-outlined text-[16px] text-error-container">motion_photos_off</span>
+        Currently Sold Out
+      </span>
+</div>
+<!-- Live Counter Badge (Right) -->
+<div class="absolute top-4 right-4 z-10">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-xs text-label-xs shadow-sm">
+<span class="material-symbols-outlined text-[14px]">photo_camera</span>
+        1 / 4 Photos
+      </span>
+</div>
+<!-- Bottom Image Overlay Banner -->
+<div class="absolute bottom-3 left-4 right-4 z-10 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/95 backdrop-blur-sm text-secondary font-label-xs text-label-xs shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span>
+        Limited Weave: 8 pcs in next batch
+      </span>
+<div class="flex items-center gap-1">
+<span class="w-5 h-1.5 rounded-full bg-surface-container-lowest"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/50"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/50"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest/50"></span>
+</div>
+</div>
+</section>
+<!-- 2. TITLE & RESTOCK STATUS -->
+<section class="px-margin pt-4 flex flex-col gap-3">
+<!-- Brand / Collection Tag -->
+<div class="flex items-center justify-between">
+<span class="text-primary font-label-md text-label-md tracking-wider uppercase font-semibold">Jaipur Atelier • Royal Bridal Edition</span>
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+        Artisan Certified
+      </span>
+</div>
+<!-- Product Title -->
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface leading-tight">
+      Crimson Raw Silk Bridal Lehenga Set with Intricate Hand-embroidered Zardozi
+    </h2>
+<!-- Rating & Review Count -->
+<div class="flex items-center gap-2">
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary font-label-md text-label-md">
+<span>4.8</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">188 Verified Bridal Reviews</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-md text-label-md text-tertiary-container font-medium">96% Fit Accuracy</span>
+</div>
+<!-- Price Section -->
+<div class="flex items-baseline gap-2.5 pt-1">
+<span class="font-price-hero text-price-hero text-on-surface font-bold">₹38,999</span>
+<span class="font-body-md text-body-md text-outline line-through">₹59,999</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-md text-label-md font-bold">35% OFF</span>
+</div>
+<p class="font-label-xs text-label-xs text-on-surface-variant -mt-1">Inclusive of all taxes &amp; complementary bridal dust bag</p>
+<!-- High-visibility Alert Card (Stock Warning) -->
+<div class="rounded-xl bg-secondary-fixed/30 p-3.5 flex flex-col gap-2 mt-1 shadow-sm">
+<div class="flex items-center gap-2 text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[20px] text-secondary">notifications_active</span>
+<span class="font-label-lg text-label-lg font-bold">Sold Out in Selected Size (M)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-secondary-fixed-variant leading-relaxed">
+        This heritage piece is woven slowly in limited artisanal batches. The next loom run of <strong class="text-secondary font-semibold">8 master-crafted pieces</strong> is scheduled to dispatch by <strong class="text-secondary font-semibold">28th October</strong>.
+      </p>
+</div>
+</section>
+<!-- 3. VARIANT SELECTORS (Color & Size) -->
+<section class="px-margin pt-6 flex flex-col gap-5">
+<!-- Color Selection -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Shade: <span class="font-normal text-on-surface-variant" id="color-label">Crimson Red (Sold Out)</span></span>
+<span class="font-label-xs text-label-xs text-secondary font-medium">Pure Silk Dye</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- Crimson (Out of Stock, Selected) -->
+<button aria-label="Crimson Red" class="relative p-1 rounded-xl bg-surface-container-high transition-all flex items-center gap-2 pr-3">
+<div class="w-9 h-9 rounded-lg bg-[#8b0000] relative overflow-hidden flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px] drop-shadow">check</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Crimson</span>
+<span class="font-label-xs text-label-xs text-error font-medium">Sold Out</span>
+</div>
+</button>
+<!-- Royal Emerald (Available - In stock) -->
+<button aria-label="Royal Emerald" class="relative p-1 rounded-xl bg-surface-container-lowest shadow-sm hover:bg-surface-container-low transition-all flex items-center gap-2 pr-3">
+<div class="w-9 h-9 rounded-lg bg-[#004d2c] relative overflow-hidden">
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-tertiary-fixed-dim rounded-full"></span>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Emerald</span>
+<span class="font-label-xs text-label-xs text-tertiary font-bold">2 Left</span>
+</div>
+</button>
+<!-- Deep Navy (Sold Out) -->
+<button aria-label="Deep Navy" class="relative p-1 rounded-xl bg-surface-container-lowest opacity-60 transition-all flex items-center gap-2 pr-3">
+<div class="w-9 h-9 rounded-lg bg-[#0a192f] relative overflow-hidden flex items-center justify-center">
+<div class="w-full h-0.5 bg-surface rotate-45"></div>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-label-md text-label-md text-on-surface">Navy</span>
+<span class="font-label-xs text-label-xs text-outline">OOS</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Size Selection -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Select Blouse &amp; Waist Size</span>
+<button class="font-label-md text-label-md text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[16px]">straighten</span>
+          Size Guide
+        </button>
+</div>
+<!-- Size Pills Matrix -->
+<div class="grid grid-cols-5 gap-2">
+<!-- Size S: Disabled / OOS -->
+<div class="relative flex flex-col items-center justify-center py-2.5 rounded-lg bg-surface-container-low text-outline opacity-60">
+<span class="font-label-lg text-label-lg line-through">S</span>
+<span class="font-label-xs text-[10px]">36"</span>
+<span class="absolute -top-1.5 px-1 py-0.2 rounded bg-surface-dim text-on-surface-variant text-[9px] font-bold">OOS</span>
+</div>
+<!-- Size M: Selected & OOS -->
+<div class="relative flex flex-col items-center justify-center py-2.5 rounded-lg bg-surface-container-highest text-primary">
+<span class="font-label-lg text-label-lg font-bold">M</span>
+<span class="font-label-xs text-[10px]">38"</span>
+<span class="absolute -top-2 px-1.5 py-0.5 rounded-full bg-secondary-container text-on-primary font-label-xs text-[9px] font-bold">Selected</span>
+</div>
+<!-- Size L: Available (Quick Switch CTA) -->
+<button class="relative flex flex-col items-center justify-center py-2.5 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high transition-colors">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">L</span>
+<span class="font-label-xs text-[10px] text-on-surface-variant">40"</span>
+<span class="absolute -top-2 px-1.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-[9px] font-bold">1 Left</span>
+</button>
+<!-- Size XL: Disabled / OOS -->
+<div class="relative flex flex-col items-center justify-center py-2.5 rounded-lg bg-surface-container-low text-outline opacity-60">
+<span class="font-label-lg text-label-lg line-through">XL</span>
+<span class="font-label-xs text-[10px]">42"</span>
+<span class="absolute -top-1.5 px-1 py-0.2 rounded bg-surface-dim text-on-surface-variant text-[9px] font-bold">OOS</span>
+</div>
+<!-- Custom Fit Pre-order -->
+<button class="relative flex flex-col items-center justify-center py-2.5 rounded-lg bg-surface-container-lowest shadow-sm hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-[16px] text-primary">tune</span>
+<span class="font-label-xs text-[10px] text-primary font-bold">Custom</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-tertiary font-label-xs text-label-xs pt-0.5">
+<span class="material-symbols-outlined text-[15px]">tips_and_updates</span>
+<span>Looking for size L? It is available for dispatch in 24 hours.</span>
+</div>
+</div>
+</section>
+<!-- 4. "NOTIFY ME WHEN AVAILABLE" SUBSCRIPTION CARD -->
+<section class="px-margin pt-6">
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">notifications_active</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Restock Radar</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+            Get instant priority alerts when this piece is back in stock or when another bride cancels her booking.
+          </p>
+</div>
+</div>
+<!-- Channels Selector -->
+<div class="flex flex-col gap-2 pt-1">
+<!-- WhatsApp Toggle -->
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low cursor-pointer">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-full bg-[#25D366]/20 flex items-center justify-center text-[#128C7E]">
+<span class="material-symbols-outlined text-[17px]">chat</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">WhatsApp Notification</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">+91 98765 43210</span>
+</div>
+</div>
+<div class="w-5 h-5 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</label>
+<!-- SMS / Email Toggle -->
+<label class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low cursor-pointer">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[17px]">mail</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Email &amp; SMS</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">priya.sharma@example.com</span>
+</div>
+</div>
+<div class="w-5 h-5 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</label>
+</div>
+<!-- Action Button inside card -->
+<button class="w-full h-12 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 font-semibold shadow-sm active:scale-[0.98] transition-transform" id="notify-btn">
+<span class="material-symbols-outlined text-[20px]">notification_add</span>
+        Notify Me for Size M (Crimson)
+      </button>
+<span class="text-center font-label-xs text-label-xs text-outline">
+        No promotional spam • One-tap unsubscribe anytime
+      </span>
+</div>
+</section>
+<!-- 5. PERSONALIZED PINCODE CHECK -->
+<section class="px-margin pt-5">
+<div class="rounded-xl bg-surface-container-low p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[22px] text-primary flex-shrink-0">location_on</span>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Delivering to 400050</span>
+<span class="text-on-surface-variant font-label-xs text-label-xs truncate">• Bandra West, Mumbai</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary font-medium">Standard delivery unavailable • Restock on loom</span>
+</div>
+</div>
+<button class="font-label-md text-label-md text-primary font-bold px-2 py-1 flex-shrink-0">Change</button>
+</div>
+</section>
+<!-- 6. MASTER ATELIER CONSULTATION (De-escalation / Bespoke) -->
+<section class="px-margin pt-5">
+<div class="rounded-xl bg-gradient-to-br from-surface-container-highest/60 to-surface-container-high/40 p-4 flex flex-col gap-3 shadow-sm">
+<div class="flex items-start gap-3">
+<div class="w-11 h-11 rounded-full overflow-hidden flex-shrink-0 bg-surface-container shadow-inner">
+<img alt="Master Artisan Consultation" class="w-full h-full object-cover" data-alt="Close up portrait of a senior master Indian craftsman tailor in traditional beige kurta holding measuring tape and silk fabric samples with warm smile inside a heritage bridal design studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwmho5gLScu7qKioXJ0rcjoQ8KmGfAgsDKZHXXjw4ysNyT83CVpSI5ixCWIbxJz_OLwzbO1bRI5HLEDyfYfQpo4tFK_Xak-rQW15_iNJj8mvLd3Xij0od1QMU0tnfaFtxL7l1jjjf1G_rT8cx4meseRcyjqDblXkfI4M7HPDYEAPROkpYAfsdZfEnq95zMBXSucMYxtT6IanGImZrUA3JAzROUKqVvERxF8eERPRW7"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Have an urgent wedding date?</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">celebration</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug pt-0.5">
+            Speak directly with our Jaipur atelier stylists for emergency rush-crafting slots or identical ready-to-dispatch weaves.
+          </p>
+</div>
+</div>
+<a class="w-full h-11 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm active:bg-surface-container-high transition-colors" href="https://wa.me/">
+<span class="material-symbols-outlined text-[20px] text-[#25D366]">chat</span>
+        Chat with Atelier Stylist on WhatsApp
+      </a>
+</div>
+</section>
+<!-- 7. READY TO DISPATCH ALTERNATIVES (Conversion Safety Net) -->
+<section class="px-margin pt-7 flex flex-col gap-3.5">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ready to Dispatch Now</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Handcrafted in Crimson &amp; Royal Bridal Palettes</p>
+</div>
+<a class="font-label-md text-label-md text-primary font-bold flex items-center" href="#">
+        View All
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- 2-Column Product Grid -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Product Card 1 -->
+<div class="rounded-xl bg-surface-container-lowest p-2.5 flex flex-col gap-2 shadow-sm">
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container-low">
+<img alt="Scarlet Heritage Gota Patti Lehenga" class="w-full h-full object-cover" data-alt="Editorial catalog shot of a luxury Scarlet red raw silk bridal lehenga with heavy floral gota patti and zardozi borders on white studio floor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpp3v7tGzXqzp_Bots6p1LrdjYc4JKRO9rV7xByDQUrr9RT--WDIbWYQZGfmMUz3llb34PK_T_AOnPlLZFttskCibsl5DOdz8B_5Gzw0HWmd1kItLlrHL9naAejh5FuB65_41j9vHq4N6sBgNghHJFUsGykYmQV_ke-x9evhT547coBIxIHOYPP-VNr_B_VEtZ94NsK6wzitqOYL-zrdR3mW1piJz0zIaeUk15-9x0"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-[10px] font-bold">
+            48h Dispatch
+          </span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">favorite_border</span>
+</button>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-xs text-label-xs text-outline uppercase font-semibold">Jaipur Weaves</span>
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-1 font-semibold">Scarlet Heritage Gota Patti Set</h4>
+<div class="flex items-baseline gap-1.5 pt-0.5">
+<span class="font-price-card text-price-card text-on-surface font-bold">₹34,999</span>
+<span class="font-label-xs text-[11px] text-outline line-through">₹49,999</span>
+</div>
+<span class="font-label-xs text-[11px] text-tertiary font-semibold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+            In Stock (Sizes S, M, L)
+          </span>
+</div>
+<button class="w-full h-9 rounded-md bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-1 mt-1 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+          Add to Bag
+        </button>
+</div>
+<!-- Product Card 2 -->
+<div class="rounded-xl bg-surface-container-lowest p-2.5 flex flex-col gap-2 shadow-sm">
+<div class="relative w-full aspect-[3/4] rounded-lg overflow-hidden bg-surface-container-low">
+<img alt="Ruby Banarasi Brocade Bridal Set" class="w-full h-full object-cover" data-alt="High fashion photograph of an Indian bride wearing a rich Ruby Banarasi brocade silk bridal lehenga with royal gold zari booti motifs on clean minimalist studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhxa0XkPM29YSrB56cHDDArOL1AyBmoJVheDfUpYqhcWwEQShn8Tw53NrE6RiMu4m7QSQAXP4h_UD5-r5sdYUrplvdv7PcNYhjL7HfeF8BhjKOABwRCftxbBAx7VFxjYJQxB7Pd2Hewh3doCk7AkIwLhrvdoY9zGxOZWLq4b6ffTGtb8RyfVmyu5a6Btol-w-lS2N0Hauw8rZ58IwZCMiFK5Sqj1E7hLWs3nEdAzqu"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-xs text-[10px] font-bold">
+            Only 2 Left
+          </span>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[16px]">favorite_border</span>
+</button>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-xs text-label-xs text-outline uppercase font-semibold">Varanasi Loom</span>
+<h4 class="font-label-md text-label-md text-on-surface line-clamp-1 font-semibold">Ruby Banarasi Brocade Set</h4>
+<div class="flex items-baseline gap-1.5 pt-0.5">
+<span class="font-price-card text-price-card text-on-surface font-bold">₹42,500</span>
+<span class="font-label-xs text-[11px] text-outline line-through">₹62,000</span>
+</div>
+<span class="font-label-xs text-[11px] text-tertiary font-semibold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px]">local_shipping</span>
+            Delivers by Tomorrow
+          </span>
+</div>
+<button class="w-full h-9 rounded-md bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-1 mt-1 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+          Add to Bag
+        </button>
+</div>
+</div>
+</section>
+<!-- 8. CRAFT & HERITAGE SPECS ACCORDION (Trust Reinforcement) -->
+<section class="px-margin pt-6 flex flex-col gap-2">
+<div class="rounded-xl bg-surface-container-lowest p-3.5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-secondary">handyman</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Artisan Handloom Details &amp; Zari Authenticity</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">expand_more</span>
+</div>
+<div class="rounded-xl bg-surface-container-lowest p-3.5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-primary">published_with_changes</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Custom Fit &amp; Blouse Tailoring SLA</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">expand_more</span>
+</div>
+</section>
+<!-- 9. STICKY BOTTOM ACTION BAR -->
+<aside class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-4px_16px_rgba(0,0,0,0.08)] pb-safe">
+<div class="h-16 px-margin flex items-center gap-3">
+<!-- Left Split Action: Notify Me (Intent Focus) -->
+<button class="flex-1 h-12 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 active:bg-primary-fixed-dim transition-colors shadow-sm" id="sticky-notify">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+        Notify Size M
+      </button>
+<!-- Right Split Action: Alternative Quick Action -->
+<button class="flex-1 h-12 rounded-lg bg-secondary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+        View In-Stock
+      </button>
+</div>
+</aside>
+<!-- Micro Interaction Script for Delight Toast -->
+<script>
+    (function() {
+      const btn = document.getElementById('notify-btn');
+      const stickyBtn = document.getElementById('sticky-notify');
+      
+      function handleNotify(buttonEl) {
+        const originalText = buttonEl.innerHTML;
+        buttonEl.innerHTML = '<span class="material-symbols-outlined text-[20px] text-tertiary">check_circle</span> Alert Active for Crimson (M)';
+        buttonEl.classList.add('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+        setTimeout(() => {
+          buttonEl.innerHTML = originalText;
+          buttonEl.classList.remove('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+        }, 3000);
+      }
+
+      if(btn) btn.addEventListener('click', () => handleNotify(btn));
+      if(stickyBtn) stickyBtn.addEventListener('click', () => handleNotify(stickyBtn));
+    })();
+  </script>
+</div></main></body></html>

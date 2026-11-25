@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;min-height:100vh;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-dim': '#cbdbf5', 'surface-container-lowest': '#ffffff', 'on-primary-fixed': '#001453', 'on-tertiary-container': '#3fd298', 'on-tertiary-fixed': '#002113', 'surface-container-high': '#dce9ff', 'on-primary': '#ffffff', 'on-tertiary': '#ffffff', 'on-primary-fixed-variant': '#173bab', 'primary': '#00288e', 'inverse-surface': '#213145', 'primary-fixed-dim': '#b8c4ff', 'inverse-on-surface': '#eaf1ff', 'inverse-primary': '#b8c4ff', 'surface-bright': '#f8f9ff', 'secondary-fixed': '#ffdbca', 'on-primary-container': '#a8b8ff', 'on-background': '#0b1c30', 'outline-variant': '#c4c5d5', 'tertiary-fixed': '#6ffbbe', 'tertiary': '#003d27', 'on-secondary-fixed': '#341100', 'tertiary-container': '#00563a', 'on-secondary': '#ffffff', 'on-error-container': '#93000a', 'surface-tint': '#3755c3', 'surface-container-highest': '#d3e4fe', 'on-tertiary-fixed-variant': '#005236', 'primary-container': '#1e40af', 'error-container': '#ffdad6', 'on-surface': '#0b1c30', 'primary-fixed': '#dde1ff', 'surface': '#f8f9ff', 'on-surface-variant': '#444653', 'secondary-fixed-dim': '#ffb690', 'on-error': '#ffffff', 'surface-container-low': '#eff4ff', 'background': '#f8f9ff', 'surface-container': '#e5eeff', 'surface-variant': '#d3e4fe', 'on-secondary-fixed-variant': '#783200', 'secondary': '#9d4300', 'outline': '#757684', 'tertiary-fixed-dim': '#4edea3', 'error': '#ba1a1a', 'on-secondary-container': '#5c2400', 'secondary-container': '#fd761a' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'space-xl': '2.5rem', 'margin': '1rem', 'space-xs': '0.25rem', 'space-md': '1rem', 'gutter': '1rem', 'space-sm': '0.5rem', 'gutter-desktop': '1.5rem', 'margin-desktop': '2.5rem', 'space-lg': '1.5rem' }, fontFamily: { 'label-md': ['Inter'], 'price-hero': ['Inter'], 'display-lg': ['Inter'], 'headline-lg': ['Inter'], 'body-lg': ['Inter'], 'body-md': ['Inter'], 'label-xs': ['Inter'], 'body-sm': ['Inter'], 'label-lg': ['Inter'], 'headline-lg-mobile': ['Inter'], 'price-card': ['Inter'], 'headline-md': ['Inter'], 'headline-sm': ['Inter'] }, fontSize: { 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'price-hero': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }], 'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '700' }], 'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }], 'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }], 'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'label-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '700' }], 'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }], 'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }], 'price-card': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }], 'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '600' }], 'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button aria-label="Go back or close" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Apply Coupon</h1></div><div class="flex items-center gap-space-xs"><div class="flex items-center gap-1 bg-surface-container-low px-2.5 py-1 rounded-full text-tertiary"><span class="material-symbols-outlined text-[16px]">verified_user</span><span class="font-label-xs text-label-xs uppercase tracking-wide">Secure</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 w-full pt-16 bg-surface"><div class="flex flex-col w-full pb-24">
+<!-- Top Voucher Input Card -->
+<div class="px-gutter pt-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<label class="block font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-2" for="coupon-input">
+        Have a Promo or Gift Code?
+      </label>
+<div class="relative flex items-center">
+<div class="absolute left-3 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">sell</span>
+</div>
+<input autocapitalize="characters" autocomplete="off" class="w-full h-12 pl-10 pr-24 rounded-lg bg-surface-container-low text-on-surface font-label-lg text-label-lg uppercase placeholder:normal-case placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary-container" id="coupon-input" placeholder="e.g. LUXE2000" type="text"/>
+<button class="absolute right-1.5 h-9 px-4 rounded-md bg-primary-container text-on-primary font-label-md text-label-md transition-transform active:scale-95 shadow-sm" id="manual-apply-btn" type="button">
+          Apply
+        </button>
+</div>
+<div class="flex items-center gap-1.5 mt-2.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">verified</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Best applicable discount automatically recommended.</p>
+</div>
+</div>
+</div>
+<!-- Active Applied Coupon Status Card -->
+<div class="px-gutter mt-space-md" id="active-coupon-container">
+<div class="relative overflow-hidden bg-tertiary-container/10 rounded-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center font-label-xs text-label-xs uppercase px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-bold tracking-wider">
+                LUXEBANK
+              </span>
+<span class="font-label-xs text-label-xs text-tertiary font-bold uppercase tracking-wide">Applied</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface">10% Instant Bank Discount on ICICI &amp; HDFC Cards</h3>
+<p class="font-body-sm text-body-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">savings</span>
+              ₹1,500 savings applied to cart
+            </p>
+</div>
+</div>
+<button class="font-label-md text-label-md text-error hover:text-on-error-container shrink-0 p-1 active:opacity-70 transition-opacity" id="remove-coupon-btn" type="button">
+          Remove
+        </button>
+</div>
+<div class="mt-3 pt-2.5 bg-surface-container-lowest/60 rounded-lg px-3 py-2 flex items-center justify-between text-on-surface-variant">
+<span class="font-body-sm text-body-sm">Payment tier unlocked</span>
+<span class="font-label-xs text-label-xs text-tertiary uppercase font-bold">Max Cap Reached</span>
+</div>
+</div>
+</div>
+<!-- Available Coupons Section -->
+<div class="px-gutter mt-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">loyalty</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Available Coupons</h2>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-high px-2.5 py-0.5 rounded-full">3 Live</span>
+</div>
+<div class="space-y-space-md">
+<!-- Coupon 1: FESTIVE500 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-md text-label-md uppercase px-3 py-1 rounded-md bg-surface-container-high text-primary font-bold tracking-widest">
+              FESTIVE500
+            </span>
+<button class="text-primary hover:text-primary-container p-1" onclick="navigator.clipboard?.writeText('FESTIVE500')" title="Copy Code">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+<button class="px-4 py-1.5 rounded-md bg-surface-container-low text-primary-container font-label-md text-label-md hover:bg-primary-container hover:text-on-primary transition-colors" type="button">
+            Apply
+          </button>
+</div>
+<div class="mt-3 space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Flat ₹500 Off on orders above ₹4,999</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Applicable on Handloom Sarees and Ethnic Kurtas. Valid till 31 Oct.</p>
+</div>
+<!-- T&C Accordion -->
+<div class="mt-3 pt-2">
+<details class="group">
+<summary class="font-label-xs text-label-xs text-primary font-semibold cursor-pointer list-none flex items-center gap-1 select-none">
+<span>View Terms &amp; Conditions</span>
+<span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="mt-2 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low/60 p-2.5 rounded-lg space-y-1">
+<p>• Valid strictly on handcrafted artisan lines certified under Craftmark India.</p>
+<p>• Minimum cart value ₹4,999 after existing product markdown reductions.</p>
+<p>• Cannot be clubbed with bridal concierge reservations.</p>
+</div>
+</details>
+</div>
+</div>
+<!-- Coupon 2: FIRSTLUXE -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-md text-label-md uppercase px-3 py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-bold tracking-widest">
+              FIRSTLUXE
+            </span>
+<span class="inline-flex items-center gap-1 font-label-xs text-label-xs uppercase px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary font-bold">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span> New User
+            </span>
+</div>
+<button class="px-4 py-1.5 rounded-md bg-surface-container-low text-primary-container font-label-md text-label-md hover:bg-primary-container hover:text-on-primary transition-colors" type="button">
+            Apply
+          </button>
+</div>
+<div class="mt-3 space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Flat 15% Off on your first order</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maximum discount up to ₹3,000 on apparel &amp; jewelry collections.</p>
+</div>
+<div class="mt-3 pt-2">
+<details class="group">
+<summary class="font-label-xs text-label-xs text-primary font-semibold cursor-pointer list-none flex items-center gap-1 select-none">
+<span>View Terms &amp; Conditions</span>
+<span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="mt-2 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low/60 p-2.5 rounded-lg space-y-1">
+<p>• Applicable only for verified accounts placing their inaugural order.</p>
+<p>• Valid across Haute Horlogerie accessories and Ready-to-Wear ensembles.</p>
+</div>
+</details>
+</div>
+</div>
+<!-- Coupon 3: ARTISAN1000 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md uppercase px-3 py-1 rounded-md bg-surface-container-high text-primary font-bold tracking-widest">
+              ARTISAN1000
+            </span>
+<button class="text-primary hover:text-primary-container p-1" onclick="navigator.clipboard?.writeText('ARTISAN1000')" title="Copy Code">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+<button class="px-4 py-1.5 rounded-md bg-surface-container-low text-primary-container font-label-md text-label-md hover:bg-primary-container hover:text-on-primary transition-colors" type="button">
+            Apply
+          </button>
+</div>
+<div class="mt-3 space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface">Flat ₹1,000 Off on orders above ₹10,000</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct master weaver incentive sponsored by Bharat Luxe Craft Guild.</p>
+</div>
+<div class="mt-3 pt-2">
+<details class="group">
+<summary class="font-label-xs text-label-xs text-primary font-semibold cursor-pointer list-none flex items-center gap-1 select-none">
+<span>View Terms &amp; Conditions</span>
+<span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="mt-2 text-on-surface-variant font-body-sm text-body-sm bg-surface-container-low/60 p-2.5 rounded-lg space-y-1">
+<p>• Valid on Banarasi silk, Kanjeevaram weaves, and Chanderi heritage items.</p>
+<p>• Direct subsidy transferred to guild members upon fulfillment.</p>
+</div>
+</details>
+</div>
+</div>
+<!-- Coupon 4: ROYALWEDDING (Locked / Ineligible) -->
+<div class="bg-surface-container-low/70 rounded-xl p-space-md relative overflow-hidden">
+<div class="flex items-start justify-between gap-2 opacity-70">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md uppercase px-3 py-1 rounded-md bg-outline-variant/40 text-on-surface-variant font-bold tracking-widest line-through">
+              ROYALWEDDING
+            </span>
+<span class="material-symbols-outlined text-[18px] text-outline">lock</span>
+</div>
+<span class="font-label-md text-label-md text-outline py-1 px-3 bg-surface-container rounded-md">
+            Locked
+          </span>
+</div>
+<div class="mt-3 space-y-1">
+<p class="font-label-lg text-label-lg text-on-surface-variant">Flat ₹5,000 Off on Bridal Lehengas above ₹50,000</p>
+<div class="flex items-center gap-1.5 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Add ₹18,501 more of bridal wear to unlock this offer</span>
+</div>
+</div>
+<!-- Progress Tracker Bar -->
+<div class="mt-3 space-y-1.5">
+<div class="flex justify-between font-label-xs text-label-xs text-on-surface-variant">
+<span>Cart: ₹31,499</span>
+<span>Goal: ₹50,000</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full transition-all duration-500" style="width: 63%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bank Partner Offers Section -->
+<div class="px-gutter mt-space-lg mb-space-md">
+<div class="flex items-center gap-2 mb-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">account_balance</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bank Partner Offers</h2>
+</div>
+<div class="space-y-space-sm">
+<!-- ICICI Offer -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary font-bold shrink-0">
+            I
+          </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">ICICI Bank Credit Cards</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">10% instant discount up to ₹1,500 on checkout</p>
+</div>
+</div>
+<span class="font-label-xs text-label-xs text-tertiary bg-tertiary-container/10 px-2 py-1 rounded font-bold uppercase shrink-0">
+          Auto Applied
+        </span>
+</div>
+<!-- HDFC Offer -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary font-bold shrink-0">
+            H
+          </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">HDFC Bank Debit/Credit EMI</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Extra ₹750 off on 6+ months tenures</p>
+</div>
+</div>
+<button class="font-label-md text-label-md text-primary hover:text-primary-container shrink-0 px-2 py-1" type="button">
+          Details
+        </button>
+</div>
+<!-- Axis Offer -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-secondary font-bold shrink-0">
+            A
+          </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Axis Bank UPI</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Flat ₹500 cashback directly to linked bank account</p>
+</div>
+</div>
+<button class="font-label-md text-label-md text-primary hover:text-primary-container shrink-0 px-2 py-1" type="button">
+          Details
+        </button>
+</div>
+</div>
+</div>
+<!-- Trust Assurance Strip -->
+<div class="px-gutter mb-space-lg">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-around gap-2 text-center">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[20px] mb-1">lock</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Bank Grade Security</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[20px] mb-1">sync_alt</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Instant Reversal</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[20px] mb-1">award_star</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">100% Authentic Luxe</span>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom CTA -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md px-gutter py-3 pb-safe shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+<button class="w-full h-12 bg-primary-container hover:bg-primary text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-[0.99]" onclick="history.back()">
+<span>Back to Cart (₹1,500 Saved)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+  (function() {
+    const input = document.getElementById('coupon-input');
+    const applyBtn = document.getElementById('manual-apply-btn');
+    const removeBtn = document.getElementById('remove-coupon-btn');
+    const activeContainer = document.getElementById('active-coupon-container');
+
+    if (applyBtn && input) {
+      applyBtn.addEventListener('click', function() {
+        const val = input.value.trim().toUpperCase();
+        if (val) {
+          if (activeContainer) {
+            activeContainer.classList.remove('hidden');
+          }
+          input.value = '';
+        }
+      });
+    }
+
+    if (removeBtn && activeContainer) {
+      removeBtn.addEventListener('click', function() {
+        activeContainer.classList.add('hidden');
+      });
+    }
+  })();
+</script></main></body></html>

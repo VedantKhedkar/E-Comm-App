@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_partner_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-fixed-dim": "#b8c4ff", "tertiary-fixed": "#6ffbbe", "surface-container": "#e5eeff", "on-secondary-container": "#5c2400", "on-tertiary": "#ffffff", "on-error": "#ffffff", "secondary-fixed": "#ffdbca", "on-surface": "#0b1c30", "surface-dim": "#cbdbf5", "tertiary-fixed-dim": "#4edea3", "surface-bright": "#f8f9ff", "inverse-surface": "#213145", "surface-tint": "#3755c3", "on-primary-container": "#a8b8ff", "primary": "#00288e", "surface-container-high": "#dce9ff", "on-secondary-fixed": "#341100", "background": "#f8f9ff", "outline-variant": "#c4c5d5", "surface-container-low": "#eff4ff", "on-background": "#0b1c30", "on-secondary-fixed-variant": "#783200", "on-tertiary-fixed": "#002113", "error-container": "#ffdad6", "inverse-primary": "#b8c4ff", "on-surface-variant": "#444653", "primary-container": "#1e40af", "surface-variant": "#d3e4fe", "on-tertiary-container": "#3fd298", "tertiary": "#003d27", "inverse-on-surface": "#eaf1ff", "on-error-container": "#93000a", "surface": "#f8f9ff", "on-tertiary-fixed-variant": "#005236", "tertiary-container": "#00563a", "primary-fixed": "#dde1ff", "secondary": "#9d4300", "surface-container-highest": "#d3e4fe", "secondary-container": "#fd761a", "on-primary-fixed-variant": "#173bab", "on-secondary": "#ffffff", "secondary-fixed-dim": "#ffb690", "outline": "#757684", "error": "#ba1a1a", "on-primary-fixed": "#001453", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-sm": "0.5rem", "margin": "1rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "space-md": "1rem", "gutter-desktop": "1.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"], "price-hero": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "price-card": ["Inter"], "headline-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"], "label-xs": ["Inter"] }, "fontSize": { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "price-card": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate max-w-[170px]">Order Detail</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Emergency SOS" class="min-h-[44px] px-2.5 py-1 rounded-full bg-error-container text-error hover:bg-error/20 flex items-center gap-1 transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">sos</span><span class="font-label-md text-label-md font-bold uppercase">SOS</span></button><button aria-label="Call Rider Support" class="w-11 h-11 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">support_agent</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-24">
+<!-- Status Context Banner -->
+<div class="px-margin pt-space-sm pb-space-xs">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Active Handover</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full">ETA Expiry: 12:15 PM</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Doorstep Handover Checklist</h2>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-label-md text-label-md text-primary font-bold">Order #BLX-982410-IN</span>
+<span class="text-on-surface-variant text-[12px]">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Ramesh Verma (Valet ID #704)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Stepper Workflow Timeline -->
+<div class="px-margin flex flex-col gap-space-sm mt-space-xs">
+<!-- STEP 1: COMPLETED -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="w-0.5 h-full bg-tertiary-fixed-dim/60 my-1 min-h-[36px]"></div>
+</div>
+<div class="flex-1 min-w-0 pb-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-tertiary font-bold">Step 1 • Completed</span>
+<span class="font-label-md text-label-md text-on-surface-variant">11:42 AM</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-0.5">Arrived at Location</p>
+<div class="flex items-center gap-1 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-tertiary">near_me</span>
+<span class="font-body-sm text-body-sm truncate">GPS verified within 30m of Bandra West address</span>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 2: ACTIVE (IN PROGRESS) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md font-bold shrink-0 shadow-sm animate-pulse">
+            2
+          </div>
+<div class="w-0.5 h-full bg-surface-container my-1 min-h-[140px]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-primary font-bold">Step 2 • Active In-Progress</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-surface-container text-primary rounded-full font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+              Doorstep
+            </span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-0.5 font-bold">Customer Contact & Verification</p>
+<!-- Customer Identity Card -->
+<div class="mt-space-sm bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Rahul Sharma</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Bandra West, Mumbai</p>
+</div>
+</div>
+<a class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-surface-variant transition-colors shrink-0" href="tel:+919876543210">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</a>
+</div>
+<!-- Barcode Verification Box -->
+<div class="mt-space-sm bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Verified Package Barcode</span>
+<span class="inline-flex items-center gap-1 font-label-md text-label-md text-tertiary font-bold bg-tertiary-fixed/40 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Scanned ✓
+              </span>
+</div>
+<div class="flex items-center gap-space-sm font-label-md text-label-md text-on-surface font-mono bg-surface-container-lowest px-2.5 py-1.5 rounded">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">barcode_scanner</span>
+<span>#PKG-9824-MUM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 3: OPEN-BOX INSPECTION -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
+            3
+          </div>
+<div class="w-0.5 h-full bg-surface-container my-1 min-h-[110px]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-on-surface-variant font-semibold">Step 3 • Pending</span>
+<span class="font-label-xs text-label-xs bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded font-bold">Fragile Heirloom</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-0.5">Open-Box Inspection</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Customer inspecting Silk Mark tag & weave integrity. Ensure intact tamper seal.</p>
+<!-- Interactive Inspection Checkbox -->
+<div class="mt-space-sm bg-surface-container-low rounded-lg p-space-sm">
+<label class="flex items-start gap-space-sm cursor-pointer select-none">
+<input class="w-5 h-5 mt-0.5 rounded text-primary focus:ring-0 cursor-pointer accent-primary" id="inspection-checkbox" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-medium block">Customer satisfied with handloom article</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant block mt-0.5">Verification seals intact, no textile damage reported</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 4: COLLECT CASH ON DELIVERY -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
+            4
+          </div>
+<div class="w-0.5 h-full bg-surface-container my-1 min-h-[140px]"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-on-surface-variant font-semibold">Step 4 • Pending</span>
+<span class="font-label-xs text-label-xs bg-error-container text-error px-2 py-0.5 rounded font-bold">Mandatory</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-0.5">Collect Cash on Delivery</p>
+<!-- Amount Box -->
+<div class="mt-space-xs bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Amount to Collect:</span>
+<span class="font-price-hero text-price-hero text-on-surface font-bold text-secondary">₹31,499</span>
+</div>
+<!-- Payment Mode Selectors -->
+<div class="mt-space-sm grid grid-cols-2 gap-space-xs">
+<button class="p-space-sm rounded-lg bg-surface-container text-left transition-all active:scale-[0.98] flex flex-col gap-1" id="pay-cash-btn" onclick="selectPaymentMethod('cash')" type="button">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[20px] text-on-surface">payments</span>
+<span class="w-3.5 h-3.5 rounded-full bg-surface-dim inline-block" id="cash-radio-dot"></span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Collected Cash</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Physical currency</span>
+</button>
+<button class="p-space-sm rounded-lg bg-surface-container-low text-left transition-all active:scale-[0.98] flex flex-col gap-1" id="pay-upi-btn" onclick="selectPaymentMethod('upi')" type="button">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[20px] text-primary">qr_code_scanner</span>
+<span class="w-3.5 h-3.5 rounded-full bg-surface-dim inline-block" id="upi-radio-dot"></span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Partner UPI QR</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Instant digital check</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- STEP 5: CUSTOMER DELIVERY OTP -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
+            5
+          </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-on-surface-variant font-semibold">Step 5 • Pending</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface mt-0.5">Enter Customer Delivery OTP (4 Digits)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Ask customer for the SMS code sent to mobile ending in ••82</p>
+<!-- OTP Display Placeholders -->
+<div class="flex items-center gap-space-xs mt-space-sm">
+<input class="w-11 h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface font-bold focus:bg-surface-container-lowest outline-none" inputmode="numeric" maxlength="1" placeholder="—" type="text"/>
+<input class="w-11 h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface font-bold focus:bg-surface-container-lowest outline-none" inputmode="numeric" maxlength="1" placeholder="—" type="text"/>
+<input class="w-11 h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface font-bold focus:bg-surface-container-lowest outline-none" inputmode="numeric" maxlength="1" placeholder="—" type="text"/>
+<input class="w-11 h-12 text-center rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface font-bold focus:bg-surface-container-lowest outline-none" inputmode="numeric" maxlength="1" placeholder="—" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Handover Safety Advisory -->
+<div class="bg-secondary-fixed/50 rounded-xl p-space-md flex items-start gap-space-sm mt-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">shield</span>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-secondary-fixed font-bold">Handover Safety Protocol</p>
+<p class="font-body-sm text-body-sm text-on-secondary-fixed-variant mt-0.5">
+          Do not hand over physical heirloom box before receiving either valid payment or verified OTP.
+        </p>
+</div>
+</div>
+<!-- Secondary Escalation Action -->
+<div class="mt-space-sm flex justify-center">
+<button class="w-full py-2.5 px-space-md rounded-lg bg-surface-container-low text-secondary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs active:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[18px]">event_busy</span>
+<span>Customer Not Available / Reschedule Delivery</span>
+</button>
+</div>
+</div>
+<!-- Sticky Bottom Navigation CTA -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md px-margin py-3 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] pb-safe">
+<div class="flex items-center gap-space-sm max-w-[480px] mx-auto w-full">
+<button class="w-full h-12 bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition-transform" id="main-proceed-cta" type="button">
+<span>Proceed to OTP Verification</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function selectPaymentMethod(method) {
+    const cashBtn = document.getElementById('pay-cash-btn');
+    const upiBtn = document.getElementById('pay-upi-btn');
+    const cashDot = document.getElementById('cash-radio-dot');
+    const upiDot = document.getElementById('upi-radio-dot');
+
+    if (method === 'cash') {
+      cashBtn.classList.remove('bg-surface-container-low');
+      cashBtn.classList.add('bg-surface-container-high');
+      cashDot.classList.remove('bg-surface-dim');
+      cashDot.classList.add('bg-primary');
+
+      upiBtn.classList.remove('bg-surface-container-high');
+      upiBtn.classList.add('bg-surface-container-low');
+      upiDot.classList.remove('bg-primary');
+      upiDot.classList.add('bg-surface-dim');
+    } else {
+      upiBtn.classList.remove('bg-surface-container-low');
+      upiBtn.classList.add('bg-surface-container-high');
+      upiDot.classList.remove('bg-surface-dim');
+      upiDot.classList.add('bg-primary');
+
+      cashBtn.classList.remove('bg-surface-container-high');
+      cashBtn.classList.add('bg-surface-container-low');
+      cashDot.classList.remove('bg-primary');
+      cashDot.classList.add('bg-surface-dim');
+    }
+  }
+
+  // Micro interaction on CTA click
+  document.getElementById('main-proceed-cta')?.addEventListener('click', function() {
+    this.classList.add('opacity-90');
+    setTimeout(() => {
+      this.classList.remove('opacity-90');
+    }, 150);
+  });
+</script></main></body></html>

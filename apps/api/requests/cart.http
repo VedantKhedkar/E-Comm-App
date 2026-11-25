@@ -1,0 +1,104 @@
+### BharatEcommerce - Cart & Wishlist HTTP Requests
+
+@baseUrl = http://localhost:4000/api/v1
+@customerToken = {{customerLogin.response.body.data.accessToken}}
+
+### 1. Customer Login
+# @name customerLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "phone": "+919820188921",
+  "password": "Password@123"
+}
+
+### 2. Get Cart
+GET {{baseUrl}}/cart
+Authorization: Bearer {{customerToken}}
+
+### 3. Add Item to Cart
+POST {{baseUrl}}/cart/items
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "variantId": "var_replace_with_id",
+  "quantity": 2
+}
+
+### 4. Update Cart Item Quantity
+PATCH {{baseUrl}}/cart/items/ci_replace_with_id
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### 5. Save Item For Later
+POST {{baseUrl}}/cart/items/ci_replace_with_id/save-for-later
+Authorization: Bearer {{customerToken}}
+
+### 6. Move Saved Item Back to Cart
+POST {{baseUrl}}/cart/items/ci_replace_with_id/move-to-cart
+Authorization: Bearer {{customerToken}}
+
+### 7. Get Available Coupons for Cart
+GET {{baseUrl}}/coupons/available
+Authorization: Bearer {{customerToken}}
+
+### 8. Apply Coupon to Cart
+POST {{baseUrl}}/cart/coupon
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "code": "FESTIVE20"
+}
+
+### 9. Remove Coupon from Cart
+DELETE {{baseUrl}}/cart/coupon
+Authorization: Bearer {{customerToken}}
+
+### 10. Merge Guest Cart After Login
+POST {{baseUrl}}/cart/merge
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "items": [
+    { "variantId": "var_replace_1", "quantity": 1 },
+    { "variantId": "var_replace_2", "quantity": 2 }
+  ]
+}
+
+### 11. Clear Cart
+DELETE {{baseUrl}}/cart
+Authorization: Bearer {{customerToken}}
+
+### 12. Get Wishlist
+GET {{baseUrl}}/wishlist
+Authorization: Bearer {{customerToken}}
+
+### 13. Add Product to Wishlist
+POST {{baseUrl}}/wishlist
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "productId": "prod_replace_with_id"
+}
+
+### 14. Remove Product from Wishlist
+DELETE {{baseUrl}}/wishlist/prod_replace_with_id
+Authorization: Bearer {{customerToken}}
+
+### 15. Move Wishlist Item to Cart
+POST {{baseUrl}}/wishlist/prod_replace_with_id/move-to-cart
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "variantId": "var_replace_with_id"
+}

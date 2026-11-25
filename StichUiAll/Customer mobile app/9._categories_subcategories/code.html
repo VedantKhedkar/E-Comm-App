@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed": "#001453", "surface-container-low": "#eff4ff", "inverse-on-surface": "#eaf1ff", "on-tertiary": "#ffffff", "on-primary-container": "#a8b8ff", "on-secondary-fixed-variant": "#783200", "surface-container-highest": "#d3e4fe", "on-background": "#0b1c30", "secondary-fixed": "#ffdbca", "error": "#ba1a1a", "surface-dim": "#cbdbf5", "on-primary-fixed-variant": "#173bab", "primary-container": "#1e40af", "on-surface-variant": "#444653", "primary-fixed-dim": "#b8c4ff", "on-error": "#ffffff", "on-tertiary-fixed": "#002113", "on-secondary-fixed": "#341100", "primary": "#00288e", "on-primary": "#ffffff", "primary-fixed": "#dde1ff", "surface-container-high": "#dce9ff", "on-tertiary-container": "#3fd298", "on-surface": "#0b1c30", "tertiary-fixed-dim": "#4edea3", "secondary-fixed-dim": "#ffb690", "outline-variant": "#c4c5d5", "error-container": "#ffdad6", "on-secondary-container": "#5c2400", "tertiary": "#003d27", "on-secondary": "#ffffff", "tertiary-fixed": "#6ffbbe", "outline": "#757684", "inverse-surface": "#213145", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "secondary": "#9d4300", "on-error-container": "#93000a", "tertiary-container": "#00563a", "surface-tint": "#3755c3", "on-tertiary-fixed-variant": "#005236", "inverse-primary": "#b8c4ff", "surface-bright": "#f8f9ff", "surface-container-lowest": "#ffffff", "surface": "#f8f9ff", "surface-container": "#e5eeff", "secondary-container": "#fd761a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin-desktop": "2.5rem", "space-lg": "1.5rem", "margin": "1rem", "gutter-desktop": "1.5rem", "space-sm": "0.5rem", "gutter": "1rem" }, "fontFamily": { "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "price-hero": ["Inter"], "label-lg": ["Inter"], "body-lg": ["Inter"], "price-card": ["Inter"], "display-lg": ["Inter"], "label-xs": ["Inter"], "label-md": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], "headline-sm": ["Inter"] }, "fontSize": { "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "price-hero": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "price-card": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-xs": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-sm text-headline-sm flex-shrink-0">B</div><div class="flex flex-col min-w-0"><h1 class="font-label-lg text-label-lg text-on-surface truncate">Categories</h1><div class="flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px] text-secondary">location_on</span><span class="font-label-xs text-label-xs truncate">Deliver to Mumbai 400001</span></div></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><a class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors" data-path="search" href="#"><span class="material-symbols-outlined text-[22px]">search</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 pb-20 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<div class="px-margin pt-3 pb-2 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Explore Categories</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">12 Master Curations • 85+ Subcategories</p>
+</div>
+<button aria-label="Search within categories" class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary-container shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">manage_search</span>
+</button>
+</div>
+<!-- Trust Pill Ticker -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-1">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-xs text-label-xs font-semibold">Master Hub Dispatch</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+<span class="font-label-xs text-label-xs font-semibold">100% Quality Inspected</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-label-xs text-label-xs font-semibold">Free Express Hub Shipping</span>
+</div>
+</div>
+</div>
+<!-- Interactive Search Filter Bar -->
+<div class="px-margin my-2">
+<div class="relative flex items-center w-full">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">filter_list</span>
+<input class="w-full h-11 pl-11 pr-4 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm placeholder:text-on-surface-variant focus:outline-none" placeholder="Quick find a category, fabric or craft..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant text-[18px]">mic</span>
+</div>
+</div>
+<!-- Categories Accordion List -->
+<div class="px-margin flex flex-col gap-3 mt-2" id="categoryAccordion">
+<!-- Active Expanded Category Card -->
+<div class="category-item overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-300" data-expanded="true">
+<button class="category-trigger w-full p-3.5 flex items-center justify-between text-left bg-surface-container-low transition-colors" onclick="toggleCategory(this)" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">apparel</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Luxury Ethnic & Western</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-primary">HOT</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">6 Subcategories • 1,390 Handcrafted pieces</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary-container text-[22px] transition-transform duration-300 chevron-icon rotate-180">expand_circle_up</span>
+</button>
+<!-- Subcategory Expanded Panel -->
+<div class="subcategory-content p-3.5 flex flex-col gap-3.5">
+<!-- Curated Promo Banner -->
+<div class="relative w-full h-28 rounded-xl overflow-hidden shadow-sm flex items-end p-3">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Exquisite royal Indian bridal couture exhibit with opulent zari embroidery, golden raw silk sarees, and deep regal indigo velvet sherwani arranged in a luxury heritage boutique with warm theatrical lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhQtbX4bPaWO1xR8s3ff4KCFvAmxkdS9UsgCB8Z-_qCzLeH79RmnNf5PMdouoh77ge9Vn0N0j56NGz2f-hVGG1KFy1hDp3RII4DRtaUZ4P5I8I70J3Dx_iD7jhhL8Nd9u1tNBqjY37oxRWaDJU5YKjuTUIs4oaTSumM-Loyu_UG1_rOg4X0iIaCsrwMIdkbTy4xk9zal9cYmppTW2udIpflifQ3MF0frs-xIFy2dLD')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/90 via-on-background/40 to-transparent"></div>
+<div class="relative z-10 flex flex-col">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-secondary-fixed font-bold">Couture Edit 2025</span>
+<span class="font-headline-sm text-headline-sm text-inverse-on-surface font-bold leading-tight">Up to 40% Off Handloom Luxe</span>
+</div>
+</div>
+<!-- Subcategory Grid -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Card 1 -->
+<a class="group flex flex-col bg-surface-container-low rounded-xl p-2.5 transition-all hover:bg-surface-container shadow-xs" href="#">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Close up photograph of a bespoke deep royal blue silk sherwani featuring intricate bullion gold thread hand-embroidery on the mandarin collar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyu-33Q9I-TJujvmD-jn98HTLMr5xE0M518O1KiRrBJC7eV3yUAKAMLcVqPIiOjc5GVX5qEak9Y_xEN_z8V51MGTCIG0PZaH9KSo5PhHRRb9zKKSYlqD5E_Ktjzs5QSiaiHoFQQLVAqDQTomXsO4ViQ4r8Xa8hFzgMPuBHyBeVR6nEdp6k9G_tBre-3l5UTouz3rCKk7Oo5kFEKihmuwdL5hb0TYATP14gTFk2s3Qp"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-xs text-[10px] font-semibold">240+ items</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary-container font-semibold truncate">Men's Kurta & Sherwani</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">Raw silk, Chanderi, Chikankari</span>
+</a>
+<!-- Card 2 -->
+<a class="group flex flex-col bg-surface-container-low rounded-xl p-2.5 transition-all hover:bg-surface-container shadow-xs" href="#">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High-end handloom Banarasi silk saree folded with gleaming pure gold zari pallu and magenta katan silk borders against soft linen backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlspr9HFWkQO-NV4LW6x6WaVCo7EjvgEPEj6nTF3dQPjEQMqf_J97lEKCTuXi7gjvwzC9psrvWOuFdAnyLWT-USEItSJivz2-4bxuxRNl5MhuHPmkdIZX32aH6WRWhem_NSxwuh0hEbwTlkt2hT1ZZLiGxv_-mie5PK3bVUH0AYQOY--B_JXPMCd2FIZ0EIHTX-jHTfJyrtscIpOLhwFt8ixbssjleedyw2bKQyrlb"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-xs text-[10px] font-semibold">450+ items</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary-container font-semibold truncate">Handloom Silk Sarees</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">Kanjivaram, Banarasi, Paithani</span>
+</a>
+<!-- Card 3 -->
+<a class="group flex flex-col bg-surface-container-low rounded-xl p-2.5 transition-all hover:bg-surface-container shadow-xs" href="#">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Luxurious tailored Nehru bandhgala jacket in muted sand tussar silk styled over a crisp white linen kurta." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8oG1ks6lQhvI5088s2ZGNh4roInwd8Aj8EurCCeeinahJu9UfJQFHJ3ztLtEMlGeRgsRZHaVR9R00Ju-BQ4pKQdy0gG3jZ_h3E8cyXDRpxYASU-2PQo8lKpy6ajisARbhL6HaQ1kvWRHgxZ4bZTChjJMFWwV16WV1RXouyfoYjyMTvzP2-ZbuTm6OD4hlvcBrHIrPTjMQcrxdTHblkJ3LkuYSlZHGGYsw2Vv_pt6X"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-xs text-[10px] font-semibold">115+ items</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary-container font-semibold truncate">Bandhgala & Jackets</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">Suede, Jacquard & Linen</span>
+</a>
+<!-- Card 4 -->
+<a class="group flex flex-col bg-surface-container-low rounded-xl p-2.5 transition-all hover:bg-surface-container shadow-xs" href="#">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Opulent bridal designer lehenga in emerald green georgette with mirror work and gota patti detailing on velvet flare." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEfmAJaxX2OOdyMhOi442952-ing8D7mIZJRfpjOJrKUlnVWzzcIXdcl6pi1Ak5eb_VdWTuDZYVXocCZkbRSYF_k9gVQQAfLFdGyROKyZlvg53_95UNC-hTgpMVsJVf7cDzMumUKxMUcez_GXC_KYtSLMAO7e-Vgcw585Ds1DnZy5auj2hw6RBUyIZmhujVdfrzTpybewkxXt1iNEPk_XDdt57_J92jAVxpYbNu97q"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-xs text-[10px] font-semibold">310+ items</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary-container font-semibold truncate">Designer Lehengas</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">Bridal, Sangeet & Reception</span>
+</a>
+<!-- Card 5 -->
+<a class="group flex flex-col bg-surface-container-low rounded-xl p-2.5 transition-all hover:bg-surface-container shadow-xs" href="#">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern European style pure French flax linen shirt in sage green paired with structured tailored trousers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDPCfTQgyJkUdu2pE7ue7c1_7gRn_TkN3mHAZYM9NMJtS1AfyvXxx1ZFW9VpiGNWn9Zqk4w8SuuNIwZ5ogjS42agjZsPxyqa-GwopjT9Dp7gbU6cLw1X3KOsduLbJtfLR0W8amtdFbUgu0dFUb5n5Sy8hfKwUjuXoY_3ToQNkYy7ArHTH3YiT8fWXqc18F0hqr4TfE-idUn7VNTkOZwf4o16kNUgVHWQqB1GABxW5i"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-xs text-[10px] font-semibold">180+ items</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary-container font-semibold truncate">Premium Linen & Tops</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">Breathable resort & workday</span>
+</a>
+<!-- Card 6 -->
+<a class="group flex flex-col bg-surface-container-low rounded-xl p-2.5 transition-all hover:bg-surface-container shadow-xs" href="#">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-2 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Handcrafted leather mojari juttis with intricate metallic zardozi embroidery laid on rich dark textured teak wood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAttkW6VzGAJ03S4-VFjaV_wosKqVNrRklQ6Mh3N9NeOnXG50-2YQ4X_rnZnc-B19m71vTxGKsq-Q2ybcJpJUW5VmP6cozG1KzXxQ5dtm4mZjzWPGT5aaJlj2g93KqSyhTN2_-YRlqqTIeaTF5oq31O0DCp8Ir6IBBkf26DlzS-iMpuKw50jHYgFnjreBQsW68Ce_LO4iZq2M5US94Zjk-I9LAdlre4X2F6i_TnX34s"/>
+<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-xs text-[10px] font-semibold">95+ items</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary-container font-semibold truncate">Luxury Juttis & Mules</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">Hand-stitched full-grain soles</span>
+</a>
+</div>
+<a class="w-full py-2.5 rounded-xl bg-surface-container text-primary-container font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors" href="#">
+<span>View All in Luxury Fashion</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Category 2: Collapsed -->
+<div class="category-item overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-300" data-expanded="false">
+<button class="category-trigger w-full p-3.5 flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleCategory(this)" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">headphones</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Electronics & Smart Audio</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">6 Subcategories • 420 items</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</button>
+<div class="subcategory-content hidden p-3.5 flex-col gap-3">
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Hi-Fi DACs & Amps</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">80+ items</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Studio Headphones</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">140+ items</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category 3: Collapsed -->
+<div class="category-item overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-300" data-expanded="false">
+<button class="category-trigger w-full p-3.5 flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleCategory(this)" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">watch</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Luxury Watches & Chronographs</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-tertiary-container text-on-tertiary">GENUINE</span>
+</div>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">4 Subcategories • 180 items</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</button>
+<div class="subcategory-content hidden p-3.5 flex-col gap-3">
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Automatic Swiss Made</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">65+ items</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Heritage Chrono</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">42+ items</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category 4: Collapsed -->
+<div class="category-item overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-300" data-expanded="false">
+<button class="category-trigger w-full p-3.5 flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleCategory(this)" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">diamond</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Fine Jewelry & Silverware</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">8 Subcategories • 650 items</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</button>
+<div class="subcategory-content hidden p-3.5 flex-col gap-3">
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Hallmarked 22K Gold</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">210+ items</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">925 Sterling Dinnerware</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">110+ items</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category 5: Collapsed -->
+<div class="category-item overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-300" data-expanded="false">
+<button class="category-trigger w-full p-3.5 flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleCategory(this)" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">chair</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Home Decor & Artisanal Crafts</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">12 Subcategories • 890 items</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</button>
+<div class="subcategory-content hidden p-3.5 flex-col gap-3">
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Brass & Dhokra Sculptures</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">190+ items</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Hand-tufted Wool Carpets</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">140+ items</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category 6: Collapsed -->
+<div class="category-item overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-300" data-expanded="false">
+<button class="category-trigger w-full p-3.5 flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleCategory(this)" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">spa</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Artisanal Fragrances & Grooming</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">5 Subcategories • 210 items</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</button>
+<div class="subcategory-content hidden p-3.5 flex-col gap-3">
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Pure Kannauj Ittars</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">80+ items</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Cold-Pressed Oils</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">50+ items</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Category 7: Collapsed -->
+<div class="category-item overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm transition-all duration-300" data-expanded="false">
+<button class="category-trigger w-full p-3.5 flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleCategory(this)" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container text-on-surface flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">local_cafe</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Gourmet Pantry & Single-Origin</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant truncate">7 Subcategories • 140 items</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px] transition-transform duration-300 chevron-icon">expand_more</span>
+</button>
+<div class="subcategory-content hidden p-3.5 flex-col gap-3">
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">First-Flush Darjeeling Tea</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">35+ items</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Kashmiri Mongra Saffron</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">18+ items</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Curated Collections Carousel Strip -->
+<div class="mt-7 flex flex-col gap-space-xs">
+<div class="px-margin flex items-center justify-between">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Curated Edit Drops</h3>
+<p class="font-label-xs text-label-xs text-on-surface-variant">Specially hand-selected cross-category styles</p>
+</div>
+<a class="font-label-xs text-label-xs text-primary-container font-bold flex items-center gap-0.5" href="#">
+<span>View all</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward_ios</span>
+</a>
+</div>
+<div class="flex gap-3 overflow-x-auto no-scrollbar px-margin py-2">
+<!-- Collection 1 -->
+<a class="flex-shrink-0 w-48 rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm flex flex-col group" href="#">
+<div class="relative w-full h-28 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Traditional opulent royal North Indian wedding trousseau flatlay with vermilion lehenga tassels, raw emerald jewelry, and gold foil invitation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnFFRZCO0cmSS-u594Ape4svClDcPDVDbCswrq3l1YJGrMk0XNNTPKkWZF49RBqJ0gnwDvpX-3WY7xjnZvAiCgYwHzU7vySyfQ6EiEDE3c10UZpcJppRzXPf5EL-mF1-oVa4VEEl-YKs-zeJK5V4LJnlKLCYWPMgNRRMdLh7g1NwWQbt5UQBY_KI4Nz2vHk8MGwXXrXgWnS9C9DwPJiOY3yrjoZcoMWdRFAjmetgNz"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary-container text-on-primary font-label-xs text-[10px] font-bold">BRIDAL</span>
+</div>
+<div class="p-2.5 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Wedding Trousseau</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Apparel, Jewels & Shringar</span>
+</div>
+</a>
+<!-- Collection 2 -->
+<a class="flex-shrink-0 w-48 rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm flex flex-col group" href="#">
+<div class="relative w-full h-28 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist executive travel kit showcasing Italian leather laptop briefcase, titanium fountain pen, and a slim automatic watch on slate stone surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_BgWew5tKoiVjGI4vAooQfzsnu9qwQvT-95ZTGf2YVMHraG5WAy_PxW3BT23YjL3tas3RAg6Dy5hI47zKJN9UYPP2SgNdnqalyxHb5OCHlq6aKAHOjXDxccXoadKINWA6RQ43h4q4-giGRn2xV5ufAZ0xfxQKe-w_OvH7aYQJVb6qin2HYen_L22dGC4QvCLJZgCLhY23f9UNIrBOe_f_HeanCuVGKkAhGddYlit-"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-xs text-[10px] font-bold">BUSINESS</span>
+</div>
+<div class="p-2.5 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Executive Minimalist</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Linen, Leather & Tech</span>
+</div>
+</a>
+<!-- Collection 3 -->
+<a class="flex-shrink-0 w-48 rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm flex flex-col group" href="#">
+<div class="relative w-full h-28 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Festive Diwali celebration spread with artisanal brass lamps glowing, silver bowls filled with saffron sweets, and fresh marigold flower garland." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMLqFpzG7v35SyxkPN6XBetjPXDarxNLWTogr9L8f6DBH7HDeE3MxyBtbQMosdYgFID_-eBsdNNhNIcXfxwrcRyQuDXrCW28xP_OUENWJsshfbn0cjF_4_PFi5GULtpKsmNRWuuKCEUj-xUIDZcSLE1f9yIrZh6UCLtVsIwjbW9Jj7t3IpulnSB90n_1BOViGXVumE3KdI34Iu39BkiiuGXTXH3Jy_TFjiT98kNtWB"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-tertiary-container text-on-tertiary font-label-xs text-[10px] font-bold">FESTIVE</span>
+</div>
+<div class="p-2.5 flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Festive Celebrations</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Decor, Gifts & Single-Origin</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Regional Craft Trust Stamp -->
+<div class="mx-margin mt-4 p-4 rounded-xl bg-surface-container-low flex items-center gap-3.5 shadow-xs">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center flex-shrink-0 text-primary-container">
+<span class="material-symbols-outlined text-[28px]">handshake</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-on-surface">Direct From Master Hub</span>
+<p class="font-label-xs text-label-xs text-on-surface-variant leading-snug">Every parcel originates directly from verified Indian craft hubs and certified luxury houses. No intermediaries.</p>
+</div>
+</div>
+</div>
+<script>
+  function toggleCategory(button) {
+    const parentItem = button.closest('.category-item');
+    const isExpanded = parentItem.getAttribute('data-expanded') === 'true';
+    const content = parentItem.querySelector('.subcategory-content');
+    const chevron = parentItem.querySelector('.chevron-icon');
+
+    if (isExpanded) {
+      content.classList.add('hidden');
+      content.classList.remove('flex');
+      chevron.classList.remove('rotate-180');
+      button.classList.remove('bg-surface-container-low');
+      parentItem.setAttribute('data-expanded', 'false');
+    } else {
+      content.classList.remove('hidden');
+      content.classList.add('flex');
+      chevron.classList.add('rotate-180');
+      button.classList.add('bg-surface-container-low');
+      parentItem.setAttribute('data-expanded', 'true');
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-primary-container font-semibold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex flex-col items-center justify-center w-14 h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-xs text-label-xs mt-0.5">Home</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-14 h-11 transition-colors text-primary-container font-semibold" data-path="categories" href="#"><span class="material-symbols-outlined text-[24px]">grid_view</span><span class="font-label-xs text-label-xs mt-0.5">Categories</span></a><a class="flex flex-col items-center justify-center w-14 h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined text-[24px]">favorite</span><span class="font-label-xs text-label-xs mt-0.5">Wishlist</span></a><a class="flex flex-col items-center justify-center w-14 h-11 text-on-surface-variant hover:text-on-surface transition-colors relative" data-path="cart" href="#"><div class="relative"><span class="material-symbols-outlined text-[24px]">shopping_bag</span><span class="absolute -top-1 -right-2 bg-secondary-container text-on-primary font-label-xs text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span></div><span class="font-label-xs text-label-xs mt-0.5">Cart</span></a><a class="flex flex-col items-center justify-center w-14 h-11 text-on-surface-variant hover:text-on-surface transition-colors" data-path="account" href="#"><span class="material-symbols-outlined text-[24px]">person</span><span class="font-label-xs text-label-xs mt-0.5">Account</span></a></div></nav></body></html>
