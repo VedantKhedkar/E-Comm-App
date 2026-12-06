@@ -29,6 +29,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Badge } from '../../src/components/Badge';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { formatINR } from '../../src/utils/formatters';
 import { useOrderStore } from '../../src/store/orderStore';
 
@@ -49,8 +50,9 @@ export default function OrderSuccessScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Top Bar */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Top Bar */}
       <View style={styles.topBar}>
         <View style={styles.certifiedBadge}>
           <CheckCircle2 size={16} color={COLORS.tertiary} />
@@ -174,7 +176,7 @@ export default function OrderSuccessScreen() {
             <View style={styles.metaCol}>
               <Text style={styles.metaHeading}>Expected Delivery</Text>
               <Text style={styles.metaBody}>
-                {order?.expectedDelivery || 'Tomorrow by 2:00 PM'} (BlueDart Express)
+                {order?.expectedDelivery || 'Estimated 2–4 business days'}
               </Text>
             </View>
           </View>
@@ -249,7 +251,8 @@ export default function OrderSuccessScreen() {
           />
         </View>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

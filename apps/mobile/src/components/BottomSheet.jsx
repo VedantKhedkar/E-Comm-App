@@ -7,8 +7,10 @@ import {
   StyleSheet,
   TouchableWithoutFeedback,
   ScrollView,
+  Platform,
 } from 'react-native';
 import { X } from 'lucide-react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS } from '../constants/colors';
 import { RADIUS } from '../constants/radius';
 import { TYPOGRAPHY } from '../constants/typography';
@@ -27,17 +29,21 @@ export function BottomSheet({
   scrollable = false,
   maxHeight = '80%',
 }) {
+  const insets = useSafeAreaInsets();
+  const bottomPad = Math.max(insets.bottom, SPACING.lg);
+
   return (
     <Modal
       visible={visible}
       transparent
       animationType="slide"
       onRequestClose={onClose}
+      statusBarTranslucent={Platform.OS === 'android'}
     >
       <TouchableWithoutFeedback onPress={onClose}>
         <View style={styles.backdrop}>
           <TouchableWithoutFeedback onPress={(e) => e.stopPropagation()}>
-            <View style={[styles.sheetContainer, { maxHeight }]}>
+            <View style={[styles.sheetContainer, { maxHeight, paddingBottom: bottomPad }]}>
               {/* Drag Indicator Handle */}
               <View style={styles.handleContainer}>
                 <View style={styles.handle} />
@@ -92,7 +98,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surfaceCard,
     borderTopLeftRadius: RADIUS.xl,
     borderTopRightRadius: RADIUS.xl,
-    paddingBottom: SPACING.lg,
     ...SHADOWS.level3,
   },
   handleContainer: {

@@ -380,11 +380,19 @@ export async function createOrder(userId, { addressId, paymentMethod = 'COD', cu
     const codFeePaise = serviceability.codFeePaise || 0;
     const finalTotalPaise = pricing.summary.grandTotalPaise + codFeePaise;
 
-    // Enforce COD limit against final server-computed total
-    if (serviceability.codLimitPaise && finalTotalPaise > serviceability.codLimitPaise) {
+    // Enforce COD limit against final server-computed total (store settings or delivery zone)
+    const settingsCodLimit =
+      Number(policiesSetting?.value?.codLimitPaise) ||
+      Number(policiesSetting?.value?.maxCodAmountPaise) ||
+      0;
+    const effectiveCodLimitPaise = settingsCodLimit > 0
+      ? Math.min(settingsCodLimit, serviceability.codLimitPaise || settingsCodLimit)
+      : serviceability.codLimitPaise;
+
+    if (effectiveCodLimitPaise && finalTotalPaise > effectiveCodLimitPaise) {
       throw {
         status: 400,
-        message: `Order total of ₹${(finalTotalPaise / 100).toFixed(2)} exceeds maximum COD limit of ₹${(serviceability.codLimitPaise / 100).toFixed(2)}.`,
+        message: `Order total of ₹${(finalTotalPaise / 100).toFixed(0)} exceeds the maximum Cash on Delivery (COD) limit of ₹${(effectiveCodLimitPaise / 100).toFixed(0)}.`,
       };
     }
 

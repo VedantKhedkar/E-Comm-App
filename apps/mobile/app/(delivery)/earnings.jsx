@@ -26,6 +26,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { formatINR } from '../../src/utils/formatters';
 import { useDeliveryStore } from '../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function PartnerEarningsScreen() {
   const router = useRouter();
@@ -34,8 +35,9 @@ export default function PartnerEarningsScreen() {
   const deliveredCount = orders.filter((o) => o.status === 'delivered').length;
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <View>
           <Text style={styles.headerTitle}>Earnings & Payouts</Text>
@@ -96,7 +98,7 @@ export default function PartnerEarningsScreen() {
             </View>
 
             <View style={styles.breakdownLine}>
-              <Text style={styles.breakdownLabel}>Distance Allowance (BKC Cluster)</Text>
+              <Text style={styles.breakdownLabel}>Distance Allowance</Text>
               <Text style={styles.breakdownVal}>₹240</Text>
             </View>
 
@@ -156,7 +158,7 @@ export default function PartnerEarningsScreen() {
           <View style={styles.depositNotice}>
             <ShieldCheck size={16} color="#00563A" />
             <Text style={styles.depositNoticeText}>
-              Deposit collected cash at BKC Hub counter daily before 08:00 PM for shift sign-off.
+              Deposit collected cash at your assigned hub counter daily before 08:00 PM for shift sign-off.
             </Text>
           </View>
         </View>
@@ -192,7 +194,8 @@ export default function PartnerEarningsScreen() {
           </View>
         </View>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -206,7 +209,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

@@ -479,7 +479,7 @@ pnpm mobile:start
    - *Cause:* When running `next dev` (development mode), if files in `apps/admin` are recompiled while a browser holds an older webpack manifest in memory, Webpack HMR throws `ChunkLoadError: Loading chunk app/(admin)/layout failed` which breaks CSS stylesheet mounting.
    - *Fix:* Perform a hard reload in the browser (`Ctrl + F5` or `Ctrl + Shift + R`) to pull fresh chunks, or run the production build (`pnpm admin:build && pnpm admin:start`) which uses static immutable chunks and does not experience HMR desynchronization.
 2. **Admin Login Identifier:**
-   - *Note:* The seeded store owner account is `owner@bharatecommerce.in` (password `Admin@Bharat2026!`). Non-existent emails (e.g. `rajesh.admin@...`) return standard HTTP 401 `Invalid email/phone or password`, displaying the expected red error banner.
+   - *Note:* The seeded store owner account is `owner@bharatecommerce.in` (password from `DEFAULT_DEV_PASSWORD` in `.env`). Non-existent emails (e.g. `rajesh.admin@...`) return standard HTTP 401 `Invalid email/phone or password`, displaying the expected red error banner.
 3. **Delivery Partner Operational Endpoints Deferred to Phase 14:**
    - Fleet partner login and role verification are connected to the live API. Route manifests, live GPS updates, and order handover endpoints remain mocked until Phase 14 (*Delivery Management*).
 4. **Cart & Wishlist Backend Sync Deferred to Phase 11:**

@@ -4,6 +4,7 @@ import request from 'supertest';
 import { app } from '../src/app.js';
 import { prisma } from '../src/db/prisma.js';
 import { config } from '../src/config/index.js';
+import { createTestSession } from './helpers/authTestHelper.js';
 
 describe('Phase 10 Part E: Admin Catalog, CMS & RBAC Integration Tests', () => {
   let ownerToken;
@@ -25,22 +26,15 @@ describe('Phase 10 Part E: Admin Catalog, CMS & RBAC Integration Tests', () => {
       .send({ email: 'devendra.fleet@bharatecommerce.in', password: config.DEFAULT_DEV_PASSWORD });
     dispatcherToken = dispRes.body.data.accessToken;
 
-    // 3. Customer Register to obtain Customer Token
+    // 3. Customer Register & Create Test Session
     const customerPhone = `+9198888${Math.floor(10000 + Math.random() * 90000)}`;
-    await request(app)
+    const regRes = await request(app)
       .post('/api/v1/auth/register')
       .send({
         name: 'Catalog Customer',
         phone: customerPhone,
-        password: config.DEFAULT_DEV_PASSWORD,
       });
-    const custLoginRes = await request(app)
-      .post('/api/v1/auth/login')
-      .send({
-        phone: customerPhone,
-        password: config.DEFAULT_DEV_PASSWORD,
-      });
-    customerToken = custLoginRes.body.data.accessToken;
+    customerToken = (await createTestSession(regRes.body.data.user, 'customer')).accessToken;
   });
 
   after(async () => {

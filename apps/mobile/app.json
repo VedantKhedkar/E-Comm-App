@@ -6,6 +6,9 @@
     "orientation": "portrait",
     "scheme": "bharatecommerce",
     "userInterfaceStyle": "light",
+    "android": {
+      "softwareKeyboardLayoutMode": "resize"
+    },
     "web": {
       "bundler": "metro"
     },

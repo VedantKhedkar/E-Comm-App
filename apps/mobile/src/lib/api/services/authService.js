@@ -1,14 +1,22 @@
-import { apiClient, setAccessToken, setRefreshToken, clearTokens, getRefreshToken } from '../client.js';
+import {
+  apiClient,
+  setAccessToken,
+  setRefreshToken,
+  setClientType,
+  clearTokens,
+  getRefreshToken,
+} from '../client.js';
 
 export const authService = {
   async requestPhoneOtp({ phone, purpose = 'LOGIN' }) {
     return apiClient('/auth/phone-otp/request', {
       method: 'POST',
       body: { phone, purpose },
+      retryOn401: false,
     });
   },
 
-  async verifyPhoneOtp({ phone, phoneNumber, otp, code, purpose = 'LOGIN', clientType = 'mobile' }) {
+  async verifyPhoneOtp({ phone, phoneNumber, otp, code, purpose = 'LOGIN' }) {
     const resolvedPhone = phone || phoneNumber;
     const resolvedCode = code || otp;
     const res = await apiClient('/auth/phone-otp/verify', {
@@ -19,8 +27,9 @@ export const authService = {
         code: resolvedCode,
         otp: resolvedCode,
         purpose,
-        clientType,
+        clientType: 'customer',
       },
+      retryOn401: false,
     });
 
     const accessToken = res.data?.accessToken || res.accessToken;
@@ -28,42 +37,63 @@ export const authService = {
     const user = res.data?.user || res.user;
 
     if (accessToken) setAccessToken(accessToken);
-    if (refreshToken) await setRefreshToken(refreshToken);
+    if (refreshToken) {
+      await setRefreshToken(refreshToken);
+      await setClientType('customer');
+    }
 
     return { user, accessToken, refreshToken };
   },
 
-  async register({ email, phone, password, fullName, name, clientType = 'mobile' }) {
+  async register({ email, phone, fullName, name }) {
     const resolvedName = name || fullName;
     const res = await apiClient('/auth/register', {
       method: 'POST',
-      body: { email, phone, password, name: resolvedName, fullName: resolvedName, clientType },
+      body: {
+        ...(email ? { email } : {}),
+        phone,
+        name: resolvedName,
+        fullName: resolvedName,
+      },
     });
 
-    const accessToken = res.data?.accessToken || res.accessToken;
-    const refreshToken = res.data?.refreshToken || res.refreshToken;
     const user = res.data?.user || res.user;
-
-    if (accessToken) setAccessToken(accessToken);
-    if (refreshToken) await setRefreshToken(refreshToken);
-
-    return { user, accessToken, refreshToken };
+    return { user };
   },
 
-  async partnerLogin({ phone, pin, otp, clientType = 'mobile' }) {
-    const res = await apiClient('/auth/partner/login', {
+  async requestPartnerOtp({ phone }) {
+    return apiClient('/auth/partner/otp/request', {
       method: 'POST',
-      body: { phone, pin, otp, clientType },
+      body: { phone },
+      retryOn401: false,
+    });
+  },
+
+  async verifyPartnerOtp({ phone, code, otp }) {
+    const resolvedCode = code || otp;
+    const res = await apiClient('/auth/partner/otp/verify', {
+      method: 'POST',
+      body: {
+        phone,
+        code: resolvedCode,
+        otp: resolvedCode,
+        clientType: 'partner',
+      },
+      retryOn401: false,
     });
 
     const accessToken = res.data?.accessToken || res.accessToken;
     const refreshToken = res.data?.refreshToken || res.refreshToken;
     const user = res.data?.user || res.user;
+    const partner = res.data?.partner || res.partner;
 
     if (accessToken) setAccessToken(accessToken);
-    if (refreshToken) await setRefreshToken(refreshToken);
+    if (refreshToken) {
+      await setRefreshToken(refreshToken);
+      await setClientType('partner');
+    }
 
-    return { user, accessToken, refreshToken };
+    return { user, partner, accessToken, refreshToken };
   },
 
   async requestEmailVerification(email) {
@@ -80,27 +110,6 @@ export const authService = {
     });
   },
 
-  async forgotPassword(targetOrIdentifier, maybeMethod) {
-    let target = targetOrIdentifier;
-    let method = maybeMethod;
-    if (typeof targetOrIdentifier === 'object' && targetOrIdentifier !== null) {
-      target = targetOrIdentifier.target || targetOrIdentifier.identifier;
-      method = targetOrIdentifier.method;
-    }
-    const resolvedMethod = method || (typeof target === 'string' && target.includes('@') ? 'email' : 'phone');
-    return apiClient('/auth/forgot-password', {
-      method: 'POST',
-      body: { target, method: resolvedMethod },
-    });
-  },
-
-  async resetPassword({ target, code, token, newPassword }) {
-    return apiClient('/auth/reset-password', {
-      method: 'POST',
-      body: { target, code: code || token, newPassword },
-    });
-  },
-
   async getMe() {
     const res = await apiClient('/auth/me', {
       method: 'GET',
@@ -114,7 +123,7 @@ export const authService = {
       const refreshToken = await getRefreshToken();
       await apiClient('/auth/logout', {
         method: 'POST',
-        body: { refreshToken, clientType: 'mobile' },
+        body: { refreshToken },
       });
     } catch (err) {
       // Ignore network errors on logout

@@ -9,12 +9,14 @@ import {
   Dimensions,
   RefreshControl,
   ActivityIndicator,
+  Modal,
+  TextInput,
+  Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
   MapPin,
   Zap,
-  Palette,
   ArrowRight,
   Flame,
   Clock,
@@ -44,6 +46,9 @@ import { bannerService } from '../../src/services/bannerService';
 import { categoryService } from '../../src/services/categoryService';
 import { useCartStore } from '../../src/store/cartStore';
 import { useWishlistStore } from '../../src/store/wishlistStore';
+import { useAuthStore } from '../../src/store/authStore';
+import { pincodeService } from '../../src/services/pincodeService';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 const { width } = Dimensions.get('window');
 
@@ -59,6 +64,18 @@ export default function HomeScreen() {
   const router = useRouter();
   const addToCart = useCartStore((state) => state.addToCart);
   const { toggleWishlist, isInWishlist } = useWishlistStore();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const getAddresses = useAuthStore((s) => s.getAddresses);
+  const guestLocation = useAuthStore((s) => s.guestLocation);
+  const setGuestLocation = useAuthStore((s) => s.setGuestLocation);
+
+  const addresses = typeof getAddresses === 'function' ? getAddresses() : [];
+  const defaultAddress = addresses.find((a) => a.isDefault) || addresses[0] || null;
+
+  const [pincodeModalVisible, setPincodeModalVisible] = useState(false);
+  const [pincodeInput, setPincodeInput] = useState(guestLocation?.pincode || '');
+  const [pincodeError, setPincodeError] = useState('');
+  const [checkingPincode, setCheckingPincode] = useState(false);
 
   // Async data states
   const [isLoading, setIsLoading] = useState(true);
@@ -176,12 +193,44 @@ export default function HomeScreen() {
     });
   };
 
+  const handleDeliverBarPress = () => {
+    if (isAuthenticated) {
+      router.push('/account/addresses');
+    } else {
+      setPincodeError('');
+      setPincodeModalVisible(true);
+    }
+  };
+
+  const handleCheckGuestPincode = async () => {
+    setPincodeError('');
+    setCheckingPincode(true);
+    try {
+      const res = await pincodeService.checkServiceability(pincodeInput);
+      if (!res.serviceable) {
+        setPincodeError(res.message || 'Delivery not available for this pincode');
+        return;
+      }
+      setGuestLocation({
+        pincode: res.pincode,
+        city: res.city,
+        state: res.state,
+        estimatedDelivery: res.estimatedDelivery,
+        serviceable: true,
+      });
+      setPincodeModalVisible(false);
+    } finally {
+      setCheckingPincode(false);
+    }
+  };
+
   const formatDigits = (val) => (val < 10 ? `0${val}` : `${val}`);
 
   if (isLoading) {
     return (
-      <View style={styles.screen}>
-        {/* Deliver Bar Skeleton */}
+      <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top']}>
+        <View style={styles.screen}>
+          {/* Deliver Bar Skeleton */}
         <View style={styles.deliverBar}>
           <Skeleton width={140} height={20} />
           <Skeleton width={80} height={24} borderRadius={RADIUS.full} />
@@ -217,41 +266,53 @@ export default function HomeScreen() {
             </View>
           </View>
         </ScrollView>
-      </View>
+        </View>
+      </ScreenContainer>
     );
   }
 
   if (error) {
     return (
-      <View style={styles.screen}>
-        <ErrorState
-          title="Could Not Connect to Catalog"
-          message={error}
-          onRetry={loadHomeData}
-        />
-      </View>
+      <ScreenContainer backgroundColor="#F8FAFC" statusBarStyle="dark" edges={['top']}>
+        <View style={styles.screen}>
+          <ErrorState
+            title="Could Not Connect to Catalog"
+            message={error}
+            onRetry={loadHomeData}
+          />
+        </View>
+      </ScreenContainer>
     );
   }
 
   return (
-    <View style={styles.screen}>
-      {/* 1. Sticky Deliver-To Bar */}
-      <View style={styles.deliverBar}>
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top']}>
+      <View style={styles.screen}>
+        {/* 1. Sticky Deliver-To Bar */}
+      <TouchableOpacity style={styles.deliverBar} onPress={handleDeliverBarPress} activeOpacity={0.8}>
         <View style={styles.deliverLeft}>
           <MapPin size={16} color={COLORS.primaryContainer} style={styles.pinIcon} />
           <View>
             <Text style={styles.deliverLabel}>Deliver to</Text>
             <Text style={styles.deliverAddress} numberOfLines={1}>
-              {APP_CONFIG.defaultPincode} • {APP_CONFIG.defaultCity}, {APP_CONFIG.defaultState}
+              {isAuthenticated
+                ? defaultAddress
+                  ? `${defaultAddress.pincode} • ${defaultAddress.city}, ${defaultAddress.state}`
+                  : 'Add delivery address'
+                : guestLocation?.pincode
+                ? `${guestLocation.pincode} • ${guestLocation.city}`
+                : 'Set delivery pincode'}
             </Text>
           </View>
         </View>
 
         <View style={styles.expressPill}>
           <Zap size={12} color={COLORS.tertiaryContainer} fill={COLORS.tertiaryContainer} />
-          <Text style={styles.expressText}>24h Express</Text>
+          <Text style={styles.expressText}>
+            {guestLocation?.estimatedDelivery || 'Check SLA'}
+          </Text>
         </View>
-      </View>
+      </TouchableOpacity>
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -272,30 +333,7 @@ export default function HomeScreen() {
           />
         </TouchableOpacity>
 
-        {/* 3. Design System Quick-Access Verification Banner */}
-        <TouchableOpacity
-          activeOpacity={0.85}
-          onPress={() => router.push('/design-system')}
-          style={styles.designSystemBanner}
-        >
-          <View style={styles.designSystemLeft}>
-            <View style={styles.designIconCircle}>
-              <Palette size={20} color={COLORS.primaryContainer} />
-            </View>
-            <View style={styles.designBannerTextContainer}>
-              <View style={styles.phaseRow}>
-                <Text style={styles.designBannerTitle}>Design System Screen</Text>
-                <Badge label="Phase 01" variant="primary" size="sm" />
-              </View>
-              <Text style={styles.designBannerSub}>
-                Inspect all 20 reusable UI components & tokens
-              </Text>
-            </View>
-          </View>
-          <ArrowRight size={18} color={COLORS.primaryContainer} />
-        </TouchableOpacity>
-
-        {/* 4. Auto-Sliding Hero Carousel */}
+        {/* 3. Auto-Sliding Hero Carousel */}
         {banners.length > 0 && (
           <View style={styles.carouselContainer}>
             <ScrollView
@@ -563,7 +601,90 @@ export default function HomeScreen() {
           </View>
         </View>
       </ScrollView>
-    </View>
+
+      <Modal
+        visible={pincodeModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setPincodeModalVisible(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
+      >
+        <TouchableOpacity
+          style={{
+            flex: 1,
+            backgroundColor: 'rgba(11, 28, 48, 0.5)',
+            justifyContent: 'center',
+            padding: SPACING.lg,
+          }}
+          activeOpacity={1}
+          onPress={() => setPincodeModalVisible(false)}
+        >
+          <View
+            style={{
+              backgroundColor: '#FFFFFF',
+              borderRadius: RADIUS.xl,
+              padding: SPACING.lg,
+              gap: SPACING.sm,
+            }}
+            onStartShouldSetResponder={() => true}
+          >
+            <Text style={{ fontFamily: TYPOGRAPHY.fontFamily.bold, fontSize: 16, color: '#0F172A' }}>
+              Set Delivery PIN Code
+            </Text>
+            <Text style={{ fontFamily: TYPOGRAPHY.fontFamily.regular, fontSize: 13, color: '#64748B' }}>
+              Enter a 6-digit Indian PIN code to check delivery availability.
+            </Text>
+            <TextInput
+              style={{
+                borderWidth: 1,
+                borderColor: '#CBD5E1',
+                borderRadius: RADIUS.md,
+                paddingHorizontal: SPACING.md,
+                height: 44,
+                fontSize: 15,
+                color: '#0F172A',
+              }}
+              placeholder="e.g. 400050"
+              keyboardType="number-pad"
+              maxLength={6}
+              value={pincodeInput}
+              onChangeText={(t) => {
+                setPincodeInput(t.replace(/\D/g, ''));
+                if (pincodeError) setPincodeError('');
+              }}
+            />
+            {pincodeError ? (
+              <Text style={{ color: '#DC2626', fontSize: 12, fontFamily: TYPOGRAPHY.fontFamily.medium }}>
+                {pincodeError}
+              </Text>
+            ) : null}
+            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 10, marginTop: 4 }}>
+              <TouchableOpacity
+                onPress={() => setPincodeModalVisible(false)}
+                style={{ paddingHorizontal: 14, paddingVertical: 10 }}
+              >
+                <Text style={{ color: '#64748B', fontFamily: TYPOGRAPHY.fontFamily.semiBold }}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleCheckGuestPincode}
+                disabled={checkingPincode}
+                style={{
+                  backgroundColor: COLORS.primaryContainer,
+                  paddingHorizontal: 18,
+                  paddingVertical: 10,
+                  borderRadius: RADIUS.md,
+                }}
+              >
+                <Text style={{ color: '#FFFFFF', fontFamily: TYPOGRAPHY.fontFamily.bold }}>
+                  {checkingPincode ? 'Checking...' : 'Apply'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </TouchableOpacity>
+      </Modal>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -626,51 +747,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.lg,
     paddingTop: SPACING.md,
     paddingBottom: SPACING.sm,
-  },
-  designSystemBanner: {
-    marginHorizontal: SPACING.lg,
-    marginBottom: SPACING.md,
-    padding: SPACING.md,
-    backgroundColor: '#EFF6FF',
-    borderRadius: RADIUS.lg,
-    borderWidth: 1,
-    borderColor: '#BFDBFE',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  designSystemLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.md,
-    flex: 1,
-  },
-  designIconCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  designBannerTextContainer: {
-    flex: 1,
-  },
-  phaseRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  designBannerTitle: {
-    fontFamily: TYPOGRAPHY.fontFamily.bold,
-    fontSize: 13,
-    color: '#1E40AF',
-  },
-  designBannerSub: {
-    fontFamily: TYPOGRAPHY.fontFamily.regular,
-    fontSize: 11,
-    color: '#3B82F6',
-    marginTop: 2,
   },
   carouselContainer: {
     marginBottom: SPACING.lg,

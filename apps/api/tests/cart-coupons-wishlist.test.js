@@ -4,6 +4,8 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import { app } from '../src/app.js';
 import { prisma } from '../src/db/prisma.js';
+import { config } from '../src/config/index.js';
+import { createTestSession } from './helpers/authTestHelper.js';
 
 describe('Phase 11: Cart, Wishlist, and Coupons Integration Suite', () => {
   let customerAToken;
@@ -46,22 +48,16 @@ describe('Phase 11: Cart, Wishlist, and Coupons Integration Suite', () => {
     });
     customerBId = customerB.id;
 
-    // 3. Log in Customer A
-    const resA = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: customerA.phone, password: 'TestPass123!' });
-    customerAToken = resA.body.data?.accessToken;
+    // 3. Create session for Customer A
+    customerAToken = (await createTestSession(customerA, 'customer')).accessToken;
 
-    // 4. Log in Customer B
-    const resB = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: customerB.phone, password: 'TestPass123!' });
-    customerBToken = resB.body.data?.accessToken;
+    // 4. Create session for Customer B
+    customerBToken = (await createTestSession(customerB, 'customer')).accessToken;
 
     // 5. Log in Store Owner (Admin)
     const resAdmin = await request(app)
       .post('/api/v1/auth/admin/login')
-      .send({ email: 'owner@bharatecommerce.in', password: 'Admin@Bharat2026!' });
+      .send({ email: 'owner@bharatecommerce.in', password: config.DEFAULT_DEV_PASSWORD });
     adminToken = resAdmin.body.data.accessToken;
 
     // 6. Log in Dispatcher (staff role without promotions / coupons permissions)

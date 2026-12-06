@@ -11,6 +11,7 @@ import {
   Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ArrowLeft,
   ShieldCheck,
@@ -31,10 +32,12 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Badge } from '../../src/components/Badge';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { useAuthStore } from '../../src/store/authStore';
 
 export default function ShippingAddressScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const authState = useAuthStore();
   const getAddresses = authState.getAddresses;
   const addresses = typeof getAddresses === 'function'
@@ -67,9 +70,9 @@ export default function ShippingAddressScreen() {
     phone: '',
     addressLine1: '',
     addressLine2: '',
-    city: 'Mumbai',
-    state: 'Maharashtra',
-    pincode: '400050',
+    city: '',
+    state: '',
+    pincode: '',
     type: 'HOME',
   });
   const [formError, setFormError] = useState('');
@@ -100,9 +103,9 @@ export default function ShippingAddressScreen() {
         phone: '',
         addressLine1: '',
         addressLine2: '',
-        city: 'Mumbai',
-        state: 'Maharashtra',
-        pincode: '400050',
+        city: '',
+        state: '',
+        pincode: '',
         type: 'HOME',
       });
     } catch (err) {
@@ -121,8 +124,9 @@ export default function ShippingAddressScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerTop}>
           <TouchableOpacity
@@ -223,7 +227,7 @@ export default function ShippingAddressScreen() {
                   <View style={styles.expressTag}>
                     <Zap size={14} color={COLORS.secondary} />
                     <Text style={styles.expressTagText}>
-                      Express Delivery Guaranteed: Tomorrow by 2 PM
+                      Eligible for Express Doorstep Delivery
                     </Text>
                   </View>
 
@@ -253,7 +257,7 @@ export default function ShippingAddressScreen() {
       </ScrollView>
 
       {/* Sticky Bottom Bar */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         <Button
           title="Deliver to this Address"
           variant="primary"
@@ -269,12 +273,13 @@ export default function ShippingAddressScreen() {
         animationType="slide"
         transparent={true}
         onRequestClose={() => setModalVisible(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.modalOverlay}
         >
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}>
             <View style={styles.modalHeader}>
               <View style={styles.modalTitleRow}>
                 <MapPin size={20} color={COLORS.primary} />
@@ -294,7 +299,7 @@ export default function ShippingAddressScreen() {
               <Text style={styles.inputLabel}>Full Name *</Text>
               <TextInput
                 style={styles.input}
-                placeholder="e.g. Rahul Sharma"
+                placeholder="e.g. Full Name"
                 value={formData.name}
                 onChangeText={(name) => setFormData({ ...formData, name })}
               />
@@ -330,7 +335,7 @@ export default function ShippingAddressScreen() {
               <Text style={styles.inputLabel}>Area, Colony, Street, Sector</Text>
               <TextInput
                 style={styles.input}
-                placeholder="e.g. Perry Cross Road, Bandra West"
+                placeholder="e.g. Street, Locality"
                 value={formData.addressLine2}
                 onChangeText={(addressLine2) => setFormData({ ...formData, addressLine2 })}
               />
@@ -389,7 +394,8 @@ export default function ShippingAddressScreen() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

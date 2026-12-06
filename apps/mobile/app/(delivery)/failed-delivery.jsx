@@ -24,6 +24,7 @@ import { SPACING } from '../../src/constants/spacing';
 import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { useDeliveryStore } from '../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 const FAILURE_REASONS = [
   { id: 'unavailable', label: 'Customer Unavailable (Door locked / Unreachable)' },
@@ -38,7 +39,7 @@ const RESCHEDULE_SLOTS = [
   'Today (Evening 06:00 PM - 09:00 PM)',
   'Tomorrow (Morning 09:00 AM - 01:00 PM)',
   'Tomorrow (Afternoon 02:00 PM - 06:00 PM)',
-  'Return to BKC Central Hub for Verification',
+  'Return to Assigned Hub for Verification',
 ];
 
 export default function FailedDeliveryScreen() {
@@ -55,15 +56,17 @@ export default function FailedDeliveryScreen() {
 
   if (!order) {
     return (
-      <View style={styles.errorContainer}>
-        <Text style={styles.errorTitle}>Order Not Found</Text>
-        <TouchableOpacity
-          style={styles.backBtnAction}
-          onPress={() => router.back()}
-        >
-          <Text style={styles.backBtnActionText}>Back</Text>
-        </TouchableOpacity>
-      </View>
+      <ScreenContainer backgroundColor="#F8FAFC" statusBarStyle="dark" edges={['top', 'bottom']}>
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorTitle}>Order Not Found</Text>
+          <TouchableOpacity
+            style={styles.backBtnAction}
+            onPress={() => router.back()}
+          >
+            <Text style={styles.backBtnActionText}>Back</Text>
+          </TouchableOpacity>
+        </View>
+      </ScreenContainer>
     );
   }
 
@@ -86,8 +89,9 @@ export default function FailedDeliveryScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -224,7 +228,8 @@ export default function FailedDeliveryScreen() {
           </Text>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -237,7 +242,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

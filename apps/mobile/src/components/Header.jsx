@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { ChevronLeft, ShoppingBag, Heart, Search } from 'lucide-react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS } from '../constants/colors';
 import { TYPOGRAPHY } from '../constants/typography';
 import { SPACING } from '../constants/spacing';
@@ -21,8 +22,11 @@ export function Header({
   cartCount = 0,
   style,
 }) {
+  const insets = useSafeAreaInsets();
+  const topPad = insets.top;
+
   return (
-    <View style={[styles.header, style]}>
+    <View style={[styles.header, { paddingTop: topPad, minHeight: 56 + topPad }, style]}>
       <View style={styles.leftContainer}>
         {showBack ? (
           <TouchableOpacity
@@ -100,11 +104,11 @@ export function Header({
 
 const styles = StyleSheet.create({
   header: {
-    height: 56,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     justifyContent: 'space-between',
     paddingHorizontal: SPACING.screenPadding,
+    paddingBottom: 8,
     backgroundColor: COLORS.surfaceCard,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,

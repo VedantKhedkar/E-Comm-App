@@ -80,6 +80,7 @@ async function run() {
     '/delivery/history',
     '/admin/delivery-partners',
     '/admin/delivery/cod-matrix',
+    '/auth/me',
   ]) {
     try {
       const r = await req(path);

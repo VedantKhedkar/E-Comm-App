@@ -3,14 +3,13 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Phone, ShieldCheck, ArrowRight, UserCheck, Truck } from 'lucide-react-native';
+import { ShieldCheck, ArrowRight, UserCheck, Truck, Check, Phone } from 'lucide-react-native';
 import { COLORS } from '../../src/constants/colors';
 import { TYPOGRAPHY } from '../../src/constants/typography';
 import { SPACING } from '../../src/constants/spacing';
@@ -19,22 +18,20 @@ import { Input } from '../../src/components/Input';
 import { Button } from '../../src/components/Button';
 import { useAuthStore } from '../../src/store/authStore';
 import { authService } from '../../src/lib/api/services/authService';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function LoginScreen() {
   const router = useRouter();
   const { setPendingPhone, continueAsGuest } = useAuthStore();
   const [phoneNumber, setPhoneNumber] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const validatePhone = (num) => {
     const cleaned = num.replace(/\D/g, '');
-    if (!cleaned) {
-      return 'Mobile number is required';
-    }
-    if (cleaned.length !== 10) {
-      return 'Please enter a valid 10-digit mobile number';
-    }
+    if (!cleaned) return 'Mobile number is required';
+    if (cleaned.length !== 10) return 'Please enter a valid 10-digit mobile number';
     if (!['6', '7', '8', '9'].includes(cleaned[0])) {
       return 'Indian mobile numbers start with 6, 7, 8, or 9';
     }
@@ -45,6 +42,10 @@ export default function LoginScreen() {
     const err = validatePhone(phoneNumber);
     if (err) {
       setError(err);
+      return;
+    }
+    if (!acceptedTerms) {
+      setError('Please accept the Terms of Use and Privacy Policy to continue.');
       return;
     }
     setError('');
@@ -58,7 +59,9 @@ export default function LoginScreen() {
       await authService.requestPhoneOtp({ phone: formattedPhone, purpose: 'LOGIN' });
       router.push('/(auth)/otp');
     } catch (apiErr) {
-      if (apiErr.status === 429) {
+      if (apiErr.status === 404) {
+        setError('No account found, please register');
+      } else if (apiErr.status === 429) {
         setError('Too many OTP requests. Please wait a moment before trying again.');
       } else if (apiErr.status === 403) {
         setError('Account is blocked or deactivated. Please contact support.');
@@ -78,14 +81,15 @@ export default function LoginScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.keyboardContainer}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top']}>
+      <KeyboardAvoidingView
+        style={styles.keyboardContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
       >
         <View style={styles.topSection}>
           <View style={styles.badgeRow}>
@@ -106,7 +110,7 @@ export default function LoginScreen() {
           <View style={styles.inputContainer}>
             <View style={styles.phoneInputRow}>
               <View style={styles.countryCodeBox}>
-                <Text style={styles.flagText}>🇮🇳</Text>
+                <Phone size={14} color={COLORS.primary} />
                 <Text style={styles.countryCodeText}>+91</Text>
               </View>
 
@@ -120,20 +124,32 @@ export default function LoginScreen() {
                     setPhoneNumber(text);
                     if (error) setError('');
                   }}
-                  error={error}
                 />
               </View>
             </View>
+            {error ? <Text style={styles.inlineError}>{error}</Text> : null}
           </View>
 
-          <Text style={styles.termsText}>
-            By continuing, you agree to BharatEcommerce's{' '}
-            <Text style={styles.linkText}>Terms of Use</Text> and{' '}
-            <Text style={styles.linkText}>Privacy Policy</Text>.
-          </Text>
+          <TouchableOpacity
+            style={styles.checkboxRow}
+            onPress={() => {
+              setAcceptedTerms(!acceptedTerms);
+              if (error) setError('');
+            }}
+            activeOpacity={0.8}
+          >
+            <View style={[styles.checkbox, acceptedTerms && styles.checkboxActive]}>
+              {acceptedTerms && <Check size={14} color="#FFFFFF" strokeWidth={3} />}
+            </View>
+            <Text style={styles.termsText}>
+              I agree to BharatEcommerce's{' '}
+              <Text style={styles.linkText}>Terms of Use</Text> and{' '}
+              <Text style={styles.linkText}>Privacy Policy</Text>.
+            </Text>
+          </TouchableOpacity>
 
           <Button
-            title="Continue with OTP"
+            title="Send OTP"
             variant="primary"
             size="lg"
             fullWidth
@@ -144,15 +160,6 @@ export default function LoginScreen() {
         </View>
 
         <View style={styles.bottomSection}>
-          <TouchableOpacity
-            style={styles.createAccountRow}
-            onPress={() => router.push('/(auth)/register')}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.noAccountText}>New to BharatEcommerce?</Text>
-            <Text style={styles.createAccountLink}> Create an account</Text>
-          </TouchableOpacity>
-
           <View style={styles.dividerRow}>
             <View style={styles.dividerLine} />
             <Text style={styles.dividerLabel}>OR</Text>
@@ -165,21 +172,30 @@ export default function LoginScreen() {
             activeOpacity={0.8}
           >
             <UserCheck size={18} color="#1E40AF" />
-            <Text style={styles.guestButtonText}>Continue as Guest Patron</Text>
+            <Text style={styles.guestButtonText}>Continue as guest</Text>
           </TouchableOpacity>
 
-          {/* Delivery Partner Login Link */}
+          <TouchableOpacity
+            style={styles.footerLinkRow}
+            onPress={() => router.push('/(auth)/register')}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.footerMutedText}>New here?</Text>
+            <Text style={styles.footerPrimaryLink}> Register</Text>
+          </TouchableOpacity>
+
           <TouchableOpacity
             style={styles.partnerLoginButton}
-            onPress={() => router.push('/(delivery)/login')}
+            onPress={() => router.push('/(delivery-auth)/login')}
             activeOpacity={0.8}
           >
             <Truck size={17} color="#FD761A" />
-            <Text style={styles.partnerLoginButtonText}>Delivery Partner Fleet Login</Text>
+            <Text style={styles.partnerLoginButtonText}>Delivery partner? Log in here</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </ScreenContainer>
   );
 }
 
@@ -239,10 +255,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#4B5563',
     lineHeight: 20,
-    marginBottom: SPACING.sm,
+    marginBottom: SPACING.xs,
   },
   inputContainer: {
-    marginBottom: SPACING.xs,
+    gap: 6,
   },
   phoneInputRow: {
     flexDirection: 'row',
@@ -271,12 +287,37 @@ const styles = StyleSheet.create({
   flexInput: {
     flex: 1,
   },
+  inlineError: {
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
+    fontSize: 13,
+    color: '#DC2626',
+  },
+  checkboxRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: SPACING.sm,
+    marginBottom: SPACING.xs,
+  },
+  checkbox: {
+    width: 20,
+    height: 20,
+    borderRadius: 4,
+    borderWidth: 1.5,
+    borderColor: '#9CA3AF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 1,
+  },
+  checkboxActive: {
+    backgroundColor: '#1E40AF',
+    borderColor: '#1E40AF',
+  },
   termsText: {
+    flex: 1,
     fontFamily: TYPOGRAPHY.fontFamily.regular,
     fontSize: 12,
     color: '#6B7280',
     lineHeight: 18,
-    marginBottom: SPACING.sm,
   },
   linkText: {
     fontFamily: TYPOGRAPHY.fontFamily.semiBold,
@@ -285,22 +326,6 @@ const styles = StyleSheet.create({
   bottomSection: {
     gap: SPACING.md,
     marginTop: SPACING.xl,
-  },
-  createAccountRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: SPACING.xs,
-  },
-  noAccountText: {
-    fontFamily: TYPOGRAPHY.fontFamily.regular,
-    fontSize: 14,
-    color: '#4B5563',
-  },
-  createAccountLink: {
-    fontFamily: TYPOGRAPHY.fontFamily.bold,
-    fontSize: 14,
-    color: '#1E40AF',
   },
   dividerRow: {
     flexDirection: 'row',
@@ -333,6 +358,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#1E40AF',
   },
+  footerLinkRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: SPACING.xs,
+  },
+  footerMutedText: {
+    fontFamily: TYPOGRAPHY.fontFamily.regular,
+    fontSize: 14,
+    color: '#4B5563',
+  },
+  footerPrimaryLink: {
+    fontFamily: TYPOGRAPHY.fontFamily.bold,
+    fontSize: 14,
+    color: '#1E40AF',
+  },
   partnerLoginButton: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -343,7 +384,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#FD761A',
     backgroundColor: '#FFF7ED',
-    marginTop: 6,
   },
   partnerLoginButtonText: {
     fontFamily: TYPOGRAPHY.fontFamily.bold,

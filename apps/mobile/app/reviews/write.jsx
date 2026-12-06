@@ -10,6 +10,7 @@ import {
   Alert,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ArrowLeft,
   Star,
@@ -28,40 +29,54 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Badge } from '../../src/components/Badge';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { useReviewStore } from '../../src/store/reviewStore';
 import { useAuthStore } from '../../src/store/authStore';
+import { productService } from '../../src/services/productService';
+import { reviewService } from '../../src/lib/api/services/reviewService';
 
 const RATING_LABELS = {
+  0: 'Tap a star to rate',
   1: '1.0 - Needs Improvement',
   2: '2.0 - Below Expectations',
   3: '3.0 - Decent Quality',
-  4: '4.0 - Very Good Handcraft',
-  5: '5.0 - Outstanding Heirloom Quality!',
+  4: '4.0 - Very Good',
+  5: '5.0 - Outstanding!',
 };
 
 export default function WriteReviewScreen() {
   const router = useRouter();
-  const { productId } = useLocalSearchParams();
+  const { productId, orderItemId, productName, productImage, deliveredAt } = useLocalSearchParams();
+  const insets = useSafeAreaInsets();
   const { addReview } = useReviewStore();
   const { user } = useAuthStore();
 
-  const [rating, setRating] = useState(5);
+  const [productTitle, setProductTitle] = useState(productName || '');
+  const [productThumb, setProductThumb] = useState(productImage || '');
+  const [rating, setRating] = useState(0);
   const [headline, setHeadline] = useState('');
   const [reviewBody, setReviewBody] = useState('');
   const [recommend, setRecommend] = useState(true);
 
-  // Attribute ratings
-  const [fabricQuality, setFabricQuality] = useState('Exceptional');
-  const [colorAccuracy, setColorAccuracy] = useState('As Shown in Photos');
-  const [fitDrape, setFitDrape] = useState('True to Specification');
-  const [packaging, setPackaging] = useState('Luxury Box Sealed');
+  // Generic attribute ratings
+  const [productQuality, setProductQuality] = useState('Good');
+  const [matchesDescription, setMatchesDescription] = useState('As Shown in Photos');
+  const [packaging, setPackaging] = useState('Well Packaged');
 
-  // Uploaded photo mocks
-  const [photos, setPhotos] = useState([
-    'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80',
-  ]);
+  const [photos, setPhotos] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorText, setErrorText] = useState('');
+
+  React.useEffect(() => {
+    if (productId && (!productTitle || !productThumb)) {
+      productService.getProductById(productId).then((p) => {
+        if (p) {
+          if (!productTitle) setProductTitle(p.title || p.name || '');
+          if (!productThumb) setProductThumb(p.image || p.thumbnailUrl || '');
+        }
+      }).catch(() => {});
+    }
+  }, [productId]);
 
   const handleAddPhoto = () => {
     if (photos.length >= 5) {
@@ -79,7 +94,11 @@ export default function WriteReviewScreen() {
     setPhotos(photos.filter((_, idx) => idx !== index));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    if (rating < 1 || rating > 5) {
+      setErrorText('Please select a star rating between 1 and 5.');
+      return;
+    }
     if (!headline.trim()) {
       setErrorText('Please enter a review headline.');
       return;
@@ -92,31 +111,42 @@ export default function WriteReviewScreen() {
     setIsSubmitting(true);
     setErrorText('');
 
-    setTimeout(() => {
+    try {
+      if (orderItemId) {
+        await reviewService.createReview({
+          orderItemId,
+          rating,
+          title: headline.trim(),
+          comment: reviewBody.trim(),
+          images: photos,
+        });
+      }
       addReview({
-        productId: productId || 'prod_banarasi_saree_01',
+        productId: productId || '',
         rating,
         title: headline.trim(),
         comment: reviewBody.trim(),
-        author: user?.name || 'Rahul Sharma',
+        author: user?.name || 'Customer',
         avatar: user?.avatarUrl,
         images: photos,
         attributes: {
-          fabricQuality,
-          colorAccuracy,
-          fitDrape,
+          productQuality,
+          matchesDescription,
           packaging,
         },
       });
-
       setIsSubmitting(false);
       router.back();
-    }, 500);
+    } catch (err) {
+      setIsSubmitting(false);
+      setErrorText(err.message || 'Failed to submit review. Please try again.');
+    }
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -137,32 +167,33 @@ export default function WriteReviewScreen() {
       >
         {/* Product Summary Mini Card */}
         <View style={styles.productCard}>
-          <Image
-            source={{
-              uri: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80',
-            }}
-            style={styles.productThumb}
-          />
+          {productThumb ? (
+            <Image source={{ uri: productThumb }} style={styles.productThumb} />
+          ) : (
+            <View style={[styles.productThumb, { backgroundColor: '#F1F5F9' }]} />
+          )}
           <View style={styles.productInfo}>
             <View style={styles.giBadge}>
-              <Text style={styles.giBadgeText}>100% Genuine Handloom</Text>
+              <Text style={styles.giBadgeText}>Verified Purchase</Text>
             </View>
             <Text style={styles.productTitle} numberOfLines={2}>
-              Pure Katan Silk Banarasi Saree with Antique Zari Weave
+              {productTitle || 'Product Review'}
             </Text>
-            <View style={styles.deliveredRow}>
-              <CheckCircle2 size={12} color={COLORS.tertiary} />
-              <Text style={styles.deliveredText}>
-                Delivered on 15 Nov to Rahul Sharma
-              </Text>
-            </View>
+            {deliveredAt ? (
+              <View style={styles.deliveredRow}>
+                <CheckCircle2 size={12} color={COLORS.tertiary} />
+                <Text style={styles.deliveredText}>
+                  Delivered on {new Date(deliveredAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                </Text>
+              </View>
+            ) : null}
           </View>
         </View>
 
         {/* Overall Star Rating Section */}
         <View style={styles.ratingCard}>
           <Text style={styles.ratingPrompt}>
-            How would you rate this handcrafted piece?
+            How would you rate this product?
           </Text>
 
           <View style={styles.starsRow}>
@@ -192,25 +223,25 @@ export default function WriteReviewScreen() {
         <View style={styles.attributesCard}>
           <Text style={styles.attrHeading}>Rate specific aspects</Text>
           <Text style={styles.attrSub}>
-            Your feedback helps our master weavers craft future editions.
+            Share quick details to help other shoppers.
           </Text>
 
-          {/* Fabric Quality */}
-          <Text style={styles.chipGroupLabel}>Fabric Quality & Richness</Text>
+          {/* Product Quality */}
+          <Text style={styles.chipGroupLabel}>Product Quality</Text>
           <View style={styles.chipsRow}>
-            {['Average', 'Good', 'Exceptional'].map((opt) => (
+            {['Average', 'Good', 'Excellent'].map((opt) => (
               <TouchableOpacity
                 key={opt}
                 style={[
                   styles.chip,
-                  fabricQuality === opt && styles.chipActive,
+                  productQuality === opt && styles.chipActive,
                 ]}
-                onPress={() => setFabricQuality(opt)}
+                onPress={() => setProductQuality(opt)}
               >
                 <Text
                   style={[
                     styles.chipText,
-                    fabricQuality === opt && styles.chipTextActive,
+                    productQuality === opt && styles.chipTextActive,
                   ]}
                 >
                   {opt}
@@ -219,22 +250,22 @@ export default function WriteReviewScreen() {
             ))}
           </View>
 
-          {/* Color & Zari Accuracy */}
-          <Text style={styles.chipGroupLabel}>Color & Zari Accuracy</Text>
+          {/* Matches Description */}
+          <Text style={styles.chipGroupLabel}>Matches Photos & Description</Text>
           <View style={styles.chipsRow}>
             {['As Shown in Photos', 'Slightly Different'].map((opt) => (
               <TouchableOpacity
                 key={opt}
                 style={[
                   styles.chip,
-                  colorAccuracy === opt && styles.chipActive,
+                  matchesDescription === opt && styles.chipActive,
                 ]}
-                onPress={() => setColorAccuracy(opt)}
+                onPress={() => setMatchesDescription(opt)}
               >
                 <Text
                   style={[
                     styles.chipText,
-                    colorAccuracy === opt && styles.chipTextActive,
+                    matchesDescription === opt && styles.chipTextActive,
                   ]}
                 >
                   {opt}
@@ -243,10 +274,10 @@ export default function WriteReviewScreen() {
             ))}
           </View>
 
-          {/* Packaging & Inclusions */}
-          <Text style={styles.chipGroupLabel}>Packaging & Keepsake Box</Text>
+          {/* Packaging */}
+          <Text style={styles.chipGroupLabel}>Packaging</Text>
           <View style={styles.chipsRow}>
-            {['Luxury Box Sealed', 'Standard Packaging'].map((opt) => (
+            {['Well Packaged', 'Standard Packaging'].map((opt) => (
               <TouchableOpacity
                 key={opt}
                 style={[
@@ -270,18 +301,10 @@ export default function WriteReviewScreen() {
 
         {/* Photo Upload Section */}
         <View style={styles.uploadCard}>
-          <Text style={styles.attrHeading}>Add Photos or Short Clip</Text>
+          <Text style={styles.attrHeading}>Add Photos</Text>
           <Text style={styles.attrSub}>
-            Help fellow patrons see how the fabric drapes in natural daylight.
+            Help other customers see the product up close.
           </Text>
-
-          {/* Loyalty reward incentive banner */}
-          <View style={styles.rewardBanner}>
-            <Coins size={18} color={COLORS.secondary} />
-            <Text style={styles.rewardText}>
-              Earn <Text style={styles.rewardBold}>200 Bharat Coins</Text> on photo review.
-            </Text>
-          </View>
 
           <View style={styles.photosGrid}>
             {photos.map((uri, idx) => (
@@ -404,7 +427,7 @@ export default function WriteReviewScreen() {
       </ScrollView>
 
       {/* Sticky Bottom Submit Button */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         <Button
           title={isSubmitting ? 'Submitting Review...' : 'Submit Review'}
           variant="primary"
@@ -414,7 +437,8 @@ export default function WriteReviewScreen() {
           rightIcon={<Send size={18} color={COLORS.onPrimary} />}
         />
       </View>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

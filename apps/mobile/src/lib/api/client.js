@@ -40,8 +40,29 @@ export const setAccessToken = (token) => {
   inMemoryAccessToken = token || null;
 };
 
-// Secure refresh token storage
+// Secure refresh token & client type storage
 const REFRESH_TOKEN_KEY = 'bharat_mobile_refresh_token';
+const CLIENT_TYPE_KEY = 'bharat_mobile_client_type';
+
+export const getClientType = async () => {
+  try {
+    return (await SecureStore.getItemAsync(CLIENT_TYPE_KEY)) || 'customer';
+  } catch (err) {
+    return 'customer';
+  }
+};
+
+export const setClientType = async (clientType) => {
+  try {
+    if (clientType) {
+      await SecureStore.setItemAsync(CLIENT_TYPE_KEY, clientType);
+    } else {
+      await SecureStore.deleteItemAsync(CLIENT_TYPE_KEY);
+    }
+  } catch (err) {
+    // Ignore
+  }
+};
 
 export const getRefreshToken = async () => {
   try {
@@ -66,6 +87,7 @@ export const setRefreshToken = async (token) => {
 export const clearTokens = async () => {
   inMemoryAccessToken = null;
   await setRefreshToken(null);
+  await setClientType(null);
 };
 
 let Constants = null;
@@ -121,13 +143,14 @@ export const refreshSession = async () => {
     throw new ApiError('No refresh token available', 401, 'UNAUTHORIZED');
   }
 
+  const storedClientType = await getClientType();
   const baseUrl = getBaseUrl();
   const res = await fetch(`${baseUrl}/auth/refresh`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       refreshToken: storedRefreshToken,
-      clientType: 'mobile',
+      clientType: storedClientType,
     }),
   });
 
@@ -218,8 +241,9 @@ export async function apiClient(endpoint, options = {}) {
     clearTimeout(timeoutId);
   }
 
-  // Handle 401 Token Expiration with single-flight mutex
-  if (response.status === 401 && retryOn401) {
+  // Handle 401 Token Expiration with single-flight mutex (only for authenticated requests, never login/OTP endpoints)
+  const isAuthPublicEndpoint = /^\/auth\/(phone-otp|partner\/otp|login|register|refresh)/.test(endpoint);
+  if (response.status === 401 && retryOn401 && !isAuthPublicEndpoint && Boolean(token || requiresAuth || isProtectedPath)) {
     if (!isRefreshing) {
       isRefreshing = true;
       try {

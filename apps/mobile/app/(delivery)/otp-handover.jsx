@@ -8,6 +8,7 @@ import {
   TextInput,
   Alert,
   Modal,
+  Platform,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
@@ -30,6 +31,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { formatINR } from '../../src/utils/formatters';
 import { useDeliveryStore } from '../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function OtpHandoverScreen() {
   const router = useRouter();
@@ -47,15 +49,17 @@ export default function OtpHandoverScreen() {
 
   if (!order) {
     return (
-      <View style={styles.errorContainer}>
-        <Text style={styles.errorTitle}>Order Not Found</Text>
-        <TouchableOpacity
-          style={styles.backBtnAction}
-          onPress={() => router.back()}
-        >
-          <Text style={styles.backBtnActionText}>Back</Text>
-        </TouchableOpacity>
-      </View>
+      <ScreenContainer backgroundColor="#F8FAFC" statusBarStyle="dark" edges={['top', 'bottom']}>
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorTitle}>Order Not Found</Text>
+          <TouchableOpacity
+            style={styles.backBtnAction}
+            onPress={() => router.back()}
+          >
+            <Text style={styles.backBtnActionText}>Back</Text>
+          </TouchableOpacity>
+        </View>
+      </ScreenContainer>
     );
   }
 
@@ -66,17 +70,11 @@ export default function OtpHandoverScreen() {
     setErrorMessage('');
   };
 
-  const handleFillDemoOtp = () => {
-    const correct = order.deliveryOtp || '4829';
-    setOtpDigits(correct.split(''));
-    setErrorMessage('');
-  };
-
   const handleResendOtp = () => {
     setResendCooldown(30);
     Alert.alert(
       'OTP Dispatched',
-      `A fresh 4-digit verification OTP has been sent via SMS to ${order.customerPhone}. (Demo OTP: ${order.deliveryOtp || '4829'})`
+      `A fresh 4-digit verification OTP has been sent via SMS to ${order.customerPhone}.`
     );
   };
 
@@ -108,8 +106,9 @@ export default function OtpHandoverScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -192,18 +191,8 @@ export default function OtpHandoverScreen() {
             </View>
           ) : null}
 
-          {/* Actions: Demo Autofill & Resend */}
+          {/* Actions: Resend */}
           <View style={styles.otpActionRow}>
-            <TouchableOpacity
-              style={styles.autofillBtn}
-              onPress={handleFillDemoOtp}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.autofillBtnText}>
-                Autofill Demo OTP ({order.deliveryOtp || '4829'})
-              </Text>
-            </TouchableOpacity>
-
             <TouchableOpacity
               style={styles.resendBtn}
               onPress={handleResendOtp}
@@ -294,7 +283,12 @@ export default function OtpHandoverScreen() {
       </ScrollView>
 
       {/* Handover Success Modal */}
-      <Modal visible={isSuccessModalVisible} transparent animationType="fade">
+      <Modal
+        visible={isSuccessModalVisible}
+        transparent
+        animationType="fade"
+        statusBarTranslucent={Platform.OS === 'android'}
+      >
         <View style={styles.successModalOverlay}>
           <View style={styles.successModalCard}>
             <View style={styles.successIconCircle}>
@@ -329,7 +323,8 @@ export default function OtpHandoverScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -342,7 +337,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

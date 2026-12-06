@@ -6,6 +6,7 @@ import { app } from '../src/app.js';
 import { prisma } from '../src/db/prisma.js';
 import { config } from '../src/config/index.js';
 import { hashOtp } from '../src/modules/auth/auth.security.js';
+import { createTestSession } from './helpers/authTestHelper.js';
 
 describe('Phase 10 Part A: Auth Gaps & Hardening Tests', () => {
   const TEST_TAG = `TEST_P10_AUTH_${Date.now()}`;
@@ -180,43 +181,34 @@ describe('Phase 10 Part A: Auth Gaps & Hardening Tests', () => {
     assert.ok(user.emailVerifiedAt);
   });
 
-  test('partner login supports 4-digit PIN and locks out after 5 consecutive failures', async () => {
-    // Seed partner Ramesh Verma (+91 98201 44521) with known PIN 4829
+  test('partner login supports phone OTP and rejects invalid OTPs', async () => {
     const partnerPhone = '+91 98201 44521';
+    const canonicalPhone = '+919820144521';
 
-    // 1. Successful PIN login
+    await prisma.otpCode.deleteMany({ where: { target: canonicalPhone } });
+    const validOtp = '654321';
+    await prisma.otpCode.create({
+      data: {
+        target: canonicalPhone,
+        purpose: 'PARTNER_LOGIN',
+        hashedCode: hashOtp(validOtp),
+        expiresAt: new Date(Date.now() + 300000),
+        resendAvailableAt: new Date(Date.now() - 1000),
+      },
+    });
+
     const validLogin = await request(app)
-      .post('/api/v1/auth/partner/login')
-      .send({ phone: partnerPhone, pin: '4829' });
+      .post('/api/v1/auth/partner/otp/verify')
+      .send({ phone: partnerPhone, otp: validOtp });
 
     assert.equal(validLogin.status, 200);
     assert.ok(validLogin.body.data.accessToken);
     assert.equal(validLogin.body.data.user.role, 'DELIVERY_PARTNER');
 
-    // 2. 5 Consecutive failed PIN attempts triggers lockout (423)
-    for (let i = 0; i < 4; i++) {
-      const failRes = await request(app)
-        .post('/api/v1/auth/partner/login')
-        .send({ phone: partnerPhone, pin: '0000' });
-      assert.equal(failRes.status, 401);
-    }
-
-    // 5th attempt locks account
-    const lockRes = await request(app)
-      .post('/api/v1/auth/partner/login')
-      .send({ phone: partnerPhone, pin: '0000' });
-    assert.equal(lockRes.status, 423);
-    assert.match(lockRes.body.message, /locked/i);
-
-    // Reset lockout for partner
-    await prisma.user.updateMany({
-      where: { phone: partnerPhone },
-      data: { failedLoginAttempts: 0, lockedUntil: null },
-    });
-    await prisma.deliveryPartner.updateMany({
-      where: { phone: partnerPhone },
-      data: { failedPinAttempts: 0, lockedUntil: null },
-    });
+    const failRes = await request(app)
+      .post('/api/v1/auth/partner/otp/verify')
+      .send({ phone: partnerPhone, otp: '000000' });
+    assert.equal(failRes.status, 400);
   });
 
   test('admin cookie flags: httpOnly, SameSite, and path set on admin login', async () => {
@@ -241,23 +233,19 @@ describe('Phase 10 Part A: Auth Gaps & Hardening Tests', () => {
   });
 
   test('blocked/deactivated user cannot refresh tokens', async () => {
-    // 1. Login test user to get a refresh token
-    const loginRes = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: testPhone, password: strongPassword });
-    assert.equal(loginRes.status, 200);
-    const refreshToken = loginRes.body.data.refreshToken;
+    const user = await prisma.user.findUnique({ where: { phone: testPhone } });
+    const session = await createTestSession(user, 'customer');
 
-    // 2. Deactivate user
+    // Deactivate user
     await prisma.user.update({
       where: { phone: testPhone },
       data: { isActive: false },
     });
 
-    // 3. Attempt refresh -> 403 Forbidden
+    // Attempt refresh -> 403 Forbidden
     const refreshRes = await request(app)
       .post('/api/v1/auth/refresh')
-      .send({ refreshToken });
+      .send({ refreshToken: session.refreshToken, clientType: 'customer' });
     assert.equal(refreshRes.status, 403);
     assert.match(refreshRes.body.message, /deactivated/i);
 
@@ -269,26 +257,23 @@ describe('Phase 10 Part A: Auth Gaps & Hardening Tests', () => {
   });
 
   test('logout-all revokes all refresh token sessions for user', async () => {
-    // 1. Login twice to create 2 sessions
-    const s1 = await request(app).post('/api/v1/auth/login').send({ phone: testPhone, password: strongPassword });
-    const s2 = await request(app).post('/api/v1/auth/login').send({ phone: testPhone, password: strongPassword });
+    const user = await prisma.user.findUnique({ where: { phone: testPhone } });
+    const s1 = await createTestSession(user, 'customer');
+    const s2 = await createTestSession(user, 'customer');
 
-    assert.equal(s1.status, 200);
-    assert.equal(s2.status, 200);
+    const token1 = s1.refreshToken;
+    const token2 = s2.refreshToken;
+    const accessToken = s1.accessToken;
 
-    const token1 = s1.body.data.refreshToken;
-    const token2 = s2.body.data.refreshToken;
-    const accessToken = s1.body.data.accessToken;
-
-    // 2. Call logout-all
+    // Call logout-all
     const logoutRes = await request(app)
       .post('/api/v1/auth/logout-all')
       .set('Authorization', `Bearer ${accessToken}`);
     assert.equal(logoutRes.status, 200);
 
-    // 3. Both refresh tokens must now be revoked
-    const r1 = await request(app).post('/api/v1/auth/refresh').send({ refreshToken: token1 });
-    const r2 = await request(app).post('/api/v1/auth/refresh').send({ refreshToken: token2 });
+    // Both refresh tokens must now be revoked
+    const r1 = await request(app).post('/api/v1/auth/refresh').send({ refreshToken: token1, clientType: 'customer' });
+    const r2 = await request(app).post('/api/v1/auth/refresh').send({ refreshToken: token2, clientType: 'customer' });
 
     assert.equal(r1.status, 403); // Revocation / reuse
     assert.equal(r2.status, 403);

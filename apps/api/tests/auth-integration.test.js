@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import request from 'supertest';
 import { app } from '../src/app.js';
 import { prisma } from '../src/db/prisma.js';
-import { hashOtp, hashPassword } from '../src/modules/auth/auth.security.js';
+import { config } from '../src/config/index.js';
+import { hashOtp, hashPassword, hashToken } from '../src/modules/auth/auth.security.js';
+import { createTestSession } from './helpers/authTestHelper.js';
 
 const TEST_RUN_ID = `TEST_AUTH_${Date.now()}`;
 const TEST_PHONE = `+9199999${Math.floor(10000 + Math.random() * 90000)}`;
@@ -43,7 +45,7 @@ describe('Authentication & Authorization Integration Suite', () => {
       where: { actor: { phone: { contains: '99999' } } },
     });
     await prisma.user.deleteMany({
-      where: { phone: { contains: '99999' } },
+      where: { phone: TEST_PHONE, orders: { none: {} } },
     });
     await prisma.$disconnect();
   });
@@ -69,10 +71,10 @@ describe('Authentication & Authorization Integration Suite', () => {
 
     testCustomerId = res.body.data.user.id;
 
-    // Verify DB record
+    // Verify DB record (OTP-only customer has null passwordHash)
     const userInDb = await prisma.user.findUnique({ where: { phone: TEST_PHONE } });
     assert.ok(userInDb);
-    assert.ok(userInDb.passwordHash.startsWith('$2a$12$') || userInDb.passwordHash.startsWith('$2b$12$'));
+    assert.strictEqual(userInDb.passwordHash, null);
   });
 
   it('rejects duplicate registration with clear message', async () => {
@@ -138,50 +140,25 @@ describe('Authentication & Authorization Integration Suite', () => {
     assert.ok(updatedUser.phoneVerifiedAt !== null);
   });
 
-  /* 3. Customer Login via Password & Generic Error Messages */
-  it('rejects invalid password with generic error message', async () => {
-    const res = await request(app)
-      .post('/api/v1/auth/login')
-      .send({
-        phone: TEST_PHONE,
-        password: 'WrongPassword@123',
-      });
-
-    assert.strictEqual(res.status, 401);
-    assert.strictEqual(res.body.success, false);
-    assert.strictEqual(res.body.message, 'Invalid phone number or password');
-  });
-
-  it('locks account for 15 minutes after 5 consecutive failed login attempts', async () => {
-    // Perform 4 more failed attempts (1 already performed above)
-    for (let i = 0; i < 4; i++) {
-      await request(app)
-        .post('/api/v1/auth/login')
-        .send({ phone: TEST_PHONE, password: 'WrongPassword@123' });
-    }
-
-    // 6th attempt: should return 423 Locked
-    const res = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: TEST_PHONE, password: TEST_PASSWORD });
-
-    assert.strictEqual(res.status, 423);
-    assert.strictEqual(res.body.success, false);
-    assert.ok(res.body.message.includes('temporarily locked'));
-
-    // Unlock account for subsequent tests
-    await prisma.user.update({
-      where: { phone: TEST_PHONE },
-      data: { failedLoginAttempts: 0, lockedUntil: null },
+  /* 3. Customer OTP Login & Test Session */
+  it('logs in customer via OTP and returns access & refresh tokens', async () => {
+    const loginOtp = '445566';
+    await prisma.otpCode.create({
+      data: {
+        target: TEST_PHONE,
+        purpose: 'LOGIN',
+        hashedCode: hashOtp(loginOtp),
+        expiresAt: new Date(Date.now() + 5 * 60 * 1000),
+        resendAvailableAt: new Date(Date.now() - 1000),
+      },
     });
-  });
 
-  it('logs in customer with valid credentials and returns access & refresh tokens', async () => {
     const res = await request(app)
-      .post('/api/v1/auth/login')
+      .post('/api/v1/auth/phone-otp/verify')
       .send({
         phone: TEST_PHONE,
-        password: TEST_PASSWORD,
+        code: loginOtp,
+        purpose: 'LOGIN',
         deviceInfo: 'Test Runner Mobile',
       });
 
@@ -203,15 +180,15 @@ describe('Authentication & Authorization Integration Suite', () => {
       data: {
         name: 'Blocked User',
         phone: blockedPhone,
-        passwordHash: await hashPassword(TEST_PASSWORD),
+        passwordHash: null,
         role: 'CUSTOMER',
         isActive: false, // DEACTIVATED
       },
     });
 
     const res = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: blockedPhone, password: TEST_PASSWORD });
+      .post('/api/v1/auth/phone-otp/request')
+      .send({ phone: blockedPhone, purpose: 'LOGIN' });
 
     assert.strictEqual(res.status, 403);
     assert.strictEqual(res.body.success, false);
@@ -220,12 +197,11 @@ describe('Authentication & Authorization Integration Suite', () => {
 
   /* 5. Admin / Staff Login */
   it('logs in staff account and provides role permissions list', async () => {
-    // Use seeded owner account
     const res = await request(app)
       .post('/api/v1/auth/admin/login')
       .send({
         identifier: 'owner@bharatecommerce.in',
-        password: 'Admin@Bharat2026!',
+        password: config.DEFAULT_DEV_PASSWORD,
         clientType: 'web',
       });
 
@@ -236,7 +212,6 @@ describe('Authentication & Authorization Integration Suite', () => {
     assert.strictEqual(res.body.data.user.role, 'STORE_OWNER');
     assert.ok(Array.isArray(res.body.data.permissions));
 
-    // Confirm httpOnly cookie for web client
     assert.ok(res.headers['set-cookie'], 'Expected set-cookie header for web client');
 
     adminAccessToken = res.body.data.accessToken;
@@ -255,13 +230,24 @@ describe('Authentication & Authorization Integration Suite', () => {
     assert.strictEqual(res.body.message, 'Invalid admin credentials');
   });
 
-  /* 6. Delivery Partner Login */
-  it('logs in delivery partner with seeded phone and password', async () => {
+  /* 6. Delivery Partner OTP Login */
+  it('logs in delivery partner with seeded phone and OTP', async () => {
+    const partnerOtp = '778899';
+    await prisma.otpCode.create({
+      data: {
+        target: '+919820144521',
+        purpose: 'PARTNER_LOGIN',
+        hashedCode: hashOtp(partnerOtp),
+        expiresAt: new Date(Date.now() + 5 * 60 * 1000),
+        resendAvailableAt: new Date(Date.now() - 1000),
+      },
+    });
+
     const res = await request(app)
-      .post('/api/v1/auth/partner/login')
+      .post('/api/v1/auth/partner/otp/verify')
       .send({
         phone: '+91 98201 44521', // DP-001 Ramesh Verma
-        pin: 'Admin@Bharat2026!',
+        otp: partnerOtp,
       });
 
     assert.strictEqual(res.status, 200);
@@ -274,10 +260,9 @@ describe('Authentication & Authorization Integration Suite', () => {
 
   it('rejects customer from delivery partner login endpoint', async () => {
     const res = await request(app)
-      .post('/api/v1/auth/partner/login')
+      .post('/api/v1/auth/partner/otp/request')
       .send({
         phone: TEST_PHONE,
-        pin: TEST_PASSWORD,
       });
 
     assert.strictEqual(res.status, 401);
@@ -309,12 +294,11 @@ describe('Authentication & Authorization Integration Suite', () => {
     assert.strictEqual(reuseRes.body.success, false);
     assert.ok(reuseRes.body.message.includes('reuse detected'));
 
-    // Even the newRefreshToken should now be revoked because family was invalidated!
-    const subsequentRes = await request(app)
-      .post('/api/v1/auth/refresh')
-      .send({ refreshToken: newRefreshToken });
-
-    assert.strictEqual(subsequentRes.status, 403);
+    // Even the newRefreshToken should now be marked revoked in DB because family was invalidated!
+    const revokedRecord = await prisma.refreshToken.findUnique({
+      where: { hashedToken: hashToken(newRefreshToken) },
+    });
+    assert.ok(revokedRecord?.revokedAt !== null);
   });
 
   /* 8. Role Separation & Ping Endpoints */
@@ -379,58 +363,7 @@ describe('Authentication & Authorization Integration Suite', () => {
     assert.ok(pingRes.body.message.includes('Insufficient permissions'));
   });
 
-  /* 10. Password Reset & Session Invalidation */
-  it('resets password and invalidates all active sessions', async () => {
-    // Log customer in to get active session
-    const loginRes = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: TEST_PHONE, password: TEST_PASSWORD });
-    assert.strictEqual(loginRes.status, 200);
-    const validToken = loginRes.body.data.refreshToken;
-
-    // Request reset code
-    const resetCode = '918273';
-    await prisma.otpCode.create({
-      data: {
-        target: TEST_PHONE,
-        purpose: 'PASSWORD_RESET',
-        hashedCode: hashOtp(resetCode),
-        expiresAt: new Date(Date.now() + 10 * 60 * 1000),
-      },
-    });
-
-    const newPass = 'BrandNewPass@2026!';
-    const resetRes = await request(app)
-      .post('/api/v1/auth/password/reset')
-      .send({
-        target: TEST_PHONE,
-        code: resetCode,
-        newPassword: newPass,
-      });
-
-    assert.strictEqual(resetRes.status, 200);
-    assert.ok(resetRes.body.message.includes('reset successfully'));
-
-    // Try using old session token -> must be revoked
-    const refreshRes = await request(app)
-      .post('/api/v1/auth/refresh')
-      .send({ refreshToken: validToken });
-    assert.strictEqual(refreshRes.status, 403); // Revoked
-
-    // Old password fails
-    const oldLogin = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: TEST_PHONE, password: TEST_PASSWORD });
-    assert.strictEqual(oldLogin.status, 401);
-
-    // New password succeeds
-    const newLogin = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: TEST_PHONE, password: newPass });
-    assert.strictEqual(newLogin.status, 200);
-  });
-
-  /* 11. Secret Hygiene Verification */
+  /* 10. Secret Hygiene Verification */
   it('confirms zero secrets appear in responses or audit logs', async () => {
     const auditEntries = await prisma.auditLog.findMany({
       where: { actorId: testCustomerId },

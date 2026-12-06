@@ -37,7 +37,11 @@ import { deliveryAdminRouter, deliveryPartnerRouter } from './modules/delivery/d
 export const app = express();
 
 // 1. Security & Header Middleware
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 
 // Static File Serving for Uploaded Assets with Safe Security Headers
 const uploadsDir = path.resolve(process.cwd(), 'uploads');
@@ -46,7 +50,7 @@ app.use(
   express.static(uploadsDir, {
     setHeaders: (res) => {
       res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.setHeader('Content-Security-Policy', "default-src 'self'");
+      res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     },
   })
 );

@@ -43,8 +43,9 @@ export default function AccountScreen() {
   const router = useRouter();
   const { user, isAuthenticated, logout } = useAuthStore();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
+    if (router.canDismiss()) router.dismissAll();
     router.replace('/(auth)/login');
   };
 
@@ -184,11 +185,13 @@ export default function AccountScreen() {
               />
               <View style={styles.profileTextCol}>
                 <View style={styles.nameBadgeRow}>
-                  <Text style={styles.userName}>{user.name}</Text>
-                  <Badge label="Elite" variant="primary" size="sm" />
+                  <Text style={styles.userName}>{user.name || 'Customer'}</Text>
+                  {user.membershipTier ? (
+                    <Badge label={user.membershipTier} variant="primary" size="sm" />
+                  ) : null}
                 </View>
-                <Text style={styles.userPhone}>{user.phone}</Text>
-                <Text style={styles.userEmail}>{user.email}</Text>
+                {user.phone ? <Text style={styles.userPhone}>{user.phone}</Text> : null}
+                {user.email ? <Text style={styles.userEmail}>{user.email}</Text> : null}
               </View>
 
               <TouchableOpacity
@@ -199,18 +202,6 @@ export default function AccountScreen() {
                 <Edit2 size={13} color="#00288E" />
                 <Text style={styles.editProfileText}>Edit</Text>
               </TouchableOpacity>
-            </View>
-
-            {/* Bharat Club Coins Banner */}
-            <View style={styles.coinsStrip}>
-              <View style={styles.coinsLeft}>
-                <Coins size={18} color="#D97706" />
-                <Text style={styles.coinsCount}>{user.rewardCoins || 1450} Bharat Coins</Text>
-              </View>
-              <View style={styles.tierPill}>
-                <Sparkles size={12} color={COLORS.primaryContainer} />
-                <Text style={styles.tierText}>{user.membershipTier || 'Club Member'}</Text>
-              </View>
             </View>
           </View>
         ) : (

@@ -5,7 +5,6 @@
  * and 80 orders spanning across statuses (PLACED, CONFIRMED, PACKED, DISPATCHED, DELIVERED, CANCELLED)
  * with matching stock movements and audit logs.
  */
-import bcrypt from 'bcryptjs';
 import { prisma } from '../src/db/prisma.js';
 import { config } from '../src/config/index.js';
 
@@ -13,8 +12,6 @@ if (config.NODE_ENV === 'production' && !config.ALLOW_SEED) {
   console.error('FATAL: seed-demo is blocked in production environment.');
   process.exit(1);
 }
-
-const PASSWORD_HASH = bcrypt.hashSync(config.DEFAULT_DEV_PASSWORD || 'DevAdmin@123', 10);
 
 const INDIAN_NAMES = [
   'Aarav Sharma', 'Aditi Verma', 'Rohan Iyer', 'Pooja Nair', 'Siddharth Rao',
@@ -55,7 +52,7 @@ async function seedDemo() {
           name,
           phone,
           email,
-          passwordHash: PASSWORD_HASH,
+          passwordHash: null,
           role: 'CUSTOMER',
           membershipTier: i % 5 === 0 ? 'Gold' : i % 3 === 0 ? 'Silver' : 'Standard',
           addresses: {
@@ -203,7 +200,6 @@ async function seedDemo() {
           code: `RDR-${p.phone.slice(-4)}`,
           name: p.name,
           phone: p.phone,
-          pinHash: PASSWORD_HASH,
           vehicleType: p.vehicleType,
           vehicleNumber: p.vehicleNumber,
           zone: p.zone,
@@ -223,7 +219,7 @@ async function seedDemo() {
         data: {
           name: p.name,
           phone: p.phone,
-          passwordHash: PASSWORD_HASH,
+          passwordHash: null,
           role: 'DELIVERY_PARTNER',
           isActive: true,
         },

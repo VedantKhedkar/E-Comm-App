@@ -3,6 +3,25 @@ import { authService } from '../lib/api/services/authService.js';
 import { addressService } from '../lib/api/services/addressService.js';
 import { profileService } from '../lib/api/services/profileService.js';
 import { getRefreshToken, refreshSession, clearTokens } from '../lib/api/client.js';
+import { queryClient } from '../lib/queryClient.js';
+
+async function clearPerUserClientState({ preserveGuestCart = false } = {}) {
+  try {
+    const { useCartStore } = await import('./cartStore.js');
+    const { useWishlistStore } = await import('./wishlistStore.js');
+    const { useOrderStore } = await import('./orderStore.js');
+    const { useTicketStore } = await import('./ticketStore.js');
+    if (!preserveGuestCart) {
+      useCartStore.getState().resetLocal();
+      useWishlistStore.getState().clearWishlist();
+    }
+    useOrderStore.getState().clearOrders();
+    useTicketStore.getState().clearTickets();
+  } catch (e) {}
+  try {
+    queryClient.clear();
+  } catch (e) {}
+}
 
 const normalizeAddress = (addr) => {
   if (!addr) return addr;
@@ -27,10 +46,12 @@ export const useAuthStore = create((set, get) => ({
   pendingPhone: '',
   pendingEmail: '',
   guestAddresses: [],
+  guestLocation: null, // { pincode, city, state, serviceable }
 
   setPendingPhone: (phone) => set({ pendingPhone: phone }),
   setPendingEmail: (email) => set({ pendingEmail: email }),
   setHasSeenOnboarding: (hasSeen) => set({ hasSeenOnboarding: hasSeen }),
+  setGuestLocation: (loc) => set({ guestLocation: loc }),
 
   /**
    * Restores existing session from SecureStore on app launch
@@ -76,7 +97,7 @@ export const useAuthStore = create((set, get) => ({
   },
 
   /**
-   * Real Mobile OTP Verification
+   * Customer Mobile OTP Verification (routed by /me role)
    */
   loginWithOtp: async (phone, otp) => {
     if (!otp || otp.trim().length !== 6) {
@@ -84,92 +105,100 @@ export const useAuthStore = create((set, get) => ({
     }
 
     const resolvedPhone = phone || get().pendingPhone;
-    const { user } = await authService.verifyPhoneOtp({
+    await authService.verifyPhoneOtp({
       phone: resolvedPhone,
       phoneNumber: resolvedPhone,
       otp: otp.trim(),
       code: otp.trim(),
       purpose: 'LOGIN',
-      clientType: 'mobile',
     });
 
-    const role = user?.role === 'DELIVERY_PARTNER' ? 'delivery' : 'customer';
+    const prevUserId = get().user?.id;
+    const wasGuest = get().isGuest && !prevUserId;
+
+    const me = await authService.getMe();
+    const role = me?.role === 'DELIVERY_PARTNER' ? 'delivery' : 'customer';
+
+    await clearPerUserClientState({ preserveGuestCart: wasGuest });
+
     set({
-      user,
+      user: me,
       role,
       isAuthenticated: true,
       isGuest: false,
       pendingPhone: '',
+      pendingEmail: '',
+      guestAddresses: [],
     });
 
     if (role === 'customer') {
       try {
         const { useCartStore } = await import('./cartStore.js');
         const { useWishlistStore } = await import('./wishlistStore.js');
-        useCartStore.getState().mergeOnLogin().catch(() => {});
-        useWishlistStore.getState().mergeOnLogin().catch(() => {});
+        if (wasGuest) {
+          useCartStore.getState().mergeOnLogin().catch(() => {});
+          useWishlistStore.getState().mergeOnLogin().catch(() => {});
+        } else {
+          useCartStore.getState().fetchServerCart().catch(() => {});
+          useWishlistStore.getState().fetchServerWishlist().catch(() => {});
+        }
+        get().fetchAddresses().catch(() => {});
       } catch (e) {}
     }
 
-    return user;
+    return me;
   },
 
   /**
-   * Real Delivery Partner Login (PIN or OTP)
+   * Delivery Partner OTP Verification (routed by /me role)
    */
-  loginAsPartner: async ({ mobile, pin, otp, hub }) => {
-    const { user } = await authService.partnerLogin({
-      phone: mobile,
-      pin,
-      otp,
-      clientType: 'mobile',
+  loginPartnerWithOtp: async (phone, otp) => {
+    if (!otp || otp.trim().length !== 6) {
+      throw new Error('Please enter a valid 6-digit OTP');
+    }
+
+    await authService.verifyPartnerOtp({
+      phone,
+      code: otp.trim(),
+      otp: otp.trim(),
     });
 
+    const me = await authService.getMe();
+    const role = me?.role === 'DELIVERY_PARTNER' ? 'delivery' : 'customer';
+    await clearPerUserClientState();
     set({
-      user: {
-        ...user,
-        hub: hub || 'Mumbai Central Hub - BKC (MH-01)',
-      },
-      role: 'delivery',
+      user: me,
+      role,
       isAuthenticated: true,
       isGuest: false,
+      pendingPhone: '',
+      pendingEmail: '',
+      guestAddresses: [],
     });
 
-    return user;
+    return me;
   },
 
   /**
-   * Real Customer Registration
+   * Real Customer Registration (name, phone, optional email; no password)
    */
-  register: async ({ name, fullName, phone, email, password }) => {
+  register: async ({ name, fullName, phone, email }) => {
     const resolvedName = name || fullName;
-    const { user, accessToken } = await authService.register({
+    const { user } = await authService.register({
       name: resolvedName,
       fullName: resolvedName,
       phone,
       email,
-      password,
-      clientType: 'mobile',
     });
 
-    const isAlreadyAuthed = Boolean(accessToken);
     set({
       user: user || null,
       role: 'customer',
-      isAuthenticated: isAlreadyAuthed,
-      isGuest: !isAlreadyAuthed,
+      isAuthenticated: false,
+      isGuest: false,
       pendingPhone: phone || '',
       pendingEmail: email || '',
     });
-
-    if (isAlreadyAuthed) {
-      try {
-        const { useCartStore } = await import('./cartStore.js');
-        const { useWishlistStore } = await import('./wishlistStore.js');
-        useCartStore.getState().mergeOnLogin().catch(() => {});
-        useWishlistStore.getState().mergeOnLogin().catch(() => {});
-      } catch (e) {}
-    }
 
     return user;
   },
@@ -189,17 +218,15 @@ export const useAuthStore = create((set, get) => ({
       // Ignore
     } finally {
       await clearTokens();
-      try {
-        const { useCartStore } = await import('./cartStore.js');
-        const { useWishlistStore } = await import('./wishlistStore.js');
-        useCartStore.getState().clearCart();
-        useWishlistStore.getState().clearWishlist();
-      } catch (e) {}
+      await clearPerUserClientState();
       set({
         user: null,
         role: 'customer',
         isAuthenticated: false,
         isGuest: false,
+        pendingPhone: '',
+        pendingEmail: '',
+        guestAddresses: [],
       });
     }
   },
@@ -315,6 +342,15 @@ export const useAuthStore = create((set, get) => ({
   deleteAccount: async (confirmation) => {
     await profileService.deleteAccount(confirmation);
     await clearTokens();
-    set({ user: null, isAuthenticated: false, role: 'customer' });
+    await clearPerUserClientState();
+    set({
+      user: null,
+      isAuthenticated: false,
+      isGuest: false,
+      role: 'customer',
+      pendingPhone: '',
+      pendingEmail: '',
+      guestAddresses: [],
+    });
   },
 }));

@@ -28,6 +28,7 @@ import { SPACING } from '../src/constants/spacing';
 import { RADIUS } from '../src/constants/radius';
 import { SHADOWS } from '../src/constants/shadows';
 import { Badge } from '../src/components/Badge';
+import { ScreenContainer } from '../src/components/ScreenContainer';
 
 export default function ScreenIndex() {
   const router = useRouter();
@@ -108,7 +109,7 @@ export default function ScreenIndex() {
       category: '6. Account, Support & Policies',
       icon: <User size={18} color={COLORS.primaryContainer} />,
       screens: [
-        { name: 'Account Dashboard', path: '/(tabs)/account', desc: 'Profile summary, Bharat Coins, menu links' },
+        { name: 'Account Dashboard', path: '/(tabs)/account', desc: 'Profile summary, orders, menu links' },
         { name: 'Edit Profile & Photo', path: '/account/edit-profile', desc: 'Legal name, verified phone/email, gender' },
         { name: 'Saved Addresses', path: '/account/addresses', desc: 'Default badge, address cards, add modal' },
         { name: 'Notifications Center', path: '/account/notifications', desc: 'All / Orders / Offers filter tabs' },
@@ -122,7 +123,7 @@ export default function ScreenIndex() {
       category: '7. Delivery Partner Fleet App (Phase 05)',
       icon: <Truck size={18} color={COLORS.primaryContainer} />,
       screens: [
-        { name: 'Partner Duty Login', path: '/(delivery)/login', desc: 'Stitch 1: PIN / OTP authorization & hub selection' },
+        { name: 'Partner Duty Login', path: '/(delivery-auth)/login', desc: 'Stitch 1: OTP authorization' },
         { name: 'Partner Duty Dashboard', path: '/(delivery)', desc: 'Stitch 2: Duty toggle, stat metrics, urgent task card' },
         { name: 'Assigned Orders Manifest', path: '/(delivery)/orders', desc: 'Stitch 3: Assigned, in-transit & delivered lists with reject modal' },
         { name: 'Dispatch Order Details', path: '/(delivery)/orders/BLX-ORD-982410', desc: 'Stitch 4: Hub pickup & dropoff coordinates, items list' },
@@ -157,8 +158,9 @@ export default function ScreenIndex() {
     .filter((grp) => grp.screens.length > 0);
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -223,7 +225,8 @@ export default function ScreenIndex() {
           </View>
         ))}
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -236,7 +239,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

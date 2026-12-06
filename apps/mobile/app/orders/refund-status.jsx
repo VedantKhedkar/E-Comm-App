@@ -27,6 +27,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Badge } from '../../src/components/Badge';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { formatINR } from '../../src/utils/formatters';
 
 const REFUND_STAGES = [
@@ -78,8 +79,9 @@ export default function RefundStatusScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -234,7 +236,8 @@ export default function RefundStatusScreen() {
           />
         </View>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

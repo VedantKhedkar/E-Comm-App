@@ -9,6 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ArrowLeft,
   ShieldCheck,
@@ -27,6 +28,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Badge } from '../../src/components/Badge';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { formatINR } from '../../src/utils/formatters';
 import { useOrderStore } from '../../src/store/orderStore';
 
@@ -42,33 +44,18 @@ const RETURN_REASONS = [
 export default function ReturnRequestScreen() {
   const router = useRouter();
   const { orderId } = useLocalSearchParams();
+  const insets = useSafeAreaInsets();
   const { getOrderById } = useOrderStore();
   const order = getOrderById(orderId) || {
-    id: 'BHR-84920',
-    items: [
-      {
-        title: 'Pure Katan Silk Banarasi Saree with Antique Zari Weave',
-        brand: 'Varanasi Master Weavers',
-        price: 14499,
-        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80',
-      },
-    ],
-    shippingAddress: {
-      name: 'Rahul Sharma',
-      phone: '+91 98765 43210',
-      addressLine1: 'Flat 402, Sea Breeze Apts, Bandra West',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      pincode: '400050',
-    },
+    id: orderId || '',
+    items: [],
+    shippingAddress: null,
   };
 
   const item = order.items?.[0] || {};
   const [resolutionType, setResolutionType] = useState('REFUND'); // 'REFUND' | 'EXCHANGE'
   const [selectedReason, setSelectedReason] = useState(RETURN_REASONS[1]);
-  const [photos, setPhotos] = useState([
-    'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80',
-  ]);
+  const [photos, setPhotos] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleAddPhoto = () => {
@@ -98,8 +85,9 @@ export default function ReturnRequestScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -281,7 +269,7 @@ export default function ReturnRequestScreen() {
 
           <View style={styles.addressBox}>
             <Text style={styles.pickupName}>
-              {order.shippingAddress?.name || 'Rahul Sharma'} (HOME)
+              {order.shippingAddress?.name || 'Customer'}
             </Text>
             <Text style={styles.pickupLine}>
               {order.shippingAddress?.addressLine1}, {order.shippingAddress?.city} -{' '}
@@ -302,7 +290,7 @@ export default function ReturnRequestScreen() {
       </ScrollView>
 
       {/* Sticky Bottom Bar */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         <View style={styles.bottomPriceCol}>
           <Text style={styles.bottomPriceLabel}>Refund Amount</Text>
           <Text style={styles.bottomPriceValue}>
@@ -321,7 +309,8 @@ export default function ReturnRequestScreen() {
           />
         </View>
       </View>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

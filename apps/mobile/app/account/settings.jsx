@@ -9,7 +9,9 @@ import {
   Alert,
   Modal,
   TextInput,
+  Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import {
   ArrowLeft,
@@ -30,10 +32,12 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { APP_CONFIG } from '../../src/constants/config';
 import { Button } from '../../src/components/Button';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { useAuthStore } from '../../src/store/authStore';
 
 export default function SettingsScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { user, logout } = useAuthStore();
 
   const [pushNotifs, setPushNotifs] = useState(true);
@@ -43,7 +47,8 @@ export default function SettingsScreen() {
   const [language, setLanguage] = useState('English');
 
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
-  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteOtp, setDeleteOtp] = useState('');
+  const [otpRequested, setOtpRequested] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [cacheCleared, setCacheCleared] = useState(false);
 
@@ -59,23 +64,40 @@ export default function SettingsScreen() {
       {
         text: 'Log Out',
         style: 'destructive',
-        onPress: () => {
-          logout();
+        onPress: async () => {
+          await logout();
+          if (router.canDismiss()) router.dismissAll();
           router.replace('/(auth)/login');
         },
       },
     ]);
   };
 
+  const handleRequestDeleteOtp = async () => {
+    try {
+      const { authService } = await import('../../src/lib/api/services/authService');
+      const user = useAuthStore.getState().user;
+      if (!user?.phone) {
+        Alert.alert('Error', 'No phone number associated with this account.');
+        return;
+      }
+      await authService.requestPhoneOtp({ phone: user.phone, purpose: 'ACCOUNT_DELETION' });
+      setOtpRequested(true);
+      Alert.alert('OTP Sent', 'A 6-digit confirmation OTP has been sent to your registered phone.');
+    } catch (err) {
+      Alert.alert('OTP Error', err.message || 'Could not send deletion confirmation OTP.');
+    }
+  };
+
   const handleConfirmDelete = async () => {
-    if (!deletePassword.trim()) {
-      Alert.alert('Password Required', 'Please enter your account password to confirm deletion.');
+    if (!deleteOtp.trim() || deleteOtp.trim().length !== 6) {
+      Alert.alert('OTP Required', 'Please enter the 6-digit OTP to confirm account deletion.');
       return;
     }
     setIsDeleting(true);
     try {
       const { profileService } = await import('../../src/lib/api/services/profileService');
-      await profileService.deleteAccount({ password: deletePassword.trim() });
+      await profileService.deleteAccount({ otp: deleteOtp.trim() });
       setDeleteModalVisible(false);
       setIsDeleting(false);
       logout();
@@ -91,8 +113,9 @@ export default function SettingsScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -274,9 +297,10 @@ export default function SettingsScreen() {
         animationType="slide"
         transparent={true}
         onRequestClose={() => setDeleteModalVisible(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}>
             <View style={styles.modalIconWrap}>
               <AlertTriangle size={32} color={COLORS.error} />
             </View>
@@ -284,6 +308,22 @@ export default function SettingsScreen() {
             <Text style={styles.modalDesc}>
               This action will soft-delete and anonymize your personal profile data. If you have active undelivered orders, cancellation or delivery is required first.
             </Text>
+
+            <TouchableOpacity
+              onPress={handleRequestDeleteOtp}
+              style={{
+                width: '100%',
+                paddingVertical: 10,
+                marginBottom: SPACING.sm,
+                borderRadius: RADIUS.md,
+                backgroundColor: '#EFF6FF',
+                alignItems: 'center',
+              }}
+            >
+              <Text style={{ color: '#1E40AF', fontWeight: '600', fontSize: 13 }}>
+                {otpRequested ? 'Resend Deletion OTP' : 'Send Confirmation OTP'}
+              </Text>
+            </TouchableOpacity>
 
             <TextInput
               style={{
@@ -294,12 +334,15 @@ export default function SettingsScreen() {
                 padding: SPACING.sm + 2,
                 color: COLORS.textPrimary,
                 marginBottom: SPACING.md,
+                textAlign: 'center',
+                letterSpacing: 4,
               }}
-              placeholder="Enter password to confirm"
+              placeholder="Enter 6-digit OTP"
               placeholderTextColor={COLORS.textTertiary}
-              secureTextEntry
-              value={deletePassword}
-              onChangeText={setDeletePassword}
+              keyboardType="number-pad"
+              maxLength={6}
+              value={deleteOtp}
+              onChangeText={setDeleteOtp}
             />
 
             <View style={styles.modalActions}>
@@ -323,7 +366,8 @@ export default function SettingsScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

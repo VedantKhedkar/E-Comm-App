@@ -46,6 +46,15 @@ const envSchema = z.object({
         message: 'DIRECT_URL must be a valid PostgreSQL connection string starting with postgres:// or postgresql://',
       }
     ),
+  DATABASE_URL_TEST: z
+    .string()
+    .optional()
+    .refine(
+      (val) => !val || /^postgres(ql)?:\/\//i.test(val),
+      {
+        message: 'DATABASE_URL_TEST must be a valid PostgreSQL connection string starting with postgres:// or postgresql://',
+      }
+    ),
   CORS_ORIGIN: z
     .string()
     .default('http://localhost:3000,http://127.0.0.1:3000,http://localhost:3002,http://127.0.0.1:3002,http://localhost:3005,http://127.0.0.1:3005,http://localhost:8081')
@@ -62,7 +71,7 @@ const envSchema = z.object({
     .transform((val) => val === 'true'),
   DEFAULT_DEV_PASSWORD: z
     .string()
-    .default('Admin@Bharat2026!'),
+    .optional(),
   JWT_ACCESS_SECRET: z
     .string()
     .min(32, 'JWT_ACCESS_SECRET must be at least 32 characters')
@@ -104,6 +113,21 @@ try {
     process.exit(1);
   }
   throw error;
+}
+
+if (parsedConfig.NODE_ENV === 'test') {
+  const testUrl = parsedConfig.DATABASE_URL_TEST || parsedConfig.DATABASE_URL;
+  const dbNameMatch = testUrl.match(/\/([^/?]+)(\?|$)/);
+  const dbName = dbNameMatch?.[1] || '';
+  if (!dbName.endsWith('_test')) {
+    console.error('====================================================');
+    console.error('FATAL: Test Database Safety Guard');
+    console.error(`NODE_ENV=test requires a database name ending with "_test". Got: "${dbName || '(unknown)'}"`);
+    console.error('Set DATABASE_URL_TEST to a dedicated *_test database.');
+    console.error('====================================================');
+    process.exit(1);
+  }
+  parsedConfig.DATABASE_URL = testUrl;
 }
 
 export const config = parsedConfig;

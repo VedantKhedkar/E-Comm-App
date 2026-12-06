@@ -1,26 +1,47 @@
 import { prisma } from '../../db/prisma.js';
 import { config } from '../../config/index.js';
+import { getPublicInfo } from '../store/store.service.js';
 
-export function toAbsoluteUrl(url) {
+let activeRequestBaseUrl = null;
+
+export function setRequestBaseUrl(url) {
+  activeRequestBaseUrl = url ? url.replace(/\/$/, '') : null;
+}
+
+function getEffectiveBaseUrl(baseUrl) {
+  if (config.PUBLIC_BASE_URL) {
+    return config.PUBLIC_BASE_URL.replace(/\/$/, '');
+  }
+  if (baseUrl) {
+    return baseUrl.replace(/\/$/, '');
+  }
+  if (activeRequestBaseUrl) {
+    return activeRequestBaseUrl;
+  }
+  return 'http://localhost:4000';
+}
+
+export function toAbsoluteUrl(url, baseUrl = null) {
   if (!url) return '';
+  const base = getEffectiveBaseUrl(baseUrl);
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(url)) {
+    return url.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i, base);
+  }
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;
   }
-  const base = (config.PUBLIC_BASE_URL || 'http://localhost:4000').replace(/\/$/, '');
   const path = url.startsWith('/') ? url : `/${url}`;
   return `${base}${path}`;
 }
 
-export function toThumbnailUrl(url) {
+export function toThumbnailUrl(url, baseUrl = null) {
   if (!url) return '';
-  const abs = toAbsoluteUrl(url);
+  const abs = toAbsoluteUrl(url, baseUrl);
   if (abs.includes('-medium.webp')) {
     return abs.replace('-medium.webp', '-thumb.webp');
   }
-  if (abs.includes('/uploads/')) {
-    if (abs.endsWith('.webp') && !abs.includes('-thumb.')) {
-      return abs.replace(/\.webp$/, '-thumb.webp');
-    }
+  if (abs.includes('/uploads/') && !abs.includes('-thumb.')) {
+    return abs.replace(/\.(jpg|jpeg|png|webp)$/i, '-thumb.webp');
   }
   if (abs.includes('images.unsplash.com')) {
     return abs.replace(/[?&]w=\d+/, '').concat(abs.includes('?') ? '&w=150' : '?w=150');
@@ -28,16 +49,14 @@ export function toThumbnailUrl(url) {
   return abs;
 }
 
-export function toMediumUrl(url) {
+export function toMediumUrl(url, baseUrl = null) {
   if (!url) return '';
-  const abs = toAbsoluteUrl(url);
+  const abs = toAbsoluteUrl(url, baseUrl);
   if (abs.includes('-thumb.webp')) {
     return abs.replace('-thumb.webp', '-medium.webp');
   }
-  if (abs.includes('/uploads/')) {
-    if (abs.endsWith('.webp') && !abs.includes('-medium.')) {
-      return abs.replace(/\.webp$/, '-medium.webp');
-    }
+  if (abs.includes('/uploads/') && !abs.includes('-medium.')) {
+    return abs.replace(/\.(jpg|jpeg|png|webp)$/i, '-medium.webp');
   }
   if (abs.includes('images.unsplash.com')) {
     return abs.replace(/[?&]w=\d+/, '').concat(abs.includes('?') ? '&w=600' : '?w=600');
@@ -49,7 +68,7 @@ export function toMediumUrl(url) {
  * Maps a product for public display, enforcing anti-scraping stock hiding
  * and server-authoritative discount percentage calculations.
  */
-export function formatPublicProduct(p) {
+export function formatPublicProduct(p, extra = {}) {
   if (!p) return null;
 
   const mrpPaise = p.mrpPaise || 0;
@@ -125,6 +144,9 @@ export function formatPublicProduct(p) {
     stockCount,
     rating: p.rating ?? 0.0,
     reviewCount: p.reviewCount ?? 0,
+    ratingDistribution: extra.ratingDistribution || null,
+    returnWindowDays: extra.returnWindowDays ?? null,
+    offers: extra.offers || [],
     imageUrl: primaryImage,
     thumbnailUrl: toThumbnailUrl(primaryImage),
     mediumUrl: toMediumUrl(primaryImage),
@@ -202,11 +224,28 @@ export class CatalogPublicService {
         }
 
         case 'CATEGORY_ROW': {
+          const activeProductFilter = {
+            status: 'ACTIVE',
+            isActive: true,
+            deletedAt: null,
+          };
           const categories = await prisma.category.findMany({
             where: {
               parentId: null,
               isActive: true,
               deletedAt: null,
+              OR: [
+                { products: { some: activeProductFilter } },
+                {
+                  subcategories: {
+                    some: {
+                      isActive: true,
+                      deletedAt: null,
+                      products: { some: activeProductFilter },
+                    },
+                  },
+                },
+              ],
             },
             orderBy: { displayOrder: 'asc' },
             take: sec.config?.limit || 10,
@@ -384,17 +423,35 @@ export class CatalogPublicService {
    * Returns category hierarchy tree (active and non-deleted only)
    */
   static async getCategoriesTree() {
+    const activeProductFilter = {
+      status: 'ACTIVE',
+      isActive: true,
+      deletedAt: null,
+    };
     const rootCategories = await prisma.category.findMany({
       where: {
         parentId: null,
         isActive: true,
         deletedAt: null,
+        OR: [
+          { products: { some: activeProductFilter } },
+          {
+            subcategories: {
+              some: {
+                isActive: true,
+                deletedAt: null,
+                products: { some: activeProductFilter },
+              },
+            },
+          },
+        ],
       },
       include: {
         subcategories: {
           where: {
             isActive: true,
             deletedAt: null,
+            products: { some: activeProductFilter },
           },
           orderBy: { displayOrder: 'asc' },
         },
@@ -630,7 +687,36 @@ export class CatalogPublicService {
       throw err;
     }
 
-    return formatPublicProduct(product);
+    const [groupedRatings, storeInfo] = await Promise.all([
+      prisma.review.groupBy({
+        by: ['rating'],
+        where: { productId: product.id, status: 'APPROVED' },
+        _count: { rating: true },
+      }),
+      getPublicInfo().catch(() => ({ returnWindowDays: null })),
+    ]);
+
+    const dist = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    let totalRated = 0;
+    for (const row of groupedRatings) {
+      const r = Number(row.rating);
+      const c = Number(row._count?.rating || 0);
+      if (r >= 1 && r <= 5) {
+        dist[r] = c;
+        totalRated += c;
+      }
+    }
+    const ratingDistribution = [5, 4, 3, 2, 1].map((star) => ({
+      star,
+      count: dist[star],
+      percent: totalRated > 0 ? Math.round((dist[star] / totalRated) * 100) : 0,
+    }));
+
+    return formatPublicProduct(product, {
+      ratingDistribution,
+      returnWindowDays: storeInfo?.returnWindowDays ?? null,
+      offers: [],
+    });
   }
 
   /**

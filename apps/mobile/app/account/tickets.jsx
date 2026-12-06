@@ -11,6 +11,7 @@ import {
   Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ArrowLeft,
   LifeBuoy,
@@ -32,6 +33,7 @@ import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Badge } from '../../src/components/Badge';
 import { EmptyState } from '../../src/components/EmptyState';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { useTicketStore } from '../../src/store/ticketStore';
 
 const CATEGORIES = [
@@ -44,6 +46,7 @@ const CATEGORIES = [
 
 export default function SupportTicketsScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { tickets, createTicket, addMessageToTicket } = useTicketStore();
 
   const [activeTicket, setActiveTicket] = useState(null);
@@ -91,8 +94,9 @@ export default function SupportTicketsScreen() {
     const currentTicket = tickets.find((t) => t.id === activeTicket.id) || activeTicket;
 
     return (
-      <View style={styles.screen}>
-        {/* Header */}
+      <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+        <View style={styles.screen}>
+          {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.backBtn}
@@ -186,13 +190,15 @@ export default function SupportTicketsScreen() {
             <Send size={18} color={COLORS.onPrimary} />
           </TouchableOpacity>
         </KeyboardAvoidingView>
-      </View>
+        </View>
+      </ScreenContainer>
     );
   }
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -280,12 +286,13 @@ export default function SupportTicketsScreen() {
         animationType="slide"
         transparent={true}
         onRequestClose={() => setCreateModalVisible(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.modalOverlay}
         >
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}>
             <View style={styles.modalHeader}>
               <View style={styles.modalTitleRow}>
                 <LifeBuoy size={20} color={COLORS.primary} />
@@ -364,7 +371,8 @@ export default function SupportTicketsScreen() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

@@ -23,6 +23,49 @@ export async function recalculateProductRating(productId) {
   return { avgRating, reviewCount };
 }
 
+export async function getReviewEligibility(customerId, productId) {
+  if (!customerId || !productId) {
+    return { eligible: false };
+  }
+
+  const orderItem = await prisma.orderItem.findFirst({
+    where: {
+      productId,
+      review: { is: null },
+      order: {
+        customerId,
+        status: 'DELIVERED',
+      },
+    },
+    include: {
+      order: {
+        select: {
+          id: true,
+          orderNumber: true,
+          deliveredAt: true,
+          updatedAt: true,
+        },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+
+  if (!orderItem) {
+    return { eligible: false };
+  }
+
+  return {
+    eligible: true,
+    orderItemId: orderItem.id,
+    orderId: orderItem.orderId,
+    orderNumber: orderItem.order?.orderNumber || null,
+    deliveredAt: orderItem.order?.deliveredAt || orderItem.order?.updatedAt || null,
+    productId: orderItem.productId,
+    productName: orderItem.titleSnapshot || null,
+    productImage: orderItem.imageSnapshot || null,
+  };
+}
+
 export async function createReview(customerId, data) {
   const { orderItemId, rating, title, comment, images = [] } = data;
 

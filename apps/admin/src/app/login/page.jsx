@@ -24,10 +24,9 @@ export default function AdminLoginPage() {
     }
   }, [isLoading, isAuthenticated, router]);
 
-  const [adminId, setAdminId] = useState('owner@bharatecommerce.in');
-  const [password, setPassword] = useState('Admin@Bharat2026!');
+  const [adminId, setAdminId] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -102,7 +101,7 @@ export default function AdminLoginPage() {
                   required
                   value={adminId}
                   onChange={(e) => setAdminId(e.target.value)}
-                  placeholder="owner@bharatecommerce.in"
+                  placeholder="Enter admin email or mobile"
                   className="w-full h-11 px-3.5 bg-surface-container-low text-on-surface rounded-lg text-[14px] border border-outline/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                 />
               </div>
@@ -110,20 +109,12 @@ export default function AdminLoginPage() {
 
             {/* Password Field */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="adminPassword"
-                  className="block text-[14px] font-medium text-on-surface"
-                >
-                  Password
-                </label>
-                <a
-                  href="mailto:support@bharatecommerce.in?subject=Password%20Reset%20Request"
-                  className="text-[13px] text-primary hover:underline font-medium"
-                >
-                  Forgot password?
-                </a>
-              </div>
+              <label
+                htmlFor="adminPassword"
+                className="block text-[14px] font-medium text-on-surface"
+              >
+                Password
+              </label>
 
               <div className="relative flex items-center">
                 <input
@@ -145,21 +136,9 @@ export default function AdminLoginPage() {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-            </div>
-
-            {/* Remember Me */}
-            <div className="flex items-center pt-1">
-              <label className="flex items-center gap-2 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded text-primary bg-surface-container border-outline/30 focus:ring-primary cursor-pointer accent-primary"
-                />
-                <span className="text-[13px] text-on-surface-variant">
-                  Remember this workstation for 30 days
-                </span>
-              </label>
+              <p className="text-[13px] text-on-surface-variant pt-1">
+                Contact the store owner to reset your password.
+              </p>
             </div>
 
             {/* Submit Button (48px Large) */}

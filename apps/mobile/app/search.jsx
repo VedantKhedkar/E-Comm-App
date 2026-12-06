@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   TouchableOpacity,
   ScrollView,
   Dimensions,
@@ -27,6 +26,7 @@ import { SearchBar } from '../src/components/SearchBar';
 import { ProductCard } from '../src/components/ProductCard';
 import { EmptyState } from '../src/components/EmptyState';
 import { Skeleton } from '../src/components/Skeleton';
+import { ScreenContainer } from '../src/components/ScreenContainer';
 import { useSearchStore } from '../src/store/searchStore';
 import { productService } from '../src/services/productService';
 import { useCartStore } from '../src/store/cartStore';
@@ -102,10 +102,9 @@ export default function SearchScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
-
-      {/* Top Search Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Top Search Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -319,7 +318,8 @@ export default function SearchScreen() {
           </View>
         )}
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

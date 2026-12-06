@@ -25,6 +25,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { formatINR } from '../../src/utils/formatters';
 import { useDeliveryStore } from '../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function DeliveriesHistoryScreen() {
   const router = useRouter();
@@ -35,8 +36,9 @@ export default function DeliveriesHistoryScreen() {
   const deliveredOrders = orders.filter((o) => o.status === 'delivered');
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -123,7 +125,7 @@ export default function DeliveriesHistoryScreen() {
             {formatINR(earnings.cashInHand)} Cash In Hand
           </Text>
           <Text style={styles.reconciliationSub}>
-            Please deposit collected cash at the BKC Hub cashier counter at end of shift (before 08:00 PM).
+            Please deposit collected cash at your assigned hub cashier counter at end of shift (before 08:00 PM).
           </Text>
           <View style={styles.pendingBadge}>
             <Text style={styles.pendingBadgeText}>
@@ -170,7 +172,8 @@ export default function DeliveriesHistoryScreen() {
           </View>
         ))}
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -183,7 +186,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

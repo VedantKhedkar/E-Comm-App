@@ -4,14 +4,15 @@ import {
   Text,
   ScrollView,
   StyleSheet,
-  StatusBar,
   Image,
   TouchableOpacity,
   Dimensions,
   Share,
   Modal,
   TextInput,
+  Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ArrowLeft,
@@ -38,12 +39,15 @@ import { SPACING } from '../src/constants/spacing';
 import { RADIUS } from '../src/constants/radius';
 import { SHADOWS } from '../src/constants/shadows';
 import { PriceText } from '../src/components/PriceText';
+import { ScreenContainer } from '../src/components/ScreenContainer';
 import { Badge } from '../src/components/Badge';
 import { Button } from '../src/components/Button';
 import { productService } from '../src/services/productService';
 import { pincodeService } from '../src/services/pincodeService';
 import { useCartStore } from '../src/store/cartStore';
 import { useWishlistStore } from '../src/store/wishlistStore';
+import { useAuthStore } from '../src/store/authStore';
+import { reviewService } from '../src/lib/api/services/reviewService';
 import { formatINR, formatDiscount } from '../src/utils/formatters';
 
 const { width } = Dimensions.get('window');
@@ -52,57 +56,84 @@ export default function ProductDetailsScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
   const productId = params.id;
+  const insets = useSafeAreaInsets();
 
   const { addToCart, items: cartItems } = useCartStore();
   const { toggleWishlist, isInWishlist } = useWishlistStore();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const getAddresses = useAuthStore((s) => s.getAddresses);
+  const guestLocation = useAuthStore((s) => s.guestLocation);
+
+  const addresses = typeof getAddresses === 'function' ? getAddresses() : [];
+  const defaultAddress = addresses.find((a) => a.isDefault) || addresses[0] || null;
+  const initialPin = defaultAddress?.pincode || guestLocation?.pincode || '';
 
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [mainImageFailed, setMainImageFailed] = useState(false);
 
   // Variant selections
   const [selectedVariant, setSelectedVariant] = useState(null);
-  const [selectedFitOption, setSelectedFitOption] = useState('Standard Piece');
 
   // Pincode SLA checker state
-  const [pincode, setPincode] = useState('400050');
-  const [pincodeCity, setPincodeCity] = useState('Bandra West, Mumbai');
+  const [pincode, setPincode] = useState(initialPin);
+  const [pincodeCity, setPincodeCity] = useState(
+    defaultAddress ? `${defaultAddress.city || ''}${defaultAddress.state ? `, ${defaultAddress.state}` : ''}` : guestLocation?.city || ''
+  );
+  const [deliveryPromise, setDeliveryPromise] = useState(guestLocation?.estimatedDelivery || '');
   const [isPincodeModalOpen, setIsPincodeModalOpen] = useState(false);
   const [pincodeInput, setPincodeInput] = useState('');
   const [pincodeMessage, setPincodeMessage] = useState('');
+
+  // Review eligibility
+  const [reviewEligibility, setReviewEligibility] = useState({ eligible: false });
 
   // Added to cart feedback
   const [showAddedBanner, setShowAddedBanner] = useState(false);
 
   useEffect(() => {
+    let mounted = true;
     async function loadProduct() {
       setIsLoading(true);
+      setMainImageFailed(false);
       try {
         const found = await productService.getProductById(productId);
+        if (!mounted) return;
         setProduct(found);
-        if (found && found.variants && found.variants.length > 0) {
+        if (found?.variants?.length > 0) {
           setSelectedVariant(found.variants[0]);
         }
-      } catch (err) {
-        // Fallback: try default or first product
-        const all = await productService.getProducts();
-        if (all.length > 0) {
-          setProduct(all[0]);
-          if (all[0].variants && all[0].variants.length > 0) {
-            setSelectedVariant(all[0].variants[0]);
-          }
+        if (found?.id && isAuthenticated) {
+          reviewService.checkEligibility(found.id).then((elig) => {
+            if (mounted && elig) setReviewEligibility(elig);
+          }).catch(() => {});
         }
+      } catch (err) {
+        // Leave null if not found
       } finally {
-        setIsLoading(false);
+        if (mounted) setIsLoading(false);
       }
     }
     loadProduct();
-  }, [productId]);
+    return () => { mounted = false; };
+  }, [productId, isAuthenticated]);
+
+  useEffect(() => {
+    if (!initialPin) return;
+    pincodeService.checkServiceability(initialPin).then((info) => {
+      if (info?.serviceable) {
+        setPincode(initialPin);
+        setPincodeCity(info.city || '');
+        setDeliveryPromise(info.estimatedDelivery || '');
+      }
+    }).catch(() => {});
+  }, [initialPin]);
 
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Check out ${product?.title} on BharatEcommerce - Direct Artisan Pricing!`,
+        message: `Check out ${product?.title} on BharatEcommerce!`,
       });
     } catch (e) {}
   };
@@ -115,13 +146,12 @@ export default function ProductDetailsScreen() {
     const info = await pincodeService.checkServiceability(pincodeInput);
     if (info && info.serviceable) {
       setPincode(pincodeInput);
-      setPincodeCity(`${info.city}, ${info.state}`);
+      setPincodeCity(info.city || '');
+      setDeliveryPromise(info.estimatedDelivery || '');
       setPincodeMessage('');
       setIsPincodeModalOpen(false);
     } else {
-      setPincode(pincodeInput);
-      setPincodeCity('All-India Delivery');
-      setIsPincodeModalOpen(false);
+      setPincodeMessage(info?.message || 'Delivery is not available for this pincode');
     }
   };
 
@@ -140,32 +170,37 @@ export default function ProductDetailsScreen() {
 
   if (isLoading || !product) {
     return (
-      <View style={styles.loadingContainer}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
-        <Text style={styles.loadingText}>Loading authentic product details...</Text>
-      </View>
+      <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+        <View style={styles.loadingContainer}>
+          <Text style={styles.loadingText}>Loading authentic product details...</Text>
+        </View>
+      </ScreenContainer>
     );
   }
 
   const isWishlisted = isInWishlist(product.id);
-  const images = product.images && product.images.length > 0
-    ? product.images
-    : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80'];
-  const currentImage = images[selectedImageIndex] || images[0];
+  const images = Array.isArray(product.images) ? product.images.filter(Boolean) : [];
+  const currentImage = images[selectedImageIndex] || images[0] || '';
 
   const currentPrice = selectedVariant ? selectedVariant.price : product.price;
   const currentMrp = selectedVariant ? selectedVariant.mrp : product.mrp;
   const discountText = formatDiscount(currentPrice, currentMrp);
   const savingsAmount = Math.max(0, currentMrp - currentPrice);
 
-  const reviewsCount = product.reviewsCount || 428;
-  const ratingValue = product.rating || 4.8;
+  const reviewsCount = Number(product.reviewCount ?? product.reviewsCount ?? 0);
+  const ratingValue = Number(product.rating ?? 0);
+  const activeStockStatus = selectedVariant?.stockStatus || product.stockStatus || 'IN_STOCK';
+  const activeLowStockCount = selectedVariant?.stockCount ?? product.stockCount ?? null;
+  const specsList = Array.isArray(product.specifications)
+    ? product.specifications.filter((s) => s && (s.key || s.label) && s.value)
+    : [];
+  const offersList = Array.isArray(product.offers) ? product.offers : [];
+  const ratingDistribution = Array.isArray(product.ratingDistribution) ? product.ratingDistribution : [];
 
   return (
-    <View style={styles.screen}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
-
-      {/* 1. Header Bar */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top']}>
+      <View style={styles.screen}>
+        {/* 1. Header Bar */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.headerBtn}
@@ -221,16 +256,25 @@ export default function ProductDetailsScreen() {
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* 2. Hero Image Gallery */}
         <View style={styles.galleryContainer}>
-          <View style={styles.mainImageWrap}>
-            <Image source={{ uri: currentImage }} style={styles.mainImage} resizeMode="contain" />
+          <View style={[styles.mainImageWrap, { backgroundColor: '#F1F5F9', justifyContent: 'center', alignItems: 'center' }]}>
+            {currentImage && !mainImageFailed ? (
+              <Image
+                source={{ uri: currentImage }}
+                style={styles.mainImage}
+                resizeMode="contain"
+                onError={() => setMainImageFailed(true)}
+              />
+            ) : (
+              <ShoppingBag size={48} color="#94A3B8" />
+            )}
 
             {/* Floating Trust Tag */}
-            <View style={styles.floatingTrustTag}>
-              <BadgeCheck size={14} color="#059669" />
-              <Text style={styles.floatingTrustText}>
-                {product.isAssured ? '100% Certified Direct' : 'Verified Artisan Craft'}
-              </Text>
-            </View>
+            {product.isFeatured ? (
+              <View style={styles.floatingTrustTag}>
+                <BadgeCheck size={14} color="#059669" />
+                <Text style={styles.floatingTrustText}>Featured</Text>
+              </View>
+            ) : null}
 
             {/* Image Indicator */}
             <View style={styles.imageIndexPill}>
@@ -260,76 +304,97 @@ export default function ProductDetailsScreen() {
           )}
         </View>
 
-        {/* 3. Product Title & Direct Producer Badge */}
+        {/* 3. Product Title & Brand */}
         <View style={styles.productMetaCard}>
-          <View style={styles.producerRow}>
-            <Sparkles size={14} color="#1E40AF" />
-            <Text style={styles.producerText}>
-              Direct Sourced • {product.brand || 'Master Craftsmen Guild'}
-            </Text>
-          </View>
+          {product.brand ? (
+            <View style={styles.producerRow}>
+              <Sparkles size={14} color="#1E40AF" />
+              <Text style={styles.producerText}>{product.brand}</Text>
+            </View>
+          ) : null}
 
           <Text style={styles.productTitle}>{product.title}</Text>
 
           {/* Ratings & Social Proof */}
           <View style={styles.ratingRow}>
-            <View style={styles.ratingPill}>
-              <Text style={styles.ratingScore}>{ratingValue}</Text>
-              <Star size={12} color="#FFFFFF" fill="#FFFFFF" />
-            </View>
-            <Text style={styles.ratingCountText}>{reviewsCount} Ratings & Verified Reviews</Text>
-            <View style={styles.dotSeparator} />
-            <Text style={styles.verifiedText}>100% Authentic</Text>
+            {reviewsCount > 0 ? (
+              <>
+                <View style={styles.ratingPill}>
+                  <Text style={styles.ratingScore}>{ratingValue.toFixed(1)}</Text>
+                  <Star size={12} color="#FFFFFF" fill="#FFFFFF" />
+                </View>
+                <Text style={styles.ratingCountText}>{reviewsCount} {reviewsCount === 1 ? 'Rating' : 'Ratings'}</Text>
+              </>
+            ) : (
+              <Text style={styles.ratingCountText}>No reviews yet</Text>
+            )}
           </View>
 
           {/* Price Block */}
           <View style={styles.priceContainer}>
-            <View style={styles.badgeRow}>
-              <Badge label="Limited Stock Deal" variant="warning" size="sm" />
-              <Badge label={discountText} variant="success" size="sm" />
-            </View>
+            {(activeStockStatus === 'LOW_STOCK' || activeStockStatus === 'OUT_OF_STOCK' || discountText) ? (
+              <View style={styles.badgeRow}>
+                {activeStockStatus === 'OUT_OF_STOCK' ? (
+                  <Badge label="Out of Stock" variant="error" size="sm" />
+                ) : activeStockStatus === 'LOW_STOCK' ? (
+                  <Badge label={activeLowStockCount ? `Only ${activeLowStockCount} Left` : 'Low Stock'} variant="warning" size="sm" />
+                ) : null}
+                {discountText ? <Badge label={discountText} variant="success" size="sm" /> : null}
+              </View>
+            ) : null}
 
             <View style={styles.priceRow}>
               <Text style={styles.sellingPrice}>{formatINR(currentPrice)}</Text>
-              <Text style={styles.mrpText}>{formatINR(currentMrp)}</Text>
-              <Text style={styles.discountPct}>{discountText} OFF</Text>
+              {currentMrp > currentPrice ? (
+                <Text style={styles.mrpText}>{formatINR(currentMrp)}</Text>
+              ) : null}
+              {discountText ? (
+                <Text style={styles.discountPct}>{discountText}</Text>
+              ) : null}
             </View>
 
             {savingsAmount > 0 && (
               <Text style={styles.savingsCallout}>
-                Save {formatINR(savingsAmount)} (Inclusive of all Indian taxes & GST)
+                Save {formatINR(savingsAmount)} (Inclusive of all taxes & GST)
               </Text>
             )}
           </View>
         </View>
 
-        {/* 4. Variant Selector (Color / Style) */}
-        {product.variants && product.variants.length > 0 && (
+        {/* 4. Variant Selector (only when > 1 variant) */}
+        {product.variants && product.variants.length > 1 && (
           <View style={styles.sectionCard}>
             <View style={styles.sectionHeaderRow}>
               <Text style={styles.sectionTitle}>
                 Variant:{' '}
                 <Text style={styles.variantHighlight}>
-                  {selectedVariant ? selectedVariant.color || selectedVariant.size : 'Select'}
+                  {selectedVariant ? (selectedVariant.color || selectedVariant.size || selectedVariant.name || 'Select') : 'Select'}
                 </Text>
               </Text>
-              <Text style={styles.stockWarning}>
-                Only {selectedVariant?.stock || 5} Units Left
-              </Text>
+              {activeStockStatus === 'LOW_STOCK' && activeLowStockCount ? (
+                <Text style={styles.stockWarning}>
+                  Only {activeLowStockCount} left
+                </Text>
+              ) : activeStockStatus === 'OUT_OF_STOCK' ? (
+                <Text style={[styles.stockWarning, { color: COLORS.error }]}>
+                  Out of Stock
+                </Text>
+              ) : null}
             </View>
 
             <View style={styles.variantOptionsRow}>
               {product.variants.map((v) => {
                 const isSelected = selectedVariant?.sku === v.sku;
+                const label = v.color || v.size || v.name || v.title || v.sku;
                 return (
                   <TouchableOpacity
-                    key={v.sku}
+                    key={v.sku || v.id}
                     style={[styles.variantChip, isSelected && styles.variantChipActive]}
                     onPress={() => setSelectedVariant(v)}
                     activeOpacity={0.8}
                   >
                     <Text style={[styles.variantChipText, isSelected && styles.variantChipTextActive]}>
-                      {v.color || v.size}
+                      {label}
                     </Text>
                     {isSelected && <Check size={14} color="#1E40AF" strokeWidth={2.5} />}
                   </TouchableOpacity>
@@ -343,10 +408,6 @@ export default function ProductDetailsScreen() {
         <View style={styles.sectionCard}>
           <View style={styles.sectionHeaderRow}>
             <Text style={styles.sectionTitle}>Delivery & Assurance</Text>
-            <View style={styles.expressBadge}>
-              <Truck size={12} color="#059669" />
-              <Text style={styles.expressBadgeText}>Pan-India Express</Text>
-            </View>
           </View>
 
           {/* Pincode Selector Box */}
@@ -355,9 +416,15 @@ export default function ProductDetailsScreen() {
               <MapPin size={18} color="#1E40AF" />
               <View>
                 <Text style={styles.pincodeLabel}>
-                  Deliver to: <Text style={styles.pincodeBold}>{pincode}</Text>
+                  {pincode ? (
+                    <>Deliver to: <Text style={styles.pincodeBold}>{pincode}</Text></>
+                  ) : (
+                    'Check Delivery Pincode'
+                  )}
                 </Text>
-                <Text style={styles.pincodeSub} numberOfLines={1}>{pincodeCity}</Text>
+                {pincodeCity ? (
+                  <Text style={styles.pincodeSub} numberOfLines={1}>{pincodeCity}</Text>
+                ) : null}
               </View>
             </View>
 
@@ -365,23 +432,26 @@ export default function ProductDetailsScreen() {
               style={styles.changePincodeBtn}
               onPress={() => {
                 setPincodeInput(pincode);
+                setPincodeMessage('');
                 setIsPincodeModalOpen(true);
               }}
               activeOpacity={0.8}
             >
-              <Text style={styles.changePincodeText}>Change</Text>
+              <Text style={styles.changePincodeText}>{pincode ? 'Change' : 'Check'}</Text>
             </TouchableOpacity>
           </View>
 
           {/* Delivery Promise */}
-          <View style={styles.deliveryPromiseRow}>
-            <Truck size={18} color="#059669" />
-            <Text style={styles.deliveryPromiseText}>
-              <Text style={styles.boldText}>FREE Express Delivery</Text> by Tomorrow, 2:00 PM
-            </Text>
-          </View>
+          {deliveryPromise ? (
+            <View style={styles.deliveryPromiseRow}>
+              <Truck size={18} color="#059669" />
+              <Text style={styles.deliveryPromiseText}>
+                Estimated delivery in <Text style={styles.boldText}>{deliveryPromise}</Text>
+              </Text>
+            </View>
+          ) : null}
 
-          {/* 3 Trust Pillars */}
+          {/* Trust Pillars */}
           <View style={styles.trustPillarsGrid}>
             <View style={styles.trustCol}>
               <View style={styles.trustIconCircle}>
@@ -395,7 +465,9 @@ export default function ProductDetailsScreen() {
               <View style={styles.trustIconCircle}>
                 <RotateCcw size={18} color="#1E40AF" />
               </View>
-              <Text style={styles.trustTitle}>7 Days Return</Text>
+              <Text style={styles.trustTitle}>
+                {product.returnWindowDays ? `${product.returnWindowDays} Days Return` : 'Easy Returns'}
+              </Text>
               <Text style={styles.trustSub}>Doorstep Pickup</Text>
             </View>
 
@@ -404,87 +476,78 @@ export default function ProductDetailsScreen() {
                 <ShieldCheck size={18} color="#1E40AF" />
               </View>
               <Text style={styles.trustTitle}>100% Genuine</Text>
-              <Text style={styles.trustSub}>Direct Certified</Text>
+              <Text style={styles.trustSub}>Quality Verified</Text>
             </View>
           </View>
         </View>
 
-        {/* 6. Bank Offers Card */}
-        <View style={styles.bankOfferCard}>
-          <View style={styles.bankOfferHeader}>
-            <Tag size={16} color="#B45309" />
-            <Text style={styles.bankOfferTitle}>Bank & Card Offers</Text>
+        {/* 6. Offers Card (only when offers exist in DB) */}
+        {offersList.length > 0 ? (
+          <View style={styles.bankOfferCard}>
+            <View style={styles.bankOfferHeader}>
+              <Tag size={16} color="#B45309" />
+              <Text style={styles.bankOfferTitle}>Available Offers</Text>
+            </View>
+            {offersList.map((off, i) => (
+              <Text key={i} style={styles.bankOfferDesc}>
+                {typeof off === 'string' ? off : off.description || off.title}
+              </Text>
+            ))}
           </View>
-          <Text style={styles.bankOfferDesc}>
-            Flat 10% Instant Discount on HDFC, ICICI & SBI Credit/Debit Cards on orders over ₹2,999.
-          </Text>
-        </View>
+        ) : null}
 
-        {/* 7. Product Details & Specifications Accordion */}
-        <View style={styles.sectionCard}>
-          <Text style={styles.sectionTitle}>Product Specifications</Text>
-          <View style={styles.specsList}>
-            <View style={styles.specRow}>
-              <Text style={styles.specKey}>Category</Text>
-              <Text style={styles.specVal}>{product.categorySlug || 'Authentic Merchandise'}</Text>
-            </View>
-            <View style={styles.specRow}>
-              <Text style={styles.specKey}>SKU Code</Text>
-              <Text style={styles.specVal}>{product.sku || 'BHR-SKU-992'}</Text>
-            </View>
-            <View style={styles.specRow}>
-              <Text style={styles.specKey}>Fulfillment</Text>
-              <Text style={styles.specVal}>Direct from Central Warehouse</Text>
-            </View>
-            <View style={styles.specRow}>
-              <Text style={styles.specKey}>Warranty / Return</Text>
-              <Text style={styles.specVal}>7 Days Hassle-Free Return</Text>
+        {/* 7. Product Details & Specifications (hidden if none) */}
+        {specsList.length > 0 ? (
+          <View style={styles.sectionCard}>
+            <Text style={styles.sectionTitle}>Product Specifications</Text>
+            <View style={styles.specsList}>
+              {specsList.map((spec, idx) => (
+                <View key={idx} style={styles.specRow}>
+                  <Text style={styles.specKey}>{spec.key || spec.label}</Text>
+                  <Text style={styles.specVal}>{spec.value}</Text>
+                </View>
+              ))}
             </View>
           </View>
-        </View>
+        ) : null}
 
         {/* 8. Customer Ratings & Reviews Overview */}
         <View style={styles.sectionCard}>
-          <Text style={styles.sectionTitle}>Patron Reviews & Ratings</Text>
-          <View style={styles.reviewOverviewRow}>
-            <View style={styles.scoreBox}>
-              <Text style={styles.bigScore}>{ratingValue}</Text>
-              <View style={{ flexDirection: 'row', gap: 2, marginVertical: 4 }}>
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} size={14} color="#FD761A" fill="#FD761A" />
+          <Text style={styles.sectionTitle}>Reviews & Ratings</Text>
+          {reviewsCount > 0 ? (
+            <View style={styles.reviewOverviewRow}>
+              <View style={styles.scoreBox}>
+                <Text style={styles.bigScore}>{ratingValue.toFixed(1)}</Text>
+                <View style={{ flexDirection: 'row', gap: 2, marginVertical: 4 }}>
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <Star
+                      key={s}
+                      size={14}
+                      color="#FD761A"
+                      fill={s <= Math.round(ratingValue) ? '#FD761A' : 'transparent'}
+                    />
+                  ))}
+                </View>
+                <Text style={styles.totalReviewsSub}>{reviewsCount} {reviewsCount === 1 ? 'Rating' : 'Ratings'}</Text>
+              </View>
+
+              <View style={styles.ratingBarsCol}>
+                {ratingDistribution.map((row) => (
+                  <View key={row.star} style={styles.barLine}>
+                    <Text style={styles.starNum}>{row.star} ★</Text>
+                    <View style={styles.barTrack}>
+                      <View style={[styles.barFill, { width: `${row.percent}%` }]} />
+                    </View>
+                    <Text style={styles.barPct}>{row.percent}%</Text>
+                  </View>
                 ))}
               </View>
-              <Text style={styles.totalReviewsSub}>{reviewsCount} Ratings</Text>
             </View>
-
-            <View style={styles.ratingBarsCol}>
-              <View style={styles.barLine}>
-                <Text style={styles.starNum}>5 ★</Text>
-                <View style={styles.barTrack}><View style={[styles.barFill, { width: '75%' }]} /></View>
-                <Text style={styles.barPct}>75%</Text>
-              </View>
-              <View style={styles.barLine}>
-                <Text style={styles.starNum}>4 ★</Text>
-                <View style={styles.barTrack}><View style={[styles.barFill, { width: '18%' }]} /></View>
-                <Text style={styles.barPct}>18%</Text>
-              </View>
-              <View style={styles.barLine}>
-                <Text style={styles.starNum}>3 ★</Text>
-                <View style={styles.barTrack}><View style={[styles.barFill, { width: '5%' }]} /></View>
-                <Text style={styles.barPct}>5%</Text>
-              </View>
-              <View style={styles.barLine}>
-                <Text style={styles.starNum}>2 ★</Text>
-                <View style={styles.barTrack}><View style={[styles.barFill, { width: '1%' }]} /></View>
-                <Text style={styles.barPct}>1%</Text>
-              </View>
-              <View style={styles.barLine}>
-                <Text style={styles.starNum}>1 ★</Text>
-                <View style={styles.barTrack}><View style={[styles.barFill, { width: '1%' }]} /></View>
-                <Text style={styles.barPct}>1%</Text>
-              </View>
-            </View>
-          </View>
+          ) : (
+            <Text style={{ color: '#64748B', fontSize: 13, marginVertical: 8 }}>
+              No reviews yet
+            </Text>
+          )}
 
           {/* Action Row for Reviews */}
           <View style={styles.reviewActionRow}>
@@ -493,31 +556,35 @@ export default function ProductDetailsScreen() {
               onPress={() => router.push({ pathname: '/reviews', params: { productId: product.id } })}
               activeOpacity={0.7}
             >
-              <Text style={styles.viewReviewsText}>View All Verified Reviews</Text>
+              <Text style={styles.viewReviewsText}>View All Reviews</Text>
               <ChevronRight size={16} color="#00288E" />
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.writeReviewOutlineBtn}
-              onPress={() => router.push({
-                pathname: '/reviews/write',
-                params: {
-                  productId: product.id,
-                  productName: product.title,
-                  productImage: product.image,
-                },
-              })}
-              activeOpacity={0.7}
-            >
-              <Edit3 size={15} color="#FD761A" />
-              <Text style={styles.writeReviewOutlineText}>Write a Review</Text>
-            </TouchableOpacity>
+            {reviewEligibility?.eligible ? (
+              <TouchableOpacity
+                style={styles.writeReviewOutlineBtn}
+                onPress={() => router.push({
+                  pathname: '/reviews/write',
+                  params: {
+                    productId: product.id,
+                    orderItemId: reviewEligibility.orderItemId,
+                    productName: reviewEligibility.productName || product.title,
+                    productImage: reviewEligibility.productImage || product.image,
+                    deliveredAt: reviewEligibility.deliveredAt || '',
+                  },
+                })}
+                activeOpacity={0.7}
+              >
+                <Edit3 size={15} color="#FD761A" />
+                <Text style={styles.writeReviewOutlineText}>Write a Review</Text>
+              </TouchableOpacity>
+            ) : null}
           </View>
         </View>
       </ScrollView>
 
       {/* 9. Sticky Bottom Action Bar */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         <TouchableOpacity
           style={styles.wishlistBarBtn}
           onPress={() => toggleWishlist(product)}
@@ -554,6 +621,7 @@ export default function ProductDetailsScreen() {
         transparent
         animationType="fade"
         onRequestClose={() => setIsPincodeModalOpen(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <TouchableOpacity
           style={styles.modalOverlay}
@@ -595,7 +663,8 @@ export default function ProductDetailsScreen() {
           </View>
         </TouchableOpacity>
       </Modal>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

@@ -30,6 +30,7 @@ import { SHADOWS } from '../../src/constants/shadows';
 import { Avatar } from '../../src/components/Avatar';
 import { Badge } from '../../src/components/Badge';
 import { useAuthStore } from '../../src/store/authStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function PartnerProfileScreen() {
   const router = useRouter();
@@ -44,8 +45,9 @@ export default function PartnerProfileScreen() {
         {
           text: 'Log Out',
           style: 'destructive',
-          onPress: () => {
-            logout();
+          onPress: async () => {
+            await logout();
+            if (router.canDismiss()) router.dismissAll();
             router.replace('/(auth)/login');
           },
         },
@@ -58,8 +60,9 @@ export default function PartnerProfileScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <View>
           <Text style={styles.headerTitle}>Fleet Profile</Text>
@@ -79,21 +82,21 @@ export default function PartnerProfileScreen() {
           <View style={styles.profileRow}>
             <Avatar
               uri={user?.avatarUrl}
-              name={user?.name || 'Ramesh Verma'}
+              name={user?.name || 'Delivery Partner'}
               size="lg"
               statusIndicator="online"
             />
             <View style={styles.profileTextCol}>
               <View style={styles.nameRow}>
                 <Text style={styles.driverName}>
-                  {user?.name || 'Ramesh Verma'}
+                  {user?.name || 'Delivery Partner'}
                 </Text>
                 <ShieldCheck size={16} color="#00563A" />
               </View>
               <Text style={styles.driverId}>
-                ID: {user?.id || 'BLX-DRV-4082'} • {user?.partnerCode || 'BLC-8841'}
+                ID: {user?.id || '—'} {user?.partnerCode ? `• ${user.partnerCode}` : ''}
               </Text>
-              <Text style={styles.driverPhone}>{user?.phone || '+91 98201 55432'}</Text>
+              <Text style={styles.driverPhone}>{user?.phone || '—'}</Text>
             </View>
           </View>
 
@@ -101,19 +104,19 @@ export default function PartnerProfileScreen() {
           <View style={styles.perfStrip}>
             <View style={styles.perfItem}>
               <Star size={15} color="#D97706" fill="#D97706" />
-              <Text style={styles.perfVal}>{user?.rating || 4.9} ★</Text>
+              <Text style={styles.perfVal}>{user?.rating ?? '—'} ★</Text>
               <Text style={styles.perfLabel}>Rating</Text>
             </View>
             <View style={styles.perfDivider} />
             <View style={styles.perfItem}>
               <Award size={15} color="#00288E" />
-              <Text style={styles.perfVal}>{user?.totalDeliveries || 342}</Text>
+              <Text style={styles.perfVal}>{user?.totalDeliveries ?? 0}</Text>
               <Text style={styles.perfLabel}>Total Drops</Text>
             </View>
             <View style={styles.perfDivider} />
             <View style={styles.perfItem}>
               <Building size={15} color="#00563A" />
-              <Text style={styles.perfVal}>BKC</Text>
+              <Text style={styles.perfVal}>{user?.hub || 'Assigned'}</Text>
               <Text style={styles.perfLabel}>Cluster</Text>
             </View>
           </View>
@@ -127,7 +130,7 @@ export default function PartnerProfileScreen() {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.cardHeaderTitle}>Vehicle & Cargo Profile</Text>
-              <Text style={styles.cardHeaderSub}>Registered for Mumbai Central Hub</Text>
+              <Text style={styles.cardHeaderSub}>Registered Fleet Vehicle</Text>
             </View>
           </View>
 
@@ -135,14 +138,14 @@ export default function PartnerProfileScreen() {
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Make & Model</Text>
               <Text style={styles.infoValue}>
-                {user?.vehicle?.split('•')[0]?.trim() || 'Honda Activa 6G'}
+                {user?.vehicle?.split('•')[0]?.trim() || '—'}
               </Text>
             </View>
 
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Vehicle Number Plate</Text>
               <Text style={styles.plateTag}>
-                {user?.vehicle?.split('•')[1]?.trim() || 'MH-02-EQ-8812'}
+                {user?.vehicle?.split('•')[1]?.trim() || '—'}
               </Text>
             </View>
 
@@ -174,7 +177,7 @@ export default function PartnerProfileScreen() {
             <View style={styles.infoRow}>
               <View>
                 <Text style={styles.infoLabel}>Driving License</Text>
-                <Text style={styles.docSub}>{user?.drivingLicense || 'MH-0220190048291'}</Text>
+                <Text style={styles.docSub}>{user?.drivingLicense || 'Verified on file'}</Text>
               </View>
               <Badge label="Verified" variant="success" size="sm" />
             </View>
@@ -182,7 +185,7 @@ export default function PartnerProfileScreen() {
             <View style={styles.infoRow}>
               <View>
                 <Text style={styles.infoLabel}>Aadhaar Biometric KYC</Text>
-                <Text style={styles.docSub}>•••• •••• 4410 (UIDAI)</Text>
+                <Text style={styles.docSub}>UIDAI Verified</Text>
               </View>
               <Badge label="Verified" variant="success" size="sm" />
             </View>
@@ -190,7 +193,7 @@ export default function PartnerProfileScreen() {
             <View style={styles.infoRow}>
               <View>
                 <Text style={styles.infoLabel}>Police Background Verification</Text>
-                <Text style={styles.docSub}>Mumbai Police Special Branch</Text>
+                <Text style={styles.docSub}>Clearance on file</Text>
               </View>
               <Badge label="Approved" variant="success" size="sm" />
             </View>
@@ -225,7 +228,8 @@ export default function PartnerProfileScreen() {
           <Text style={styles.logoutBtnText}>End Shift & Sign Out</Text>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -239,7 +243,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

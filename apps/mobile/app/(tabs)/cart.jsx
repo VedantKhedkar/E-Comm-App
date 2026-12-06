@@ -9,7 +9,9 @@ import {
   Modal,
   TextInput,
   ActivityIndicator,
+  Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import {
   ShoppingBag,
@@ -43,15 +45,16 @@ import { formatINR } from '../../src/utils/formatters';
 import { useCartStore } from '../../src/store/cartStore';
 import { useAuthStore } from '../../src/store/authStore';
 import { cartService } from '../../src/lib/api/services/cartService';
-import { MOCK_COUPONS } from '../../src/data/coupons';
 
 export default function CartScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const {
     items,
     savedForLater,
     appliedCoupon,
     warnings,
+    pendingItemIds = {},
     fetchServerCart,
     updateQuantity,
     removeFromCart,
@@ -71,12 +74,7 @@ export default function CartScreen() {
 
   const { isAuthenticated, getAddresses } = useAuthStore();
   const addresses = typeof getAddresses === 'function' ? getAddresses() : [];
-  const defaultAddress = addresses.find((a) => a.isDefault) || addresses[0] || {
-    name: 'Rahul Sharma',
-    pincode: '400050',
-    city: 'Mumbai',
-    addressLine2: 'Bandra West',
-  };
+  const defaultAddress = addresses.find((a) => a.isDefault) || addresses[0] || null;
 
   const [couponModalVisible, setCouponModalVisible] = useState(false);
   const [couponInput, setCouponInput] = useState('');
@@ -93,19 +91,19 @@ export default function CartScreen() {
   useEffect(() => {
     if (couponModalVisible && isAuthenticated) {
       setLoadingCoupons(true);
+      setCouponError('');
       cartService
         .getAvailableCoupons()
         .then((res) => {
-          if (res?.coupons) {
-            setAvailableCoupons(res.coupons);
-          }
+          setAvailableCoupons(Array.isArray(res?.coupons) ? res.coupons : []);
         })
-        .catch(() => {
-          setAvailableCoupons(MOCK_COUPONS);
+        .catch((err) => {
+          setAvailableCoupons([]);
+          setCouponError(err.message || 'Failed to load available coupons');
         })
         .finally(() => setLoadingCoupons(false));
-    } else if (couponModalVisible) {
-      setAvailableCoupons(MOCK_COUPONS);
+    } else if (couponModalVisible && !isAuthenticated) {
+      setAvailableCoupons([]);
     }
   }, [couponModalVisible, isAuthenticated]);
 
@@ -171,12 +169,25 @@ export default function CartScreen() {
                 <View style={styles.addressLeft}>
                   <MapPin size={18} color={COLORS.primary} style={styles.pinIcon} />
                   <View style={styles.addressTextCol}>
-                    <Text style={styles.deliverToText} numberOfLines={1}>
-                      Deliver to: <Text style={styles.boldText}>{defaultAddress.name}, {defaultAddress.pincode}</Text>
-                    </Text>
-                    <Text style={styles.subAddressText} numberOfLines={1}>
-                      {defaultAddress.addressLine2 || defaultAddress.city || 'Mumbai'}
-                    </Text>
+                    {defaultAddress ? (
+                      <>
+                        <Text style={styles.deliverToText} numberOfLines={1}>
+                          Deliver to: <Text style={styles.boldText}>{defaultAddress.name || defaultAddress.fullName}, {defaultAddress.pincode}</Text>
+                        </Text>
+                        <Text style={styles.subAddressText} numberOfLines={1}>
+                          {defaultAddress.addressLine2 || defaultAddress.line2 || defaultAddress.city || ''}
+                        </Text>
+                      </>
+                    ) : (
+                      <>
+                        <Text style={styles.deliverToText} numberOfLines={1}>
+                          Add delivery address
+                        </Text>
+                        <Text style={styles.subAddressText} numberOfLines={1}>
+                          Select or add an address to check delivery
+                        </Text>
+                      </>
+                    )}
                   </View>
                 </View>
                 <TouchableOpacity
@@ -191,7 +202,7 @@ export default function CartScreen() {
               <View style={styles.slaPill}>
                 <Truck size={14} color={COLORS.tertiary} />
                 <Text style={styles.slaText}>
-                  Expected Delivery: <Text style={styles.boldText}>Tomorrow by 2 PM</Text> (Express Priority)
+                  Estimated Delivery: <Text style={styles.boldText}>2–4 business days</Text>
                 </Text>
               </View>
             </View>
@@ -221,10 +232,22 @@ export default function CartScreen() {
             {/* Cart Items List */}
             {items.length > 0 ? (
               <View style={styles.itemsList}>
-                {items.map((item) => (
+                {items.map((item) => {
+                  const isLineBusy = Boolean(pendingItemIds[item.id]);
+                  return (
                   <View key={`${item.productId}-${item.variantSku}`} style={styles.cartItemCard}>
                     <View style={styles.itemRow}>
-                      <Image source={{ uri: item.image }} style={styles.itemImage} />
+                      <View style={[styles.itemImage, { backgroundColor: '#F1F5F9', overflow: 'hidden', justifyContent: 'center', alignItems: 'center' }]}>
+                        {item.image ? (
+                          <Image
+                            source={{ uri: item.image }}
+                            style={{ width: '100%', height: '100%' }}
+                            resizeMode="cover"
+                          />
+                        ) : (
+                          <ShoppingBag size={24} color="#94A3B8" />
+                        )}
+                      </View>
 
                       <View style={styles.itemInfo}>
                         <Text style={styles.itemBrand}>{item.brand}</Text>
@@ -245,37 +268,45 @@ export default function CartScreen() {
                     <Divider marginVertical={SPACING.sm} />
 
                     <View style={styles.itemActionRow}>
-                      {/* Quantity Stepper */}
-                      <QuantityStepper
-                        value={item.quantity}
-                        max={item.stock}
-                        onChange={(newQty) =>
-                          updateQuantity(item.productId, item.variantSku, newQty)
-                        }
-                        onDelete={() => removeFromCart(item.productId, item.variantSku)}
-                        size="sm"
-                      />
+                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                        <QuantityStepper
+                          value={item.quantity}
+                          max={item.stock}
+                          disabled={isLineBusy}
+                          onChange={(newQty) =>
+                            updateQuantity(item.id, item.variantSku, newQty)
+                          }
+                          size="sm"
+                        />
+                        {isLineBusy ? (
+                          <ActivityIndicator size="small" color={COLORS.primary} />
+                        ) : null}
+                      </View>
 
                       {/* Secondary Actions */}
                       <View style={styles.secondaryActions}>
                         <TouchableOpacity
-                          onPress={() => saveForLater(item.productId, item.variantSku)}
-                          style={styles.saveForLaterBtn}
+                          disabled={isLineBusy}
+                          onPress={() => saveForLater(item.id, item.variantSku)}
+                          style={[styles.saveForLaterBtn, isLineBusy && { opacity: 0.5 }]}
                         >
                           <Bookmark size={14} color={COLORS.textSecondary} />
                           <Text style={styles.saveForLaterText}>Save for Later</Text>
                         </TouchableOpacity>
 
                         <TouchableOpacity
-                          onPress={() => removeFromCart(item.productId, item.variantSku)}
-                          style={styles.removeBtn}
+                          disabled={isLineBusy}
+                          onPress={() => removeFromCart(item.id, item.variantSku)}
+                          style={[styles.removeBtn, isLineBusy && { opacity: 0.5 }]}
+                          accessibilityLabel="Remove item"
                         >
                           <Trash2 size={16} color={COLORS.error} />
                         </TouchableOpacity>
                       </View>
                     </View>
                   </View>
-                ))}
+                  );
+                })}
               </View>
             ) : (
               <View style={styles.emptyCartCard}>
@@ -461,9 +492,10 @@ export default function CartScreen() {
         animationType="slide"
         transparent={true}
         onRequestClose={() => setCouponModalVisible(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}>
             <View style={styles.modalHeader}>
               <View style={styles.modalTitleRow}>
                 <Sparkles size={20} color={COLORS.secondary} />
@@ -508,6 +540,27 @@ export default function CartScreen() {
                 <View style={{ padding: 24, alignItems: 'center' }}>
                   <ActivityIndicator size="small" color={COLORS.primary} />
                   <Text style={[styles.couponSubtitle, { marginTop: 8 }]}>Loading best offers...</Text>
+                </View>
+              ) : !isAuthenticated ? (
+                <View style={{ padding: 24, alignItems: 'center', gap: 10 }}>
+                  <Text style={{ color: COLORS.textSecondary, fontSize: 13, textAlign: 'center' }}>
+                    Log in to view and apply promotional coupons to your order.
+                  </Text>
+                  <Button
+                    title="Log In"
+                    variant="primary"
+                    size="sm"
+                    onPress={() => {
+                      setCouponModalVisible(false);
+                      router.push('/(auth)/login');
+                    }}
+                  />
+                </View>
+              ) : availableCoupons.length === 0 ? (
+                <View style={{ padding: 24, alignItems: 'center' }}>
+                  <Text style={{ color: COLORS.textSecondary, fontSize: 13, textAlign: 'center' }}>
+                    No active coupons available right now.
+                  </Text>
                 </View>
               ) : (
                 availableCoupons.map((coupon) => {
@@ -1090,8 +1143,11 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   couponApplyBtn: {
-    paddingHorizontal: SPACING.md,
-    paddingVertical: 6,
+    paddingHorizontal: SPACING.md + 4,
+    paddingVertical: 7,
+    minWidth: 76,
+    alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: RADIUS.full,
     backgroundColor: COLORS.primaryContainer,
   },

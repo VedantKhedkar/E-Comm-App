@@ -1,6 +1,7 @@
-import React from 'react';
-import { Tabs } from 'expo-router';
-import { View, Platform, StyleSheet } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Tabs, useRouter, useSegments, useRootNavigationState } from 'expo-router';
+import { Platform, Alert } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   LayoutDashboard,
   Package,
@@ -10,8 +11,53 @@ import {
 import { COLORS } from '../../src/constants/colors';
 import { TYPOGRAPHY } from '../../src/constants/typography';
 import { SHADOWS } from '../../src/constants/shadows';
+import { useAuthStore } from '../../src/store/authStore';
 
 export default function DeliveryLayout() {
+  const router = useRouter();
+  const segments = useSegments();
+  const rootNavState = useRootNavigationState();
+  const navReady = Boolean(rootNavState?.key);
+  const currentGroup = segments[0] || '';
+  const insets = useSafeAreaInsets();
+
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const userRole = useAuthStore((s) => s.user?.role ?? null);
+  const isRestoringSession = useAuthStore((s) => s.isRestoringSession);
+  const logout = useAuthStore((s) => s.logout);
+
+  const handledTargetRef = useRef('');
+
+  useEffect(() => {
+    if (!navReady || currentGroup !== '(delivery)' || isRestoringSession) {
+      return;
+    }
+
+    if (!isAuthenticated) {
+      if (handledTargetRef.current !== 'login') {
+        handledTargetRef.current = 'login';
+        router.replace('/(delivery-auth)/login');
+      }
+      return;
+    }
+
+    if (userRole && userRole !== 'DELIVERY_PARTNER') {
+      if (handledTargetRef.current !== 'mismatch') {
+        handledTargetRef.current = 'mismatch';
+        logout().finally(() => {
+          Alert.alert(
+            'Access Denied',
+            'Customer accounts cannot access delivery partner screens. You have been logged out.'
+          );
+          router.replace('/(auth)/login');
+        });
+      }
+      return;
+    }
+
+    handledTargetRef.current = '';
+  }, [navReady, currentGroup, isRestoringSession, isAuthenticated, userRole]);
+
   return (
     <Tabs
       screenOptions={{
@@ -22,8 +68,8 @@ export default function DeliveryLayout() {
           backgroundColor: '#FFFFFF',
           borderTopWidth: 1,
           borderTopColor: '#E2E8F0',
-          height: Platform.OS === 'ios' ? 88 : 64,
-          paddingBottom: Platform.OS === 'ios' ? 28 : 10,
+          height: Platform.OS === 'ios' ? 60 + insets.bottom : 56 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 10),
           paddingTop: 8,
           ...SHADOWS.level1,
         },
@@ -72,13 +118,6 @@ export default function DeliveryLayout() {
       />
 
       {/* Hidden Stack Routes inside (delivery) */}
-      <Tabs.Screen
-        name="login"
-        options={{
-          href: null,
-          tabBarStyle: { display: 'none' },
-        }}
-      />
       <Tabs.Screen
         name="orders/[id]"
         options={{

@@ -8,7 +8,9 @@ import {
   TextInput,
   Modal,
   Linking,
+  Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import {
   Search,
@@ -30,6 +32,7 @@ import { SHADOWS } from '../../src/constants/shadows';
 import { Badge } from '../../src/components/Badge';
 import { formatINR } from '../../src/utils/formatters';
 import { useDeliveryStore } from '../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 const REJECT_REASONS = [
   'Vehicle Mechanical Breakdown / Flat Tyre',
@@ -41,6 +44,7 @@ const REJECT_REASONS = [
 
 export default function AssignedOrdersScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { orders, acceptOrder, rejectOrder, startDelivery } = useDeliveryStore();
 
   const [activeTab, setActiveTab] = useState('assigned'); // 'assigned' | 'in_transit' | 'delivered'
@@ -76,8 +80,9 @@ export default function AssignedOrdersScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerTop}>
           <View>
@@ -85,7 +90,7 @@ export default function AssignedOrdersScreen() {
             <Text style={styles.headerSub}>Assigned Doorstep Dispatches</Text>
           </View>
           <View style={styles.hubChip}>
-            <Text style={styles.hubChipText}>Bandra-BKC Cluster</Text>
+            <Text style={styles.hubChipText}>Active Route</Text>
           </View>
         </View>
 
@@ -327,9 +332,10 @@ export default function AssignedOrdersScreen() {
         transparent
         animationType="slide"
         onRequestClose={() => setRejectModalOrder(null)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalSheet}>
+          <View style={[styles.modalSheet, { paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}>
             <View style={styles.modalHeader}>
               <View style={styles.modalTitleRow}>
                 <AlertCircle size={20} color="#DC2626" />
@@ -345,7 +351,7 @@ export default function AssignedOrdersScreen() {
               <Text style={{ fontWeight: 'bold' }}>
                 {rejectModalOrder?.orderNumber}
               </Text>
-              . This will alert BKC Hub dispatch to reassign another rider.
+              . This will alert hub dispatch to reassign another rider.
             </Text>
 
             <View style={styles.reasonsList}>
@@ -391,7 +397,8 @@ export default function AssignedOrdersScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -402,7 +409,7 @@ const styles = StyleSheet.create({
   },
   header: {
     backgroundColor: '#FFFFFF',
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingHorizontal: SPACING.md,
     paddingBottom: SPACING.sm,
     borderBottomWidth: 1,

@@ -4,6 +4,7 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import { app } from '../src/app.js';
 import { prisma } from '../src/db/prisma.js';
+import { createTestSession } from './helpers/authTestHelper.js';
 
 describe('Phase 12: Checkout & Orders Integration Tests', () => {
   const TEST_PREFIX = `TEST_P12_ORD_${Date.now()}_`;
@@ -46,16 +47,9 @@ describe('Phase 12: Checkout & Orders Integration Tests', () => {
     });
     customerBId = custB.id;
 
-    // Logins
-    const resA = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: custA.phone, password: 'TestPass123!' });
-    customerAToken = resA.body.data?.accessToken;
-
-    const resB = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: custB.phone, password: 'TestPass123!' });
-    customerBToken = resB.body.data?.accessToken;
+    // Sessions
+    customerAToken = (await createTestSession(custA, 'customer')).accessToken;
+    customerBToken = (await createTestSession(custB, 'customer')).accessToken;
 
     // 3. Address for Customer A (Bengaluru Metro, 560001)
     const addrA = await prisma.address.create({

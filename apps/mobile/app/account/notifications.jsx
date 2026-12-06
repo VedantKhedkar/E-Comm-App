@@ -24,59 +24,7 @@ import { SPACING } from '../../src/constants/spacing';
 import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { EmptyState } from '../../src/components/EmptyState';
-
-const INITIAL_NOTIFICATIONS = [
-  {
-    id: 'notif_1',
-    category: 'ORDERS',
-    title: 'Out for Doorstep Delivery',
-    message:
-      'Order #BHR-84920 with Pure Katan Silk Banarasi Saree is out for delivery with Ramesh Verma. Keep OTP 4829 ready.',
-    time: '2 hours ago',
-    read: false,
-    route: '/orders/BHR-84920',
-  },
-  {
-    id: 'notif_2',
-    category: 'OFFERS',
-    title: 'Festive Flash Treats: Flat ₹500 Off',
-    message:
-      'Use coupon code FESTIVE500 on all authentic handlooms and watches above ₹2,999. Valid today only.',
-    time: '5 hours ago',
-    read: false,
-    route: '/(tabs)/cart',
-  },
-  {
-    id: 'notif_3',
-    category: 'ORDERS',
-    title: 'Quality Inspection Passed',
-    message:
-      'Order #BHR-84920 completed 100% genuine handloom GI-tag verification at Varanasi Central Hub.',
-    time: 'Yesterday',
-    read: true,
-    route: '/orders/BHR-84920',
-  },
-  {
-    id: 'notif_4',
-    category: 'ACCOUNT',
-    title: 'Patron Security Update',
-    message:
-      'Your registered shipping address in Bandra West, Mumbai was verified for express priority dispatch.',
-    time: '3 days ago',
-    read: true,
-    route: '/account/addresses',
-  },
-  {
-    id: 'notif_5',
-    category: 'OFFERS',
-    title: 'Welcome Privilege: Flat ₹250 Off',
-    message:
-      'Your welcome gift coupon FIRSTORDER is available in your cart on orders above ₹799.',
-    time: '5 days ago',
-    read: true,
-    route: '/(tabs)/cart',
-  },
-];
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 const TABS = [
   { id: 'ALL', label: 'All' },
@@ -86,7 +34,7 @@ const TABS = [
 
 export default function NotificationsScreen() {
   const router = useRouter();
-  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+  const [notifications, setNotifications] = useState([]);
   const [activeTab, setActiveTab] = useState('ALL');
 
   const filteredNotifs = notifications.filter((n) => {
@@ -116,8 +64,9 @@ export default function NotificationsScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -215,7 +164,8 @@ export default function NotificationsScreen() {
           ))}
         </ScrollView>
       )}
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

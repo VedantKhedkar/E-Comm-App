@@ -8,6 +8,7 @@ import {
   Image,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ArrowLeft,
   Star,
@@ -25,6 +26,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Badge } from '../../src/components/Badge';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { useReviewStore } from '../../src/store/reviewStore';
 
 const RATING_FILTERS = [
@@ -38,6 +40,7 @@ const RATING_FILTERS = [
 export default function ReviewsListScreen() {
   const router = useRouter();
   const { productId } = useLocalSearchParams();
+  const insets = useSafeAreaInsets();
   const { getReviewsByProduct, markHelpful } = useReviewStore();
 
   const reviews = getReviewsByProduct(productId);
@@ -63,8 +66,9 @@ export default function ReviewsListScreen() {
       : '4.8';
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -214,7 +218,7 @@ export default function ReviewsListScreen() {
       </ScrollView>
 
       {/* Floating Write a Review CTA */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         <Button
           title="Write a Review"
           variant="secondary"
@@ -228,7 +232,8 @@ export default function ReviewsListScreen() {
           leftIcon={<PenLine size={18} color={COLORS.onSecondary} />}
         />
       </View>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

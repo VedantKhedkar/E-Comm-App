@@ -1,8 +1,7 @@
 import { create } from 'zustand';
-import { MOCK_REVIEWS } from '../data/reviews';
 
 export const useReviewStore = create((set, get) => ({
-  reviews: MOCK_REVIEWS,
+  reviews: [],
 
   getReviewsByProduct: (productId) => {
     return get().reviews.filter((r) => !productId || r.productId === productId);
@@ -12,8 +11,8 @@ export const useReviewStore = create((set, get) => ({
     const newReview = {
       id: `rev_${Date.now()}`,
       productId,
-      author: author || 'Rahul Sharma',
-      authorCity: 'Mumbai',
+      author: author || 'Customer',
+      authorCity: '',
       avatar: avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80',
       rating,
       title,

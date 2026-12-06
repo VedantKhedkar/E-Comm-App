@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { Heart, Truck, ShoppingBag, ShieldCheck } from 'lucide-react-native';
+import { Heart, Truck, ShoppingBag, ShieldCheck, ImageOff } from 'lucide-react-native';
 import { COLORS } from '../constants/colors';
 import { RADIUS } from '../constants/radius';
 import { TYPOGRAPHY } from '../constants/typography';
@@ -47,7 +47,8 @@ export function ProductCard({
   const actualReviews = reviewsCount || reviewCount || 120;
   const isAvailable = stock > 0 && inStock;
   const discountText = formatDiscount(price, mrp);
-  const imageUrl = images[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80';
+  const [imgFailed, setImgFailed] = useState(false);
+  const imageUrl = images[0] || '';
 
   if (layout === 'list') {
     return (
@@ -57,8 +58,17 @@ export function ProductCard({
         style={[styles.listCard, style]}
         accessibilityRole="button"
       >
-        <View style={styles.listImageWrap}>
-          <Image source={{ uri: imageUrl }} style={styles.listImage} resizeMode="contain" />
+        <View style={[styles.listImageWrap, { backgroundColor: '#F1F5F9', justifyContent: 'center', alignItems: 'center' }]}>
+          {imageUrl && !imgFailed ? (
+            <Image
+              source={{ uri: imageUrl }}
+              style={styles.listImage}
+              resizeMode="contain"
+              onError={() => setImgFailed(true)}
+            />
+          ) : (
+            <ImageOff size={24} color="#94A3B8" />
+          )}
           {discountText ? (
             <View style={styles.badgeTopLeft}>
               <Badge label={discountText} variant="success" size="sm" />
@@ -136,8 +146,17 @@ export function ProductCard({
       accessibilityLabel={`${title}, Price: ${price}`}
     >
       {/* Product Image Tray */}
-      <View style={styles.imageTray}>
-        <Image source={{ uri: imageUrl }} style={styles.image} resizeMode="contain" />
+      <View style={[styles.imageTray, { backgroundColor: '#F1F5F9', justifyContent: 'center', alignItems: 'center' }]}>
+        {imageUrl && !imgFailed ? (
+          <Image
+            source={{ uri: imageUrl }}
+            style={styles.image}
+            resizeMode="contain"
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <ImageOff size={28} color="#94A3B8" />
+        )}
 
         {/* Top-Left Discount Badge */}
         {discountText ? (

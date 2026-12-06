@@ -3,52 +3,34 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { ArrowLeft, User, Phone, Mail, Lock, Eye, EyeOff, Check, ArrowRight } from 'lucide-react-native';
-import { COLORS } from '../../src/constants/colors';
-import { TYPOGRAPHY } from '../../src/constants/typography';
+import { ArrowLeft, User, Phone, Mail, Check, ArrowRight } from 'lucide-react-native';
 import { SPACING } from '../../src/constants/spacing';
+import { TYPOGRAPHY } from '../../src/constants/typography';
 import { RADIUS } from '../../src/constants/radius';
 import { Input } from '../../src/components/Input';
 import { Button } from '../../src/components/Button';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { useAuthStore } from '../../src/store/authStore';
+import { authService } from '../../src/lib/api/services/authService';
 
 export default function RegisterScreen() {
   const router = useRouter();
-  const { register, setPendingEmail } = useAuthStore();
+  const { register, setPendingPhone } = useAuthStore();
 
   const [fullName, setFullName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [referralCode, setReferralCode] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [whatsAppOptIn, setWhatsAppOptIn] = useState(true);
+  const [acceptedTerms, setAcceptedTerms] = useState(true);
 
   const [errors, setErrors] = useState({});
   const [generalError, setGeneralError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-
-  const calculatePasswordStrength = (pwd) => {
-    if (!pwd) return { label: '', color: '#E5E7EB', score: 0 };
-    let score = 0;
-    if (pwd.length >= 6) score++;
-    if (pwd.length >= 8) score++;
-    if (/[0-9]/.test(pwd)) score++;
-    if (/[A-Z]/.test(pwd) || /[^A-Za-z0-9]/.test(pwd)) score++;
-
-    if (score <= 1) return { label: 'Weak', color: '#EF4444', score: 1 };
-    if (score <= 3) return { label: 'Fair', color: '#F59E0B', score: 2 };
-    return { label: 'Strong', color: '#10B981', score: 3 };
-  };
-
-  const strength = calculatePasswordStrength(password);
 
   const validate = () => {
     const errs = {};
@@ -56,14 +38,14 @@ export default function RegisterScreen() {
       errs.fullName = 'Please enter your full name';
     }
     const cleanPhone = phoneNumber.replace(/\D/g, '');
-    if (!cleanPhone || cleanPhone.length !== 10) {
-      errs.phoneNumber = 'Enter a valid 10-digit mobile number';
+    if (!cleanPhone || cleanPhone.length !== 10 || !['6', '7', '8', '9'].includes(cleanPhone[0])) {
+      errs.phoneNumber = 'Enter a valid 10-digit Indian mobile number';
     }
-    if (!email.trim() || !email.includes('@') || !email.includes('.')) {
+    if (email.trim() && (!email.includes('@') || !email.includes('.'))) {
       errs.email = 'Please enter a valid email address';
     }
-    if (!password || password.length < 8) {
-      errs.password = 'Password must be at least 8 characters with upper, lower, & numbers';
+    if (!acceptedTerms) {
+      errs.terms = 'Please accept the Terms of Use and Privacy Policy to register';
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -74,15 +56,18 @@ export default function RegisterScreen() {
     setIsLoading(true);
     setGeneralError('');
 
+    const cleanDigits = phoneNumber.replace(/\D/g, '');
+    const formattedPhone = `+91${cleanDigits}`;
+
     try {
       await register({
         name: fullName.trim(),
-        phone: `+91 ${phoneNumber.trim()}`,
-        email: email.trim(),
-        password,
+        phone: formattedPhone,
+        email: email.trim() || undefined,
       });
-      setPendingEmail(email.trim());
-      router.push('/(auth)/email-verification');
+      await authService.requestPhoneOtp({ phone: formattedPhone, purpose: 'LOGIN' });
+      setPendingPhone(formattedPhone);
+      router.push('/(auth)/otp');
     } catch (err) {
       if (err.fieldErrors) {
         setErrors((prev) => ({
@@ -90,7 +75,6 @@ export default function RegisterScreen() {
           fullName: err.fieldErrors.name || err.fieldErrors.fullName || prev.fullName,
           phoneNumber: err.fieldErrors.phone || prev.phoneNumber,
           email: err.fieldErrors.email || prev.email,
-          password: err.fieldErrors.password || prev.password,
         }));
       }
       if (err.status === 409) {
@@ -114,14 +98,15 @@ export default function RegisterScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.keyboardContainer}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <KeyboardAvoidingView
+        style={styles.keyboardContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
       >
         <View style={styles.topSection}>
           <TouchableOpacity
@@ -135,7 +120,7 @@ export default function RegisterScreen() {
 
           <Text style={styles.heading}>Create Account</Text>
           <Text style={styles.subheading}>
-            Join over 2,00,000+ patrons enjoying direct artisan and manufacturer prices.
+            Enter your details below. We will verify your mobile number with a 6-digit OTP.
           </Text>
 
           {generalError ? (
@@ -158,7 +143,7 @@ export default function RegisterScreen() {
             />
 
             <Input
-              label="Mobile Number"
+              label="Mobile Number (+91)"
               placeholder="10-digit mobile number"
               keyboardType="phone-pad"
               maxLength={10}
@@ -172,7 +157,7 @@ export default function RegisterScreen() {
             />
 
             <Input
-              label="Email Address"
+              label="Email Address (Optional)"
               placeholder="e.g. aarav.sharma@example.com"
               keyboardType="email-address"
               autoCapitalize="none"
@@ -185,82 +170,27 @@ export default function RegisterScreen() {
               leftIcon={<Mail size={18} color="#6B7280" />}
             />
 
-            <View>
-              <Input
-                label="Password"
-                placeholder="At least 6 characters"
-                secureTextEntry={!showPassword}
-                value={password}
-                onChangeText={(text) => {
-                  setPassword(text);
-                  if (errors.password) setErrors((prev) => ({ ...prev, password: '' }));
-                }}
-                error={errors.password}
-                leftIcon={<Lock size={18} color="#6B7280" />}
-                rightIcon={
-                  <TouchableOpacity onPress={() => setShowPassword(!showPassword)} hitSlop={8}>
-                    {showPassword ? (
-                      <EyeOff size={18} color="#6B7280" />
-                    ) : (
-                      <Eye size={18} color="#6B7280" />
-                    )}
-                  </TouchableOpacity>
-                }
-              />
-
-              {password ? (
-                <View style={styles.strengthRow}>
-                  <View style={styles.strengthBars}>
-                    <View
-                      style={[
-                        styles.bar,
-                        { backgroundColor: strength.score >= 1 ? strength.color : '#E5E7EB' },
-                      ]}
-                    />
-                    <View
-                      style={[
-                        styles.bar,
-                        { backgroundColor: strength.score >= 2 ? strength.color : '#E5E7EB' },
-                      ]}
-                    />
-                    <View
-                      style={[
-                        styles.bar,
-                        { backgroundColor: strength.score >= 3 ? strength.color : '#E5E7EB' },
-                      ]}
-                    />
-                  </View>
-                  <Text style={[styles.strengthLabel, { color: strength.color }]}>
-                    {strength.label}
-                  </Text>
-                </View>
-              ) : null}
-            </View>
-
-            <Input
-              label="Referral Code (Optional)"
-              placeholder="e.g. BHARAT2025"
-              autoCapitalize="characters"
-              value={referralCode}
-              onChangeText={setReferralCode}
-            />
-
-            {/* WhatsApp updates consent */}
             <TouchableOpacity
               style={styles.checkboxRow}
-              onPress={() => setWhatsAppOptIn(!whatsAppOptIn)}
+              onPress={() => {
+                setAcceptedTerms(!acceptedTerms);
+                if (errors.terms) setErrors((prev) => ({ ...prev, terms: '' }));
+              }}
               activeOpacity={0.8}
             >
-              <View style={[styles.checkbox, whatsAppOptIn && styles.checkboxActive]}>
-                {whatsAppOptIn && <Check size={14} color="#FFFFFF" strokeWidth={3} />}
+              <View style={[styles.checkbox, acceptedTerms && styles.checkboxActive]}>
+                {acceptedTerms && <Check size={14} color="#FFFFFF" strokeWidth={3} />}
               </View>
               <Text style={styles.checkboxLabel}>
-                Receive order dispatch alerts and exclusive festive coupons on WhatsApp
+                I agree to BharatEcommerce's{' '}
+                <Text style={styles.linkText}>Terms of Use</Text> and{' '}
+                <Text style={styles.linkText}>Privacy Policy</Text>.
               </Text>
             </TouchableOpacity>
+            {errors.terms ? <Text style={styles.inlineError}>{errors.terms}</Text> : null}
 
             <Button
-              title="Create Account"
+              title="Send OTP & Register"
               variant="primary"
               size="lg"
               fullWidth
@@ -282,7 +212,8 @@ export default function RegisterScreen() {
           </TouchableOpacity>
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </ScreenContainer>
   );
 }
 
@@ -323,36 +254,13 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.sm,
   },
   form: {
-    gap: SPACING.sm,
-  },
-  strengthRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-    marginTop: 4,
-    marginBottom: SPACING.xs,
-  },
-  strengthBars: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: 4,
-  },
-  bar: {
-    flex: 1,
-    height: 4,
-    borderRadius: 2,
-  },
-  strengthLabel: {
-    fontFamily: TYPOGRAPHY.fontFamily.semiBold,
-    fontSize: 11,
-    width: 50,
-    textAlign: 'right',
+    gap: SPACING.md,
   },
   checkboxRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: SPACING.sm,
-    marginVertical: SPACING.xs,
+    marginTop: SPACING.xs,
   },
   checkbox: {
     width: 20,
@@ -365,8 +273,8 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   checkboxActive: {
-    backgroundColor: '#059669',
-    borderColor: '#059669',
+    backgroundColor: '#1E40AF',
+    borderColor: '#1E40AF',
   },
   checkboxLabel: {
     flex: 1,
@@ -374,6 +282,15 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#4B5563',
     lineHeight: 18,
+  },
+  linkText: {
+    fontFamily: TYPOGRAPHY.fontFamily.semiBold,
+    color: '#1E40AF',
+  },
+  inlineError: {
+    fontFamily: TYPOGRAPHY.fontFamily.medium,
+    fontSize: 13,
+    color: '#DC2626',
   },
   bottomSection: {
     marginTop: SPACING.xl,
@@ -402,7 +319,7 @@ const styles = StyleSheet.create({
     borderColor: '#FCA5A5',
     borderRadius: RADIUS.md,
     padding: SPACING.md,
-    marginVertical: SPACING.sm,
+    marginVertical: SPACING.xs,
   },
   errorBannerText: {
     color: '#B91C1C',

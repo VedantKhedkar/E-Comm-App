@@ -3,12 +3,13 @@ import {
   View,
   Text,
   StyleSheet,
-  StatusBar,
   TouchableOpacity,
   ScrollView,
   Dimensions,
   Modal,
+  Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ArrowLeft,
@@ -31,6 +32,7 @@ import { RADIUS } from '../src/constants/radius';
 import { ProductCard } from '../src/components/ProductCard';
 import { Skeleton } from '../src/components/Skeleton';
 import { EmptyState } from '../src/components/EmptyState';
+import { ScreenContainer } from '../src/components/ScreenContainer';
 import { productService } from '../src/services/productService';
 import { useCartStore } from '../src/store/cartStore';
 import { useWishlistStore } from '../src/store/wishlistStore';
@@ -62,6 +64,7 @@ const RATING_OPTIONS = [
 export default function ProductListingScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
+  const insets = useSafeAreaInsets();
   const categorySlug = params.categorySlug;
   const subCategorySlug = params.subCategorySlug;
   const categoryName = params.categoryName || params.title;
@@ -195,10 +198,9 @@ export default function ProductListingScreen() {
     : categoryName || 'All Products';
 
   return (
-    <View style={styles.screen}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
-
-      {/* 1. Header Bar */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* 1. Header Bar */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <TouchableOpacity
@@ -422,13 +424,17 @@ export default function ProductListingScreen() {
         transparent
         animationType="fade"
         onRequestClose={() => setIsSortOpen(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <TouchableOpacity
           style={styles.modalOverlay}
           activeOpacity={1}
           onPress={() => setIsSortOpen(false)}
         >
-          <View style={styles.sortSheetContainer} onStartShouldSetResponder={() => true}>
+          <View
+            style={[styles.sortSheetContainer, { paddingBottom: Math.max(insets.bottom, 16) }]}
+            onStartShouldSetResponder={() => true}
+          >
             <View style={styles.sheetHeader}>
               <Text style={styles.sheetTitle}>Sort Products By</Text>
               <TouchableOpacity onPress={() => setIsSortOpen(false)} hitSlop={10}>
@@ -472,9 +478,10 @@ export default function ProductListingScreen() {
         transparent
         animationType="slide"
         onRequestClose={() => setIsFilterOpen(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <View style={styles.filterModalOverlay}>
-          <View style={styles.filterSheetContainer}>
+          <View style={[styles.filterSheetContainer, { paddingBottom: Math.max(insets.bottom, 16) }]}>
             {/* Filter Header */}
             <View style={styles.filterSheetHeader}>
               <View>
@@ -732,7 +739,8 @@ export default function ProductListingScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

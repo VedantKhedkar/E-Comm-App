@@ -1,14 +1,51 @@
-import React from 'react';
-import { View, Text, StyleSheet, Platform } from 'react-native';
-import { Tabs } from 'expo-router';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, Platform, Alert } from 'react-native';
+import { Tabs, useRouter, useSegments, useRootNavigationState } from 'expo-router';
 import { Home, LayoutGrid, Heart, ShoppingBag, User } from 'lucide-react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS } from '../../src/constants/colors';
 import { TYPOGRAPHY } from '../../src/constants/typography';
 import { RADIUS } from '../../src/constants/radius';
 import { useCartStore } from '../../src/store/cartStore';
+import { useAuthStore } from '../../src/store/authStore';
 
 export default function TabLayout() {
+  const router = useRouter();
+  const segments = useSegments();
+  const rootNavState = useRootNavigationState();
+  const navReady = Boolean(rootNavState?.key);
+  const currentGroup = segments[0] || '';
+  const insets = useSafeAreaInsets();
+
   const totalCartCount = useCartStore((state) => state.getTotalCount());
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const userRole = useAuthStore((s) => s.user?.role ?? null);
+  const isRestoringSession = useAuthStore((s) => s.isRestoringSession);
+  const logout = useAuthStore((s) => s.logout);
+  const mismatchHandledRef = useRef(false);
+
+  useEffect(() => {
+    if (!navReady || currentGroup !== '(tabs)' || isRestoringSession) {
+      return;
+    }
+
+    const isRoleMismatch = Boolean(
+      isAuthenticated && userRole && userRole !== 'CUSTOMER'
+    );
+
+    if (isRoleMismatch && !mismatchHandledRef.current) {
+      mismatchHandledRef.current = true;
+      logout().finally(() => {
+        Alert.alert(
+          'Access Denied',
+          'This session is not authorized for customer screens. You have been logged out.'
+        );
+        router.replace('/(auth)/login');
+      });
+    } else if (!isRoleMismatch) {
+      mismatchHandledRef.current = false;
+    }
+  }, [navReady, currentGroup, isRestoringSession, isAuthenticated, userRole]);
 
   return (
     <Tabs
@@ -16,7 +53,7 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: COLORS.primaryContainer,
         tabBarInactiveTintColor: COLORS.textMuted,
-        tabBarStyle: styles.tabBar,
+        tabBarStyle: [styles.tabBar, { paddingBottom: Math.max(insets.bottom, 10), height: Platform.OS === 'ios' ? 60 + insets.bottom : 56 + insets.bottom }],
         tabBarLabelStyle: styles.tabBarLabel,
         tabBarItemStyle: styles.tabBarItem,
       }}
@@ -101,8 +138,6 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    height: Platform.OS === 'ios' ? 84 : 64,
-    paddingBottom: Platform.OS === 'ios' ? 24 : 10,
     paddingTop: 8,
     backgroundColor: COLORS.surfaceCard,
     borderTopWidth: 1,

@@ -1,16 +1,15 @@
 import React from 'react';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { COLORS } from '../src/constants/colors';
-
-const queryClient = new QueryClient();
+import { queryClient } from '../src/lib/queryClient';
 
 export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
-      <SafeAreaProvider>
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
         <StatusBar style="dark" backgroundColor={COLORS.surfaceCard} />
         <Stack
           screenOptions={{
@@ -22,6 +21,7 @@ export default function RootLayout() {
           <Stack.Screen name="(auth)" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="(delivery)" options={{ headerShown: false }} />
+          <Stack.Screen name="(delivery-auth)" options={{ headerShown: false }} />
           <Stack.Screen name="search" options={{ headerShown: false }} />
           <Stack.Screen name="plp" options={{ headerShown: false }} />
           <Stack.Screen name="product-details" options={{ headerShown: false }} />

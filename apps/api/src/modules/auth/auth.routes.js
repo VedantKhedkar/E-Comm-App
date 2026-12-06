@@ -8,24 +8,20 @@ export const authRouter = Router();
 // Apply stricter auth rate limiter across all auth routes
 authRouter.use(authRateLimiter);
 
-/* Customer Endpoints */
+/* Customer Endpoints (Phone OTP only, no passwords) */
 authRouter.post('/register', AuthController.register);
 authRouter.post('/phone-otp/request', AuthController.requestPhoneOtp);
 authRouter.post('/phone-otp/verify', AuthController.verifyPhoneOtp);
-authRouter.post('/login', AuthController.loginCustomer);
 
 authRouter.post('/email-verification/request', AuthController.requestEmailVerification);
 authRouter.post('/email-verification/confirm', AuthController.confirmEmailVerification);
 
-authRouter.post('/password/forgot', AuthController.forgotPassword);
-authRouter.post('/password/reset', AuthController.resetPassword);
-authRouter.post('/password/change', authenticate, AuthController.changePassword);
-
-/* Admin & Staff Endpoints */
+/* Admin & Staff Endpoints (Web Admin only, email/phone + password) */
 authRouter.post('/admin/login', AuthController.loginAdmin);
 
-/* Delivery Partner Endpoints */
-authRouter.post('/partner/login', AuthController.loginPartner);
+/* Delivery Partner Endpoints (Phone OTP only, admin-created) */
+authRouter.post('/partner/otp/request', AuthController.requestPartnerOtp);
+authRouter.post('/partner/otp/verify', AuthController.verifyPartnerOtp);
 
 /* Common Session Endpoints */
 authRouter.post('/refresh', AuthController.refreshToken);

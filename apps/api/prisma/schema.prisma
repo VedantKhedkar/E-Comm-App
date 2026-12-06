@@ -276,6 +276,7 @@ model RefreshToken {
   userId       String
   hashedToken  String    @unique
   familyId     String
+  clientType   String    @default("customer")
   deviceInfo   String?
   expiresAt    DateTime
   revokedAt    DateTime?
@@ -912,8 +913,6 @@ model DeliveryPartner {
   type              String               @default("In-House Rider")
   phone             String
   email             String?
-  pinHash           String?
-  failedPinAttempts Int                  @default(0)
   lockedUntil       DateTime?
   vehicleType       String?              @default("2-Wheeler")
   vehicleNumber     String?

@@ -9,7 +9,9 @@ import {
   Linking,
   Modal,
   Clipboard,
+  Platform,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import {
   ArrowLeft,
@@ -39,6 +41,7 @@ import { SHADOWS } from '../../src/constants/shadows';
 import { Badge } from '../../src/components/Badge';
 import { Button } from '../../src/components/Button';
 import { Divider } from '../../src/components/Divider';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { formatINR } from '../../src/utils/formatters';
 import { useOrderStore } from '../../src/store/orderStore';
 
@@ -54,6 +57,7 @@ const CANCELLATION_REASONS = [
 export default function OrderDetailsScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
+  const insets = useSafeAreaInsets();
   const { getOrderById, fetchOrderById, cancelOrder, currentOrder } = useOrderStore();
   const order = getOrderById(id) || (currentOrder?.id === id || currentOrder?.orderNumber === id ? currentOrder : null);
 
@@ -73,19 +77,21 @@ export default function OrderDetailsScreen() {
 
   if (!order) {
     return (
-      <View style={styles.notFoundScreen}>
-        <Package size={48} color={COLORS.textSecondary} />
-        <Text style={styles.notFoundTitle}>Order Not Found</Text>
-        <Text style={styles.notFoundSub}>
-          We couldn't locate order reference #{id}
-        </Text>
-        <Button
-          title="Back to Orders"
-          variant="primary"
-          size="md"
-          onPress={() => router.replace('/orders')}
-        />
-      </View>
+      <ScreenContainer backgroundColor={COLORS.background} statusBarStyle="dark" edges={['top', 'bottom']}>
+        <View style={styles.notFoundScreen}>
+          <Package size={48} color={COLORS.textSecondary} />
+          <Text style={styles.notFoundTitle}>Order Not Found</Text>
+          <Text style={styles.notFoundSub}>
+            We couldn't locate order reference #{id}
+          </Text>
+          <Button
+            title="Back to Orders"
+            variant="primary"
+            size="md"
+            onPress={() => router.replace('/orders')}
+          />
+        </View>
+      </ScreenContainer>
     );
   }
 
@@ -117,7 +123,8 @@ export default function OrderDetailsScreen() {
   };
 
   return (
-    <View style={styles.screen}>
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
@@ -500,9 +507,10 @@ export default function OrderDetailsScreen() {
         animationType="slide"
         transparent={true}
         onRequestClose={() => setCancelModalVisible(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { paddingBottom: Math.max(insets.bottom, SPACING.lg) }]}>
             <View style={styles.modalHeader}>
               <View style={styles.modalTitleRow}>
                 <AlertTriangle size={20} color={COLORS.error} />
@@ -574,7 +582,8 @@ export default function OrderDetailsScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

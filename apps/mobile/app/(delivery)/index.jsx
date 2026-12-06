@@ -34,6 +34,7 @@ import { Badge } from '../../src/components/Badge';
 import { formatINR } from '../../src/utils/formatters';
 import { useAuthStore } from '../../src/store/authStore';
 import { useDeliveryStore } from '../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function PartnerDashboardScreen() {
   const router = useRouter();
@@ -62,8 +63,9 @@ export default function PartnerDashboardScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Top Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top']}>
+      <View style={styles.container}>
+        {/* Top Header */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <View style={styles.headerIconBox}>
@@ -138,7 +140,7 @@ export default function PartnerDashboardScreen() {
                 )}
               </View>
               <Text style={styles.hubLocationText}>
-                Hub: {user?.hub || 'Bandra-BKC Cluster (MH-01)'}
+                Hub: {user?.hub || 'Assigned Delivery Hub'}
               </Text>
             </View>
 
@@ -152,12 +154,12 @@ export default function PartnerDashboardScreen() {
 
           <View style={styles.driverInfoBar}>
             <View style={styles.driverNameRow}>
-              <Text style={styles.driverName}>{user?.name || 'Ramesh Verma'}</Text>
-              <View style={styles.driverIdTag}>
-                <Text style={styles.driverIdText}>
-                  #{user?.id || 'BLX-DRV-4082'}
-                </Text>
-              </View>
+              <Text style={styles.driverName}>{user?.name || 'Delivery Partner'}</Text>
+              {user?.id ? (
+                <View style={styles.driverIdTag}>
+                  <Text style={styles.driverIdText}>#{user.id}</Text>
+                </View>
+              ) : null}
             </View>
             <View style={styles.verifiedRow}>
               <ShieldCheck size={14} color="#00563A" />
@@ -349,7 +351,8 @@ export default function PartnerDashboardScreen() {
           </TouchableOpacity>
         ))}
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -363,7 +366,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

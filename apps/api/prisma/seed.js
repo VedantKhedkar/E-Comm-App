@@ -26,8 +26,12 @@ if (config.NODE_ENV === 'production' && !config.ALLOW_SEED) {
   process.exit(1);
 }
 
+if (!config.DEFAULT_DEV_PASSWORD) {
+  console.error('FATAL: DEFAULT_DEV_PASSWORD must be set in apps/api/.env to seed staff accounts.');
+  process.exit(1);
+}
+
 const PASSWORD_HASH = bcrypt.hashSync(config.DEFAULT_DEV_PASSWORD, 10);
-const DEV_PIN_HASH = bcrypt.hashSync('4829', 10); // Standard dev PIN matching mobile delivery UI (4829)
 
 async function seedTaxSlabs() {
   console.log('Seeding Tax Slabs (Post Sept 2025 Indian GST reform)...');
@@ -577,7 +581,7 @@ async function seedDeliveryPartners() {
         email: r.email,
         name: r.name,
         role: 'DELIVERY_PARTNER',
-        passwordHash: PASSWORD_HASH,
+        passwordHash: null,
         isActive: true,
       },
       create: {
@@ -585,7 +589,7 @@ async function seedDeliveryPartners() {
         email: r.email,
         name: r.name,
         role: 'DELIVERY_PARTNER',
-        passwordHash: PASSWORD_HASH,
+        passwordHash: null,
         isActive: true,
       },
     });
@@ -597,7 +601,6 @@ async function seedDeliveryPartners() {
         name: r.name,
         phone: r.phone,
         email: r.email,
-        pinHash: DEV_PIN_HASH,
         vehicleNumber: r.vehicleNumber,
         rating: r.rating,
         currentHub: r.currentHub,
@@ -608,7 +611,6 @@ async function seedDeliveryPartners() {
         name: r.name,
         phone: r.phone,
         email: r.email,
-        pinHash: DEV_PIN_HASH,
         vehicleNumber: r.vehicleNumber,
         rating: r.rating,
         currentHub: r.currentHub,
@@ -931,10 +933,11 @@ async function seedCoupons() {
     const firstOrderOnly = c.code === 'FIRSTORDER' || c.applicableFor === 'First Time Users';
     const terms = `Terms & Conditions: ${c.description}. Valid once per user account. Maximum discount cap and minimum order value apply as stated. Non-transferable and cannot be clubbed with other promotional voucher codes.`;
 
-    // Ensure active coupons have validTo extended through 2027 to remain active in 2026 runtime
+    const nowMs = Date.now();
+    const validFromDate = new Date(nowMs - 30 * 24 * 60 * 60 * 1000);
     const validToDate = c.status === 'Active'
-      ? new Date('2027-12-31T23:59:59Z')
-      : new Date(c.validUntil || '2024-12-31');
+      ? new Date(nowMs + 365 * 24 * 60 * 60 * 1000)
+      : new Date(nowMs - 10 * 24 * 60 * 60 * 1000);
 
     const coupon = await prisma.coupon.upsert({
       where: { code: c.code },
@@ -945,7 +948,7 @@ async function seedCoupons() {
         discountValue,
         minOrderPaise: rupeesToPaise(c.minOrderValue || 0),
         maxDiscountPaise: c.maxDiscount ? rupeesToPaise(c.maxDiscount) : null,
-        validFrom: new Date(c.validFrom || '2025-01-01'),
+        validFrom: validFromDate,
         validTo: validToDate,
         usageLimit: c.usageLimit || 10000,
         perUserLimit: 1,
@@ -962,7 +965,7 @@ async function seedCoupons() {
         discountValue,
         minOrderPaise: rupeesToPaise(c.minOrderValue || 0),
         maxDiscountPaise: c.maxDiscount ? rupeesToPaise(c.maxDiscount) : null,
-        validFrom: new Date(c.validFrom || '2025-01-01'),
+        validFrom: validFromDate,
         validTo: validToDate,
         usageLimit: c.usageLimit || 10000,
         perUserLimit: 1,
@@ -1019,7 +1022,7 @@ async function seedCustomers() {
       name: 'Rahul Sharma (Dev Customer)',
       role: 'CUSTOMER',
       membershipTier: 'Bharat Elite Club',
-      passwordHash: PASSWORD_HASH,
+      passwordHash: null,
       isActive: true,
     },
   });
@@ -1048,7 +1051,7 @@ async function seedCustomers() {
         name: c.name,
         role: 'CUSTOMER',
         membershipTier: c.tier || 'Standard',
-        passwordHash: PASSWORD_HASH,
+        passwordHash: null,
         isActive: true,
       },
     });
@@ -1089,7 +1092,7 @@ async function seedCustomers() {
       name: 'Rahul Sharma (Dev Customer)',
       role: 'CUSTOMER',
       membershipTier: 'Bharat Elite Club',
-      passwordHash: PASSWORD_HASH,
+      passwordHash: null,
       isActive: true,
     },
   });
@@ -1128,7 +1131,7 @@ async function seedOrders() {
           email: o.customerEmail || `customer_${Date.now()}@example.in`,
           phone: o.customerPhone || `+91 98${Math.floor(10000000 + Math.random() * 90000000)}`,
           role: 'CUSTOMER',
-          passwordHash: PASSWORD_HASH,
+          passwordHash: null,
           isActive: true,
         },
       });

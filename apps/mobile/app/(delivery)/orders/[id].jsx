@@ -31,6 +31,7 @@ import { SHADOWS } from '../../../src/constants/shadows';
 import { Badge } from '../../../src/components/Badge';
 import { formatINR } from '../../../src/utils/formatters';
 import { useDeliveryStore } from '../../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../../src/components/ScreenContainer';
 
 export default function DeliveryOrderDetailScreen() {
   const router = useRouter();
@@ -41,16 +42,18 @@ export default function DeliveryOrderDetailScreen() {
 
   if (!order) {
     return (
-      <View style={styles.notFoundContainer}>
-        <Package size={48} color="#94A3B8" />
-        <Text style={styles.notFoundTitle}>Dispatch Order Not Found</Text>
-        <TouchableOpacity
-          style={styles.backBtnAction}
-          onPress={() => router.back()}
-        >
-          <Text style={styles.backBtnActionText}>Back to Orders</Text>
-        </TouchableOpacity>
-      </View>
+      <ScreenContainer backgroundColor="#F8FAFC" statusBarStyle="dark" edges={['top', 'bottom']}>
+        <View style={styles.notFoundContainer}>
+          <Package size={48} color="#94A3B8" />
+          <Text style={styles.notFoundTitle}>Dispatch Order Not Found</Text>
+          <TouchableOpacity
+            style={styles.backBtnAction}
+            onPress={() => router.back()}
+          >
+            <Text style={styles.backBtnActionText}>Back to Orders</Text>
+          </TouchableOpacity>
+        </View>
+      </ScreenContainer>
     );
   }
 
@@ -86,8 +89,9 @@ export default function DeliveryOrderDetailScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -335,7 +339,8 @@ export default function DeliveryOrderDetailScreen() {
           )}
         </View>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -348,7 +353,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

@@ -133,11 +133,11 @@ export function mapProductToApi(ui) {
   const images = Array.isArray(ui.images)
     ? ui.images.map((img, idx) => ({
         url: typeof img === 'string' ? img : img.url,
-        isPrimary: idx === 0 || Boolean(img.isPrimary),
-        sortOrder: idx,
+        isThumbnail: idx === 0 || Boolean(img.isPrimary || img.isThumbnail),
+        displayOrder: idx,
       }))
     : ui.imageUrl
-    ? [{ url: ui.imageUrl, isPrimary: true, sortOrder: 0 }]
+    ? [{ url: ui.imageUrl, isThumbnail: true, displayOrder: 0 }]
     : [];
 
   return {

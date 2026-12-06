@@ -270,6 +270,35 @@ export default function ProductForm({ initialData = null, isEdit = false }) {
     setServerError('');
     setFieldErrors({});
 
+    let catId = formData.categoryId;
+    if (!catId && categories.length > 0) {
+      const match = categories.find((c) => c.name === formData.category || c.id === formData.category);
+      catId = match?.id || categories[0]?.id;
+    }
+
+    const validationErrors = {};
+    if (!formData.title || formData.title.trim().length < 2) {
+      validationErrors.title = 'Product title must be at least 2 characters';
+    }
+    if (!formData.brand || !formData.brand.trim()) {
+      validationErrors.brand = 'Brand is required';
+    }
+    if (!catId) {
+      validationErrors.categoryId = 'Category is required (ensure API server is running so categories load)';
+    }
+    if (!formData.sku || formData.sku.trim().length < 2) {
+      validationErrors.sku = 'Product SKU must be at least 2 characters';
+    }
+    if (!formData.description || formData.description.trim().length < 5) {
+      validationErrors.description = 'Description must be at least 5 characters';
+    }
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      setServerError(Object.values(validationErrors)[0]);
+      setActiveTab('basic');
+      return;
+    }
+
     const mrp = Number(formData.mrp);
     const price = Number(formData.price);
     if (mrp < price) {
@@ -277,12 +306,6 @@ export default function ProductForm({ initialData = null, isEdit = false }) {
       setFieldErrors({ mrp: 'MRP must be greater than or equal to selling price' });
       setActiveTab('pricing');
       return;
-    }
-
-    let catId = formData.categoryId;
-    if (!catId && categories.length > 0) {
-      const match = categories.find((c) => c.name === formData.category || c.id === formData.category);
-      catId = match?.id || categories[0]?.id;
     }
 
     const payload = {
@@ -308,8 +331,13 @@ export default function ProductForm({ initialData = null, isEdit = false }) {
       router.push('/products');
     } catch (err) {
       setServerError(err.message || 'Failed to save product');
-      if (err.fieldErrors) {
+      if (err.fieldErrors && Object.keys(err.fieldErrors).length > 0) {
         setFieldErrors(err.fieldErrors);
+        if (err.fieldErrors.name || err.fieldErrors.title || err.fieldErrors.brand || err.fieldErrors.categoryId || err.fieldErrors.sku || err.fieldErrors.description || err.fieldErrors.hsnCode) {
+          setActiveTab('basic');
+        } else if (err.fieldErrors.mrpPaise || err.fieldErrors.pricePaise || err.fieldErrors.mrp || err.fieldErrors.stock) {
+          setActiveTab('pricing');
+        }
       }
     } finally {
       setIsSubmitting(false);

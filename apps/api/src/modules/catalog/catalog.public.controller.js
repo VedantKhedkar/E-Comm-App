@@ -1,6 +1,12 @@
 import crypto from 'crypto';
-import { CatalogPublicService } from './catalog.public.service.js';
+import { CatalogPublicService, setRequestBaseUrl } from './catalog.public.service.js';
 import { successResponse } from '../../lib/response.js';
+
+function applyRequestBaseUrl(req) {
+  if (!process.env.PUBLIC_BASE_URL && req?.get?.('host')) {
+    setRequestBaseUrl(`${req.protocol}://${req.get('host')}`);
+  }
+}
 
 function sendCachedResponse(req, res, data, statusCode = 200) {
   // Exclude volatile timestamps like serverTime from ETag hash calculation
@@ -25,6 +31,7 @@ function sendCachedResponse(req, res, data, statusCode = 200) {
 export class CatalogPublicController {
   static async getHome(req, res, next) {
     try {
+      applyRequestBaseUrl(req);
       const data = await CatalogPublicService.getHome();
       return sendCachedResponse(req, res, data);
     } catch (err) {
@@ -34,6 +41,7 @@ export class CatalogPublicController {
 
   static async getCategories(req, res, next) {
     try {
+      applyRequestBaseUrl(req);
       const data = await CatalogPublicService.getCategoriesTree();
       return sendCachedResponse(req, res, data);
     } catch (err) {
@@ -43,6 +51,7 @@ export class CatalogPublicController {
 
   static async getCategoryBySlug(req, res, next) {
     try {
+      applyRequestBaseUrl(req);
       const { slug } = req.params;
       const data = await CatalogPublicService.getCategoryBySlug(slug);
       return sendCachedResponse(req, res, data);
@@ -53,6 +62,7 @@ export class CatalogPublicController {
 
   static async getProducts(req, res, next) {
     try {
+      applyRequestBaseUrl(req);
       const data = await CatalogPublicService.getProducts(req.query);
       return sendCachedResponse(req, res, data);
     } catch (err) {
@@ -62,6 +72,7 @@ export class CatalogPublicController {
 
   static async getProductByIdOrSlug(req, res, next) {
     try {
+      applyRequestBaseUrl(req);
       const { idOrSlug } = req.params;
       const data = await CatalogPublicService.getProductByIdOrSlug(idOrSlug);
       return sendCachedResponse(req, res, data);
@@ -72,6 +83,7 @@ export class CatalogPublicController {
 
   static async getSimilarProducts(req, res, next) {
     try {
+      applyRequestBaseUrl(req);
       const { id } = req.params;
       const data = await CatalogPublicService.getSimilarProducts(id);
       return sendCachedResponse(req, res, data);

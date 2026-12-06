@@ -4,10 +4,11 @@ import { Link, Stack } from 'expo-router';
 import { COLORS } from '../src/constants/colors';
 import { TYPOGRAPHY } from '../src/constants/typography';
 import { SPACING } from '../src/constants/spacing';
+import { ScreenContainer } from '../src/components/ScreenContainer';
 
 export default function NotFoundScreen() {
   return (
-    <>
+    <ScreenContainer backgroundColor={COLORS.background} statusBarStyle="dark" edges={['top', 'bottom']}>
       <Stack.Screen options={{ title: 'Page Not Found' }} />
       <View style={styles.container}>
         <Text style={styles.title}>This screen doesn't exist.</Text>
@@ -15,7 +16,7 @@ export default function NotFoundScreen() {
           <Text style={styles.linkText}>Go to Home Screen</Text>
         </Link>
       </View>
-    </>
+    </ScreenContainer>
   );
 }
 

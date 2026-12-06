@@ -26,6 +26,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Divider } from '../../src/components/Divider';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { formatINR } from '../../src/utils/formatters';
 import { useOrderStore } from '../../src/store/orderStore';
 import { calculateGstBreakdown } from '../../src/constants/gst';
@@ -76,8 +77,9 @@ export default function TaxInvoiceScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -183,14 +185,14 @@ export default function TaxInvoiceScreen() {
           <View style={styles.partyBox}>
             <Text style={styles.partyHeading}>BILLED & SHIPPED TO</Text>
             <Text style={styles.partyName}>
-              {order?.shippingAddress?.name || 'Rahul Sharma'}
+              {order?.shippingAddress?.name || 'Customer'}
             </Text>
             <Text style={styles.partyAddress}>
               {order?.shippingAddress?.addressLine1}, {order?.shippingAddress?.city} -{' '}
               {order?.shippingAddress?.pincode}
             </Text>
             <Text style={styles.partyPhone}>
-              Mobile: {order?.shippingAddress?.phone || '+91 98765 43210'}
+              Mobile: {order?.shippingAddress?.phone || '—'}
             </Text>
             <Text style={styles.posText}>
               Place of Supply: Maharashtra (State Code: 27)
@@ -272,7 +274,8 @@ export default function TaxInvoiceScreen() {
           />
         </View>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

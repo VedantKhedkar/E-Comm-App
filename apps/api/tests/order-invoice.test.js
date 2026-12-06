@@ -4,6 +4,7 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import { app } from '../src/app.js';
 import { prisma } from '../src/db/prisma.js';
+import { createTestSession } from './helpers/authTestHelper.js';
 
 describe('Phase 12: Tax Invoice & GST Treatment Integration Tests', () => {
   const TEST_PREFIX = `TEST_P12_INV_${Date.now()}_`;
@@ -27,10 +28,7 @@ describe('Phase 12: Tax Invoice & GST Treatment Integration Tests', () => {
     });
     customerId = user.id;
 
-    const res = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: user.phone, password: 'TestPass123!' });
-    customerToken = res.body.data?.accessToken;
+    customerToken = (await createTestSession(user, 'customer')).accessToken;
 
     const cat = await prisma.category.create({
       data: {

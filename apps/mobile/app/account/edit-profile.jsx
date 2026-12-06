@@ -1,24 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   ScrollView,
   StyleSheet,
   TouchableOpacity,
-  Image,
   TextInput,
   Alert,
+  Modal,
+  Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ArrowLeft,
-  Camera,
   CheckCircle2,
   Mail,
   Phone,
   User,
   Calendar,
   Save,
+  X,
 } from 'lucide-react-native';
 import { COLORS } from '../../src/constants/colors';
 import { TYPOGRAPHY } from '../../src/constants/typography';
@@ -26,70 +28,187 @@ import { SPACING } from '../../src/constants/spacing';
 import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
+import { Avatar } from '../../src/components/Avatar';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { useAuthStore } from '../../src/store/authStore';
+import { profileService } from '../../src/lib/api/services/profileService';
+import { authService } from '../../src/lib/api/services/authService';
+
+function formatIsoDateInput(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
+
+function parseDobToIso(input) {
+  const trimmed = String(input || '').trim();
+  if (!trimmed) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    const d = new Date(`${trimmed}T00:00:00.000Z`);
+    return isNaN(d.getTime()) ? false : d.toISOString();
+  }
+  const dmy = trimmed.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (dmy) {
+    const d = new Date(`${dmy[3]}-${dmy[2]}-${dmy[1]}T00:00:00.000Z`);
+    return isNaN(d.getTime()) ? false : d.toISOString();
+  }
+  const parsed = new Date(trimmed);
+  return isNaN(parsed.getTime()) ? false : parsed.toISOString();
+}
 
 export default function EditProfileScreen() {
   const router = useRouter();
-  const { user, updateUser } = useAuthStore();
+  const insets = useSafeAreaInsets();
+  const { user, fetchProfile, updateProfile, setPendingEmail } = useAuthStore();
 
-  const [name, setName] = useState(user?.name || 'Rahul Sharma');
-  const [email, setEmail] = useState(user?.email || 'rahul.sharma@gmail.com');
-  const [phone, setPhone] = useState(user?.phone || '+91 98765 43210');
-  const [gender, setGender] = useState('Male');
-  const [dob, setDob] = useState('14 Aug 1992');
-  const [avatar, setAvatar] = useState(
-    user?.avatarUrl ||
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80'
-  );
+  const [name, setName] = useState(user?.name || '');
+  const [email, setEmail] = useState(user?.email || '');
+  const [phone, setPhone] = useState(user?.phone || '');
+  const [gender, setGender] = useState(user?.gender || '');
+  const [dob, setDob] = useState(formatIsoDateInput(user?.dateOfBirth));
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [generalError, setGeneralError] = useState('');
   const [saving, setSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  const handlePickAvatar = () => {
-    // Cycle between avatars
-    const options = [
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80',
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80',
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80',
-    ];
-    const nextIdx = (options.indexOf(avatar) + 1) % options.length;
-    setAvatar(options[nextIdx]);
-  };
+  // Phone change modal state
+  const [phoneModalVisible, setPhoneModalVisible] = useState(false);
+  const [newPhoneInput, setNewPhoneInput] = useState('');
+  const [phoneOtpInput, setPhoneOtpInput] = useState('');
+  const [phoneStep, setPhoneStep] = useState('enter_phone'); // 'enter_phone' | 'enter_otp'
+  const [phoneModalError, setPhoneModalError] = useState('');
+  const [phoneModalLoading, setPhoneModalLoading] = useState(false);
+
+  useEffect(() => {
+    fetchProfile().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    setName(user.name || '');
+    setEmail(user.email || '');
+    setPhone(user.phone || '');
+    setGender(user.gender || '');
+    setDob(formatIsoDateInput(user.dateOfBirth));
+  }, [user?.id, user?.name, user?.email, user?.phone, user?.gender, user?.dateOfBirth]);
+
+  const isPhoneVerified = Boolean(user?.phoneVerifiedAt || user?.phoneVerified);
+  const isEmailVerified = Boolean(user?.emailVerifiedAt || user?.emailVerified);
+  const memberSinceLabel = user?.createdAt
+    ? `Member since ${new Date(user.createdAt).toLocaleDateString('en-IN', {
+        month: 'short',
+        year: 'numeric',
+      })}`
+    : null;
 
   const handleSave = async () => {
+    const errs = {};
     if (!name.trim()) {
-      Alert.alert('Validation Error', 'Please enter your full name.');
+      errs.name = 'Full name is required';
+    }
+    const trimmedEmail = email.trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      errs.email = 'Please enter a valid email address';
+    }
+    const isoDob = parseDobToIso(dob);
+    if (dob.trim() && isoDob === false) {
+      errs.dateOfBirth = 'Use YYYY-MM-DD format (e.g. 1995-08-14)';
+    }
+
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs);
+      setGeneralError(Object.values(errs)[0]);
       return;
     }
 
+    setFieldErrors({});
+    setGeneralError('');
     setSaving(true);
     try {
-      const { profileService } = await import('../../src/lib/api/services/profileService');
-      await profileService.updateProfile({
+      await updateProfile({
         name: name.trim(),
-        email: email.trim(),
-        gender,
-        dateOfBirth: dob,
-      });
-      updateUser({
-        name: name.trim(),
-        email: email.trim(),
-        avatarUrl: avatar,
+        email: trimmedEmail || null,
+        gender: gender || null,
+        dateOfBirth: isoDob || null,
       });
       setSaving(false);
       setSavedSuccess(true);
       setTimeout(() => {
         setSavedSuccess(false);
         router.back();
-      }, 1000);
+      }, 900);
     } catch (err) {
       setSaving(false);
-      Alert.alert('Update Failed', err.message || 'Failed to update profile.');
+      setGeneralError(err.message || 'Failed to update profile.');
+      if (err.fieldErrors && typeof err.fieldErrors === 'object') {
+        setFieldErrors(err.fieldErrors);
+      }
+    }
+  };
+
+  const handleSendPhoneOtp = async () => {
+    const digits = newPhoneInput.replace(/\D/g, '');
+    if (digits.length !== 10 || !['6', '7', '8', '9'].includes(digits[0])) {
+      setPhoneModalError('Enter a valid 10-digit Indian mobile number');
+      return;
+    }
+    setPhoneModalError('');
+    setPhoneModalLoading(true);
+    try {
+      await profileService.sendPhoneChangeOtp(`+91${digits}`);
+      setPhoneStep('enter_otp');
+    } catch (err) {
+      setPhoneModalError(err.message || 'Failed to send OTP');
+    } finally {
+      setPhoneModalLoading(false);
+    }
+  };
+
+  const handleVerifyPhoneChange = async () => {
+    const digits = newPhoneInput.replace(/\D/g, '');
+    if (phoneOtpInput.trim().length !== 6) {
+      setPhoneModalError('Enter the 6-digit OTP sent to your new number');
+      return;
+    }
+    setPhoneModalError('');
+    setPhoneModalLoading(true);
+    try {
+      await updateProfile({
+        phone: `+91${digits}`,
+        phoneOtp: phoneOtpInput.trim(),
+      });
+      setPhoneModalVisible(false);
+      setPhoneStep('enter_phone');
+      setNewPhoneInput('');
+      setPhoneOtpInput('');
+      Alert.alert('Phone Updated', 'Your mobile number has been verified and updated.');
+    } catch (err) {
+      setPhoneModalError(err.message || 'Invalid or expired OTP');
+    } finally {
+      setPhoneModalLoading(false);
+    }
+  };
+
+  const handleVerifyEmail = async () => {
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setFieldErrors((prev) => ({ ...prev, email: 'Enter an email address first and save' }));
+      return;
+    }
+    try {
+      setPendingEmail(trimmed);
+      await authService.requestEmailVerification(trimmed);
+      router.push('/(auth)/email-verification');
+    } catch (err) {
+      Alert.alert('Verification Error', err.message || 'Could not send email verification code');
     }
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -100,7 +219,7 @@ export default function EditProfileScreen() {
         </TouchableOpacity>
         <View style={styles.headerTitleCol}>
           <Text style={styles.headerTitle}>Edit Profile</Text>
-          <Text style={styles.headerSub}>Personal Information & KYC</Text>
+          <Text style={styles.headerSub}>Personal Information</Text>
         </View>
       </View>
 
@@ -113,44 +232,59 @@ export default function EditProfileScreen() {
           <View style={styles.bannerBackground} />
           <View style={styles.avatarAssembly}>
             <View style={styles.avatarWrap}>
-              <Image source={{ uri: avatar }} style={styles.avatarImage} />
-              <TouchableOpacity
-                style={styles.cameraBtn}
-                onPress={handlePickAvatar}
-                activeOpacity={0.8}
-              >
-                <Camera size={16} color={COLORS.onPrimary} />
-              </TouchableOpacity>
+              <Avatar uri={user?.avatarUrl} name={name || user?.name} size="xl" />
             </View>
 
-            <View style={styles.verifiedPill}>
-              <CheckCircle2 size={12} color={COLORS.tertiaryFixed} />
-              <Text style={styles.verifiedPillText}>Bharat Patron Verified</Text>
-            </View>
-            <Text style={styles.memberSinceText}>Member since Nov 2021</Text>
+            {(isPhoneVerified || isEmailVerified) ? (
+              <View style={styles.verifiedPill}>
+                <CheckCircle2 size={12} color={COLORS.tertiaryFixed} />
+                <Text style={styles.verifiedPillText}>
+                  {isPhoneVerified && isEmailVerified ? 'Phone & Email Verified' : isPhoneVerified ? 'Phone Verified' : 'Email Verified'}
+                </Text>
+              </View>
+            ) : null}
+            {memberSinceLabel ? (
+              <Text style={styles.memberSinceText}>{memberSinceLabel}</Text>
+            ) : null}
           </View>
         </View>
+
+        {generalError ? (
+          <View style={{ marginHorizontal: SPACING.screenPadding, marginBottom: SPACING.sm, padding: SPACING.sm, backgroundColor: '#FEF2F2', borderRadius: RADIUS.md, borderWidth: 1, borderColor: '#FECACA' }}>
+            <Text style={{ color: '#DC2626', fontSize: 13 }}>{generalError}</Text>
+          </View>
+        ) : null}
 
         {/* Form Inputs */}
         <View style={styles.formCard}>
           <Text style={styles.sectionTitle}>Personal Details</Text>
 
           {/* Full Name */}
-          <Text style={styles.inputLabel}>Full Legal Name *</Text>
+          <Text style={styles.inputLabel}>Full Name *</Text>
           <View style={styles.inputWrap}>
             <TextInput
               style={styles.input}
               value={name}
-              onChangeText={setName}
-              placeholder="Full Name"
+              onChangeText={(t) => {
+                setName(t);
+                if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
+              }}
+              placeholder="Enter your full name"
             />
             <User size={18} color={COLORS.textSecondary} style={styles.inputIcon} />
           </View>
+          {fieldErrors.name ? <Text style={{ color: '#DC2626', fontSize: 12, marginTop: -8, marginBottom: 10 }}>{fieldErrors.name}</Text> : null}
 
           {/* Mobile Number */}
           <View style={styles.labelRow}>
             <Text style={styles.inputLabel}>Mobile Number *</Text>
-            <TouchableOpacity onPress={() => router.push('/(auth)/otp')}>
+            <TouchableOpacity
+              onPress={() => {
+                setPhoneStep('enter_phone');
+                setPhoneModalError('');
+                setPhoneModalVisible(true);
+              }}
+            >
               <Text style={styles.changeLink}>Change</Text>
             </TouchableOpacity>
           </View>
@@ -159,31 +293,49 @@ export default function EditProfileScreen() {
               style={[styles.input, styles.readonlyInput]}
               value={phone}
               editable={false}
+              placeholder="No phone set"
             />
-            <View style={styles.verifiedTag}>
-              <CheckCircle2 size={12} color={COLORS.tertiary} />
-              <Text style={styles.verifiedTagText}>Verified</Text>
-            </View>
+            {isPhoneVerified ? (
+              <View style={styles.verifiedTag}>
+                <CheckCircle2 size={12} color={COLORS.tertiary} />
+                <Text style={styles.verifiedTagText}>Verified</Text>
+              </View>
+            ) : (
+              <Phone size={18} color={COLORS.textSecondary} style={styles.inputIcon} />
+            )}
           </View>
 
           {/* Email Address */}
           <View style={styles.labelRow}>
-            <Text style={styles.inputLabel}>Email Address *</Text>
-            <TouchableOpacity onPress={() => router.push('/(auth)/email-verification')}>
-              <Text style={styles.changeLink}>Change</Text>
-            </TouchableOpacity>
+            <Text style={styles.inputLabel}>Email Address</Text>
+            {email.trim() && !isEmailVerified ? (
+              <TouchableOpacity onPress={handleVerifyEmail}>
+                <Text style={styles.changeLink}>Verify</Text>
+              </TouchableOpacity>
+            ) : null}
           </View>
           <View style={styles.inputWrap}>
             <TextInput
-              style={[styles.input, styles.readonlyInput]}
+              style={styles.input}
               value={email}
-              editable={false}
+              onChangeText={(t) => {
+                setEmail(t);
+                if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
+              }}
+              placeholder="Enter email address (optional)"
+              keyboardType="email-address"
+              autoCapitalize="none"
             />
-            <View style={styles.verifiedTag}>
-              <CheckCircle2 size={12} color={COLORS.tertiary} />
-              <Text style={styles.verifiedTagText}>Verified</Text>
-            </View>
+            {isEmailVerified ? (
+              <View style={styles.verifiedTag}>
+                <CheckCircle2 size={12} color={COLORS.tertiary} />
+                <Text style={styles.verifiedTagText}>Verified</Text>
+              </View>
+            ) : (
+              <Mail size={18} color={COLORS.textSecondary} style={styles.inputIcon} />
+            )}
           </View>
+          {fieldErrors.email ? <Text style={{ color: '#DC2626', fontSize: 12, marginTop: -8, marginBottom: 10 }}>{fieldErrors.email}</Text> : null}
 
           {/* Gender */}
           <Text style={styles.inputLabel}>Gender</Text>
@@ -207,16 +359,20 @@ export default function EditProfileScreen() {
           </View>
 
           {/* Date of Birth */}
-          <Text style={styles.inputLabel}>Date of Birth</Text>
+          <Text style={styles.inputLabel}>Date of Birth (YYYY-MM-DD)</Text>
           <View style={styles.inputWrap}>
             <TextInput
               style={styles.input}
               value={dob}
-              onChangeText={setDob}
-              placeholder="DD MMM YYYY"
+              onChangeText={(t) => {
+                setDob(t);
+                if (fieldErrors.dateOfBirth) setFieldErrors((p) => ({ ...p, dateOfBirth: '' }));
+              }}
+              placeholder="YYYY-MM-DD"
             />
             <Calendar size={18} color={COLORS.textSecondary} style={styles.inputIcon} />
           </View>
+          {fieldErrors.dateOfBirth ? <Text style={{ color: '#DC2626', fontSize: 12, marginTop: -8, marginBottom: 10 }}>{fieldErrors.dateOfBirth}</Text> : null}
         </View>
 
         {savedSuccess ? (
@@ -227,8 +383,67 @@ export default function EditProfileScreen() {
         ) : null}
       </ScrollView>
 
+      {/* Phone Change Modal */}
+      <Modal
+        visible={phoneModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setPhoneModalVisible(false)}
+        statusBarTranslucent={Platform.OS === 'android'}
+      >
+        <View style={{ flex: 1, backgroundColor: 'rgba(11, 28, 48, 0.55)', justifyContent: 'center', padding: SPACING.lg }}>
+          <View style={{ backgroundColor: '#FFFFFF', borderRadius: RADIUS.xl, padding: SPACING.lg, gap: SPACING.sm }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: COLORS.textPrimary }}>
+                {phoneStep === 'enter_phone' ? 'Change Mobile Number' : 'Verify New Number'}
+              </Text>
+              <TouchableOpacity onPress={() => setPhoneModalVisible(false)}>
+                <X size={20} color={COLORS.textSecondary} />
+              </TouchableOpacity>
+            </View>
+            {phoneStep === 'enter_phone' ? (
+              <>
+                <Text style={{ fontSize: 13, color: COLORS.textSecondary }}>
+                  We will send a 6-digit OTP to your new mobile number.
+                </Text>
+                <TextInput
+                  style={{ borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.md, paddingHorizontal: 12, height: 44 }}
+                  placeholder="10-digit new mobile number"
+                  keyboardType="phone-pad"
+                  maxLength={10}
+                  value={newPhoneInput}
+                  onChangeText={setNewPhoneInput}
+                />
+              </>
+            ) : (
+              <>
+                <Text style={{ fontSize: 13, color: COLORS.textSecondary }}>
+                  Enter the 6-digit OTP sent to +91 {newPhoneInput}.
+                </Text>
+                <TextInput
+                  style={{ borderWidth: 1, borderColor: COLORS.border, borderRadius: RADIUS.md, paddingHorizontal: 12, height: 44, letterSpacing: 4, textAlign: 'center' }}
+                  placeholder="6-digit OTP"
+                  keyboardType="number-pad"
+                  maxLength={6}
+                  value={phoneOtpInput}
+                  onChangeText={setPhoneOtpInput}
+                />
+              </>
+            )}
+            {phoneModalError ? <Text style={{ color: '#DC2626', fontSize: 12 }}>{phoneModalError}</Text> : null}
+            <Button
+              title={phoneStep === 'enter_phone' ? 'Send OTP' : 'Verify & Update'}
+              variant="primary"
+              size="md"
+              loading={phoneModalLoading}
+              onPress={phoneStep === 'enter_phone' ? handleSendPhoneOtp : handleVerifyPhoneChange}
+            />
+          </View>
+        </View>
+      </Modal>
+
       {/* Sticky Save Changes Button */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         <Button
           title={saving ? 'Saving...' : 'Save Changes'}
           variant="primary"
@@ -238,7 +453,8 @@ export default function EditProfileScreen() {
           leftIcon={<Save size={18} color={COLORS.onPrimary} />}
         />
       </View>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

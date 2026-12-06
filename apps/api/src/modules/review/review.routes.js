@@ -5,6 +5,7 @@ import { successResponse, errorResponse } from '../../lib/response.js';
 import {
   createReview,
   getProductReviews,
+  getReviewEligibility,
   voteReviewHelpful,
   listAdminReviews,
   moderateReview,
@@ -23,6 +24,15 @@ reviewPublicRouter.get(
 export const reviewCustomerRouter = Router();
 
 reviewCustomerRouter.use(authenticate, requireRole('CUSTOMER'));
+
+reviewCustomerRouter.get(
+  '/eligibility',
+  asyncHandler(async (req, res) => {
+    const { productId } = req.query;
+    const data = await getReviewEligibility(req.user.id, productId);
+    return successResponse(res, data, 'Review eligibility checked');
+  })
+);
 
 reviewCustomerRouter.post(
   '/',

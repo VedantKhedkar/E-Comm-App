@@ -26,6 +26,7 @@ import { SHADOWS } from '../../src/constants/shadows';
 import { Badge } from '../../src/components/Badge';
 import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { formatINR } from '../../src/utils/formatters';
 import { useOrderStore } from '../../src/store/orderStore';
 
@@ -62,8 +63,9 @@ export default function OrderHistoryScreen() {
   });
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -218,7 +220,8 @@ export default function OrderHistoryScreen() {
           })}
         </ScrollView>
       )}
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

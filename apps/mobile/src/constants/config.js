@@ -13,12 +13,12 @@ export const APP_CONFIG = {
   currencySymbol: '₹',
   locale: 'en-IN',
   
-  // Support & Contact Defaults (Realistic Indian mock data)
+  // Support & Contact Defaults
   supportPhone: '+91 1800 200 8899',
   supportEmail: 'care@bharatecommerce.in',
-  defaultPincode: '400050',
-  defaultCity: 'Mumbai',
-  defaultState: 'Maharashtra',
+  defaultPincode: '',
+  defaultCity: '',
+  defaultState: '',
   
   // App Phase & Version
   version: '1.0.0',

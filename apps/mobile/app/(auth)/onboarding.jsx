@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, StatusBar, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ShoppingBag, Truck, ShieldCheck, ArrowRight } from 'lucide-react-native';
 import { COLORS } from '../../src/constants/colors';
@@ -7,6 +7,7 @@ import { TYPOGRAPHY } from '../../src/constants/typography';
 import { SPACING } from '../../src/constants/spacing';
 import { RADIUS } from '../../src/constants/radius';
 import { Button } from '../../src/components/Button';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { useAuthStore } from '../../src/store/authStore';
 
 const { width } = Dimensions.get('window');
@@ -66,9 +67,12 @@ export default function OnboardingScreen() {
   const IconComponent = slide.icon;
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
-
+    <ScreenContainer
+      backgroundColor="#FFFFFF"
+      statusBarStyle="dark"
+      edges={['top', 'bottom']}
+      style={styles.container}
+    >
       {/* Top Header with Skip */}
       <View style={styles.header}>
         <View style={styles.storePill}>
@@ -120,7 +124,7 @@ export default function OnboardingScreen() {
           />
         </View>
       </View>
-    </View>
+    </ScreenContainer>
   );
 }
 

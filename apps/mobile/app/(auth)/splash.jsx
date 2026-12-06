@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, StatusBar, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ShoppingBag, ShieldCheck, Truck, CreditCard, ChevronRight } from 'lucide-react-native';
 import { COLORS } from '../../src/constants/colors';
@@ -8,10 +8,11 @@ import { SPACING } from '../../src/constants/spacing';
 import { RADIUS } from '../../src/constants/radius';
 import { APP_CONFIG } from '../../src/constants/config';
 import { useAuthStore } from '../../src/store/authStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function SplashScreen() {
   const router = useRouter();
-  const { isAuthenticated, isGuest, hasSeenOnboarding, restoreSession } = useAuthStore();
+  const restoreSession = useAuthStore((s) => s.restoreSession);
   const [progress, setProgress] = useState(0.2);
 
   useEffect(() => {
@@ -31,9 +32,16 @@ export default function SplashScreen() {
   }, []);
 
   const handleNavigate = () => {
-    if (!hasSeenOnboarding) {
+    const state = useAuthStore.getState();
+    if (!state.hasSeenOnboarding) {
       router.replace('/(auth)/onboarding');
-    } else if (isAuthenticated || isGuest) {
+    } else if (state.isAuthenticated) {
+      if (state.user?.role === 'DELIVERY_PARTNER') {
+        router.replace('/(delivery)');
+      } else {
+        router.replace('/(tabs)');
+      }
+    } else if (state.isGuest) {
       router.replace('/(tabs)');
     } else {
       router.replace('/(auth)/login');
@@ -41,12 +49,12 @@ export default function SplashScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#00288E" />
-
-      {/* Flag placeholder comment: Store branding placeholder */}
-      {/* PLACEHOLDER: APP_CONFIG.appName ("BharatEcommerce") is a working placeholder */}
-
+    <ScreenContainer
+      backgroundColor="#00288E"
+      statusBarStyle="light"
+      edges={['top', 'bottom']}
+      style={styles.container}
+    >
       <View style={styles.centerSection}>
         <View style={styles.emblemOuter}>
           <View style={styles.emblemInner}>
@@ -87,7 +95,7 @@ export default function SplashScreen() {
 
         <Text style={styles.footerNote}>Single Store • Zero Seller Intermediaries</Text>
       </View>
-    </View>
+    </ScreenContainer>
   );
 }
 

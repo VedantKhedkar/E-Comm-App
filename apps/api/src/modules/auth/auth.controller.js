@@ -3,16 +3,22 @@ import { successResponse, errorResponse } from '../../lib/response.js';
 import { asyncHandler } from '../../lib/asyncHandler.js';
 import { config } from '../../config/index.js';
 
-function setAuthCookies(res, refreshToken, req) {
-  const isWebClient =
-    req.body?.clientType === 'web' ||
-    req.body?.clientType === 'admin' ||
-    req.headers['x-client-type'] === 'web' ||
-    req.headers['x-client-type'] === 'admin' ||
-    Boolean(req.originalUrl?.includes('/admin')) ||
-    Boolean(req.cookies?.refreshToken);
+function resolveClientType(req, fallback = 'customer') {
+  const raw =
+    req.body?.clientType ||
+    req.headers['x-client-type'] ||
+    (req.originalUrl?.includes('/admin') || (req.cookies?.refreshToken && !req.body?.refreshToken)
+      ? 'admin'
+      : fallback);
 
-  if (isWebClient && refreshToken) {
+  if (raw === 'web' || raw === 'admin') return 'admin';
+  if (raw === 'partner') return 'partner';
+  return 'customer';
+}
+
+function setAuthCookies(res, refreshToken, req) {
+  const clientType = resolveClientType(req, 'customer');
+  if (clientType === 'admin' && refreshToken) {
     res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: config.NODE_ENV === 'production',
@@ -33,19 +39,18 @@ function clearAuthCookies(res) {
 }
 
 export const AuthController = {
-  // Customer Register
+  // Customer Register (name, phone, optional email; no password)
   register: asyncHandler(async (req, res) => {
     const name = (req.body.name || req.body.fullName || '').trim();
-    const { phone, email, password } = req.body;
-    if (!name || !phone || !password) {
-      return errorResponse(res, 'Name, phone number, and password are required', 400);
+    const { phone, email } = req.body;
+    if (!name || !phone) {
+      return errorResponse(res, 'Name and phone number are required', 400);
     }
 
     const user = await AuthService.registerCustomer({
       name,
       phone,
       email,
-      password,
       ip: req.ip,
       userAgent: req.headers['user-agent'],
     });
@@ -58,9 +63,10 @@ export const AuthController = {
     );
   }),
 
-  // Phone OTP Request
+  // Customer Phone OTP Request
   requestPhoneOtp: asyncHandler(async (req, res) => {
-    const { phone, purpose } = req.body;
+    const phone = req.body?.phone || req.body?.phoneNumber;
+    const { purpose } = req.body || {};
     if (!phone) {
       return errorResponse(res, 'Phone number is required', 400);
     }
@@ -74,7 +80,7 @@ export const AuthController = {
     return successResponse(res, result, result.message, 200);
   }),
 
-  // Phone OTP Verify / Login
+  // Customer Phone OTP Verify / Login
   verifyPhoneOtp: asyncHandler(async (req, res) => {
     const phone = req.body?.phone || req.body?.phoneNumber || req.body?.target;
     const code = req.body?.code || req.body?.otp;
@@ -93,34 +99,43 @@ export const AuthController = {
       userAgent: req.headers['user-agent'],
     });
 
-    if (result.refreshToken) {
-      if (result.refreshToken) {
-      setAuthCookies(res, result.refreshToken, req);
-    }
-    }
-
     return successResponse(res, result, 'Verification successful', 200);
   }),
 
-  // Customer Password Login
-  loginCustomer: asyncHandler(async (req, res) => {
-    const { phone, password, deviceInfo } = req.body;
-    if (!phone || !password) {
-      return errorResponse(res, 'Phone number and password are required', 400);
+  // Delivery Partner Phone OTP Request
+  requestPartnerOtp: asyncHandler(async (req, res) => {
+    const phone = req.body?.phone || req.body?.phoneNumber;
+    if (!phone) {
+      return errorResponse(res, 'Phone number is required', 400);
     }
 
-    const result = await AuthService.loginCustomer({
+    const result = await AuthService.requestPartnerOtp({
       phone,
-      password,
+      ip: req.ip,
+    });
+
+    return successResponse(res, result, result.message, 200);
+  }),
+
+  // Delivery Partner Phone OTP Verify / Login
+  verifyPartnerOtp: asyncHandler(async (req, res) => {
+    const phone = req.body?.phone || req.body?.phoneNumber;
+    const code = req.body?.code || req.body?.otp;
+    const { deviceInfo } = req.body || {};
+
+    if (!phone || !code) {
+      return errorResponse(res, 'Phone number and verification code are required', 400);
+    }
+
+    const result = await AuthService.verifyPartnerOtp({
+      phone: String(phone).trim(),
+      code: String(code).trim(),
       deviceInfo,
       ip: req.ip,
       userAgent: req.headers['user-agent'],
     });
 
-    if (result.refreshToken) {
-      setAuthCookies(res, result.refreshToken, req);
-    }
-    return successResponse(res, result, 'Login successful', 200);
+    return successResponse(res, result, 'Delivery partner login successful', 200);
   }),
 
   // Admin / Staff Login
@@ -145,37 +160,18 @@ export const AuthController = {
     return successResponse(res, result, 'Admin login successful', 200);
   }),
 
-  // Delivery Partner Login
-  loginPartner: asyncHandler(async (req, res) => {
-    const { phone, pin, otp, deviceInfo } = req.body;
-    if (!phone) {
-      return errorResponse(res, 'Phone number is required', 400);
-    }
-
-    const result = await AuthService.loginPartner({
-      phone,
-      pin,
-      otp,
-      deviceInfo,
-      ip: req.ip,
-      userAgent: req.headers['user-agent'],
-    });
-
-    if (result.refreshToken) {
-      setAuthCookies(res, result.refreshToken, req);
-    }
-    return successResponse(res, result, 'Delivery partner login successful', 200);
-  }),
-
-  // Refresh Token Rotation
+  // Refresh Token Rotation (scoped strictly to clientType)
   refreshToken: asyncHandler(async (req, res) => {
     const token = req.body?.refreshToken || req.cookies?.refreshToken;
     if (!token) {
       return errorResponse(res, 'Refresh token is required in body or cookie', 400);
     }
 
+    const clientType = resolveClientType(req, 'customer');
+
     const result = await AuthService.refreshTokens({
       refreshToken: token,
+      clientType,
       deviceInfo: req.body?.deviceInfo,
       ip: req.ip,
       userAgent: req.headers['user-agent'],
@@ -203,13 +199,13 @@ export const AuthController = {
   // Logout All Sessions
   logoutAll: asyncHandler(async (req, res) => {
     await AuthService.logoutAll({
-      userId: req.userId,
+      userId: req.user.id,
       ip: req.ip,
       userAgent: req.headers['user-agent'],
     });
 
     clearAuthCookies(res);
-    return successResponse(res, null, 'All sessions terminated successfully', 200);
+    return successResponse(res, null, 'Logged out of all devices successfully', 200);
   }),
 
   // Request Email Verification
@@ -223,7 +219,6 @@ export const AuthController = {
       email,
       ip: req.ip,
     });
-
     return successResponse(res, result, result.message, 200);
   }),
 
@@ -231,74 +226,16 @@ export const AuthController = {
   confirmEmailVerification: asyncHandler(async (req, res) => {
     const { email, code } = req.body;
     if (!email || !code) {
-      return errorResponse(res, 'Email address and verification code are required', 400);
+      return errorResponse(res, 'Email and verification code are required', 400);
     }
 
-    const result = await AuthService.confirmEmailVerification({
-      email,
-      code,
-    });
-
+    const result = await AuthService.confirmEmailVerification({ email, code });
     return successResponse(res, result, result.message, 200);
   }),
 
-  // Forgot Password Request
-  forgotPassword: asyncHandler(async (req, res) => {
-    const { target, method } = req.body;
-    if (!target) {
-      return errorResponse(res, 'Phone or email target is required', 400);
-    }
-
-    const result = await AuthService.forgotPassword({
-      target,
-      method,
-      ip: req.ip,
-    });
-
-    return successResponse(res, result, result.message, 200);
-  }),
-
-  // Reset Password via Code
-  resetPassword: asyncHandler(async (req, res) => {
-    const { target, code, newPassword } = req.body;
-    if (!target || !code || !newPassword) {
-      return errorResponse(res, 'Target, code, and newPassword are required', 400);
-    }
-
-    const result = await AuthService.resetPassword({
-      target,
-      code,
-      newPassword,
-      ip: req.ip,
-      userAgent: req.headers['user-agent'],
-    });
-
-    clearAuthCookies(res);
-    return successResponse(res, result, result.message, 200);
-  }),
-
-  // Change Password (Logged In)
-  changePassword: asyncHandler(async (req, res) => {
-    const { currentPassword, newPassword } = req.body;
-    if (!currentPassword || !newPassword) {
-      return errorResponse(res, 'Current password and new password are required', 400);
-    }
-
-    const result = await AuthService.changePassword({
-      userId: req.userId,
-      currentPassword,
-      newPassword,
-      ip: req.ip,
-      userAgent: req.headers['user-agent'],
-    });
-
-    clearAuthCookies(res);
-    return successResponse(res, result, result.message, 200);
-  }),
-
-  // Current User (GET /me)
+  // Get Current User (/me)
   getMe: asyncHandler(async (req, res) => {
-    const result = await AuthService.getMe(req.userId);
-    return successResponse(res, result, 'User profile retrieved successfully', 200);
+    const result = await AuthService.getMe(req.user.id);
+    return successResponse(res, result, 'User profile retrieved', 200);
   }),
 };

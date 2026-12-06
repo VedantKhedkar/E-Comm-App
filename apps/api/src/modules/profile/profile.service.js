@@ -233,7 +233,7 @@ export async function sendPhoneChangeOtp(userId, newPhone) {
  * Soft deletes and anonymizes user account.
  * Blocked if customer has active undelivered orders.
  */
-export async function deleteAccount(userId, { password, otp }) {
+export async function deleteAccount(userId, { otp }) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
   });
@@ -242,35 +242,33 @@ export async function deleteAccount(userId, { password, otp }) {
     throw { status: 404, message: 'User not found' };
   }
 
-  // Confirm password or OTP
-  if (user.passwordHash) {
-    if (!password) {
-      throw { status: 400, message: 'Account password is required to confirm deletion' };
-    }
-    const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
-    if (!isPasswordValid) {
-      throw { status: 400, message: 'Incorrect password' };
-    }
-  } else if (otp) {
-    const otpRecord = await prisma.otpCode.findFirst({
-      where: {
-        target: user.phone,
-        purpose: 'ACCOUNT_DELETION',
-        expiresAt: { gt: new Date() },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-    if (!otpRecord) {
-      throw { status: 400, message: 'Invalid or expired OTP for account deletion' };
-    }
-    const isValidOtp = await bcrypt.compare(String(otp), otpRecord.hashedCode);
-    if (!isValidOtp) {
-      throw { status: 400, message: 'Incorrect OTP' };
-    }
-    await prisma.otpCode.delete({ where: { id: otpRecord.id } }).catch(() => {});
-  } else {
-    throw { status: 400, message: 'Confirmation required: provide password or OTP' };
+  // Account deletion confirms strictly with OTP
+  if (!otp) {
+    throw { status: 400, message: 'OTP confirmation is required to delete account' };
   }
+
+  const { verifyOtp } = await import('../auth/auth.security.js');
+  const digits = String(user.phone || '').replace(/\D/g, '');
+  const canonical = digits.length >= 10 ? `+91${digits.slice(-10)}` : user.phone;
+
+  const otpRecord = await prisma.otpCode.findFirst({
+    where: {
+      target: { in: [user.phone, canonical] },
+      purpose: 'ACCOUNT_DELETION',
+      consumedAt: null,
+      expiresAt: { gt: new Date() },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+
+  if (!otpRecord || !verifyOtp(String(otp).trim(), otpRecord.hashedCode)) {
+    throw { status: 400, message: 'Invalid or expired OTP for account deletion' };
+  }
+
+  await prisma.otpCode.update({
+    where: { id: otpRecord.id },
+    data: { consumedAt: new Date() },
+  });
 
   // Block deletion if user has active undelivered orders
   const activeOrders = await prisma.order.findMany({

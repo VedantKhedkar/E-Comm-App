@@ -170,7 +170,7 @@ async function request(endpoint, options = {}) {
     method = 'GET',
     headers = {},
     body = null,
-    timeout = 15000,
+    timeout = 30000,
     isUpload = false,
     skipAuth = false,
     skipRetry = false,
@@ -247,15 +247,34 @@ async function request(endpoint, options = {}) {
 
     if (!response.ok) {
       const errorObj = responseData?.error || responseData || {};
-      const message = errorObj.message || response.statusText || 'Request failed';
+      const rawErrors = Array.isArray(responseData?.errors)
+        ? responseData.errors
+        : Array.isArray(errorObj.errors)
+        ? errorObj.errors
+        : [];
+      const parsedFieldErrors = {
+        ...(errorObj.fieldErrors || errorObj.details?.fieldErrors || {}),
+      };
+      for (const item of rawErrors) {
+        if (item?.field && item?.message && !parsedFieldErrors[item.field]) {
+          parsedFieldErrors[item.field] = item.message;
+        }
+      }
+      const detailText = rawErrors
+        .map((e) => (e?.field ? `${e.field}: ${e.message}` : e?.message))
+        .filter(Boolean)
+        .join('; ');
+      const baseMessage = errorObj.message || response.statusText || 'Request failed';
+      const message = detailText && !baseMessage.includes(detailText)
+        ? `${baseMessage}: ${detailText}`
+        : baseMessage;
       const code = errorObj.code || `HTTP_${response.status}`;
-      const fieldErrors = errorObj.fieldErrors || errorObj.details?.fieldErrors || {};
 
       throw new ApiError(message, {
         status: response.status,
         code,
-        fieldErrors,
-        details: errorObj.details || responseData,
+        fieldErrors: parsedFieldErrors,
+        details: errorObj.details || responseData?.errors || responseData,
       });
     }
 

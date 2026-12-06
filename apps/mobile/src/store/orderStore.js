@@ -215,8 +215,10 @@ export const useOrderStore = create((set, get) => ({
 
       return formatted;
     } catch (err) {
-      // Keep activeIdempotencyKey in state on network error so retry reuses it safely
+      // Keep activeIdempotencyKey only on network/5xx errors so safe retry works; clear on 4xx validation errors
+      const shouldKeepKey = Boolean(err?.isNetworkError || (err?.status >= 500));
       set({
+        ...(shouldKeepKey ? {} : { activeIdempotencyKey: null }),
         error: err.message || 'Failed to place order',
         isLoading: false,
       });
@@ -249,5 +251,16 @@ export const useOrderStore = create((set, get) => ({
     } catch (err) {
       throw err;
     }
+  },
+
+  clearOrders: () => {
+    set({
+      orders: [],
+      currentOrder: null,
+      checkoutQuote: null,
+      activeIdempotencyKey: null,
+      isLoading: false,
+      error: null,
+    });
   },
 }));

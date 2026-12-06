@@ -43,7 +43,7 @@ export function PriceText({
         ) : null}
 
         {discount > 0 ? (
-          <Text style={styles.discountText}>{discount}% off</Text>
+          <Text style={styles.discountText} numberOfLines={1}>{discount}% off</Text>
         ) : null}
       </View>
 
@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     color: COLORS.savingsText,
     fontWeight: '700',
     marginLeft: SPACING.xs + 2,
+    flexShrink: 0,
   },
   savingsText: {
     ...TYPOGRAPHY.labelXs,

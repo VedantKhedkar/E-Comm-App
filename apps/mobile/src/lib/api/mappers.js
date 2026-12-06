@@ -4,6 +4,26 @@
  * and React Native Mobile UI representations (rupees, formatted display).
  */
 
+const getApiOrigin = () => {
+  const apiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+  return apiUrl.replace(/\/api\/v\d+\/?$/, '').replace(/\/$/, '');
+};
+
+export const resolveMediaUrl = (url) => {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  const origin = getApiOrigin();
+  if (trimmed.startsWith('/')) {
+    return `${origin}${trimmed}`;
+  }
+  const isDev = typeof __DEV__ === 'undefined' || __DEV__;
+  if (isDev && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(trimmed)) {
+    return trimmed.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i, origin);
+  }
+  return trimmed;
+};
+
 export const paiseToRupees = (paise) => {
   if (paise === null || paise === undefined || isNaN(paise)) return 0;
   const num = Number(paise);
@@ -36,7 +56,15 @@ export const mapApiVariantToMobile = (v, defaultPricePaise, defaultMrpPaise) => 
   if (!v) return null;
   const pricePaise = v.pricePaise ?? v.price ?? defaultPricePaise;
   const mrpPaise = v.mrpPaise ?? v.mrp ?? defaultMrpPaise ?? pricePaise;
-  const stock = Number(v.stock ?? 0);
+  const stockStatus = v.stockStatus || getStockStatus(v.stock ?? v.stockCount ?? 0);
+  const stock =
+    typeof v.stock === 'number'
+      ? v.stock
+      : typeof v.stockCount === 'number'
+      ? v.stockCount
+      : stockStatus === 'IN_STOCK'
+      ? 99
+      : 0;
 
   return {
     id: v.id,
@@ -49,12 +77,13 @@ export const mapApiVariantToMobile = (v, defaultPricePaise, defaultMrpPaise) => 
     mrpPaise,
     discountPercent: calculateDiscountPercent(mrpPaise, pricePaise),
     stock,
-    inStock: stock > 0,
-    stockStatus: getStockStatus(stock),
+    stockCount: v.stockCount ?? null,
+    inStock: stockStatus !== 'OUT_OF_STOCK' && stock > 0,
+    stockStatus,
     attributes: v.attributes || {},
     color: v.attributes?.color || v.color || '',
     size: v.attributes?.size || v.size || '',
-    image: v.imageUrl || v.image || '',
+    image: resolveMediaUrl(v.imageUrl || v.image || ''),
   };
 };
 
@@ -70,12 +99,12 @@ export const mapApiProductToMobile = (p) => {
   const discountPercent = calculateDiscountPercent(mrpPaise, pricePaise);
 
   const rawImages = Array.isArray(p.images)
-    ? p.images.map((img) => (typeof img === 'string' ? img : img.url || img.imageUrl || ''))
+    ? p.images
+        .map((img) => resolveMediaUrl(typeof img === 'string' ? img : img.url || img.imageUrl || ''))
+        .filter(Boolean)
     : [];
   const primaryImage =
-    p.mediumUrl ||
-    p.imageUrl ||
-    p.image ||
+    resolveMediaUrl(p.mediumUrl || p.imageUrl || p.image) ||
     rawImages[0] ||
     'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80';
 
@@ -83,7 +112,15 @@ export const mapApiProductToMobile = (p) => {
     rawImages.push(primaryImage);
   }
 
-  const stock = Number(p.stock ?? 0);
+  const stockStatus = p.stockStatus || getStockStatus(p.stock ?? p.stockCount ?? 0);
+  const stock =
+    typeof p.stock === 'number'
+      ? p.stock
+      : typeof p.stockCount === 'number'
+      ? p.stockCount
+      : stockStatus === 'IN_STOCK'
+      ? 99
+      : 0;
   const variants = Array.isArray(p.variants)
     ? p.variants.map((v) => mapApiVariantToMobile(v, pricePaise, mrpPaise)).filter(Boolean)
     : [];
@@ -107,16 +144,20 @@ export const mapApiProductToMobile = (p) => {
     mrpPaise,
     discount: discountPercent,
     discountPercent,
-    rating: Number(p.ratingAvg || p.rating || 4.5),
-    ratingCount: Number(p.ratingCount || p.reviewCount || p.reviewsCount || 0),
-    reviewCount: Number(p.ratingCount || p.reviewCount || p.reviewsCount || 0),
+    rating: Number(p.ratingAvg ?? p.rating ?? 0),
+    ratingCount: Number(p.ratingCount ?? p.reviewCount ?? p.reviewsCount ?? 0),
+    reviewCount: Number(p.ratingCount ?? p.reviewCount ?? p.reviewsCount ?? 0),
+    ratingDistribution: Array.isArray(p.ratingDistribution) ? p.ratingDistribution : null,
+    returnWindowDays: p.returnWindowDays ?? null,
+    offers: Array.isArray(p.offers) ? p.offers : [],
     image: primaryImage,
-    thumbnailUrl: p.thumbnailUrl || primaryImage,
-    mediumUrl: p.mediumUrl || primaryImage,
+    thumbnailUrl: resolveMediaUrl(p.thumbnailUrl) || primaryImage,
+    mediumUrl: resolveMediaUrl(p.mediumUrl) || primaryImage,
     images: rawImages,
     stock,
-    inStock: stock > 0,
-    stockStatus: getStockStatus(stock),
+    stockCount: p.stockCount ?? variants[0]?.stockCount ?? null,
+    inStock: stockStatus !== 'OUT_OF_STOCK' && stock > 0,
+    stockStatus,
     variants,
     specifications: rawSpecs,
     category: p.category?.name || (typeof p.category === 'string' ? p.category : ''),

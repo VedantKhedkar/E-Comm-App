@@ -5,6 +5,7 @@ import {
   Text,
   StyleSheet,
   TouchableWithoutFeedback,
+  Platform,
 } from 'react-native';
 import { COLORS } from '../constants/colors';
 import { RADIUS } from '../constants/radius';
@@ -33,6 +34,7 @@ export function ConfirmDialog({
       transparent
       animationType="fade"
       onRequestClose={onClose}
+      statusBarTranslucent={Platform.OS === 'android'}
     >
       <TouchableWithoutFeedback onPress={onClose}>
         <View style={styles.backdrop}>

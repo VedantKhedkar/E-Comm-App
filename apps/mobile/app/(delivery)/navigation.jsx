@@ -28,6 +28,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { formatINR } from '../../src/utils/formatters';
 import { useDeliveryStore } from '../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function DeliveryNavigationScreen() {
   const router = useRouter();
@@ -38,16 +39,18 @@ export default function DeliveryNavigationScreen() {
 
   if (!order) {
     return (
-      <View style={styles.errorContainer}>
-        <AlertCircle size={40} color="#DC2626" />
-        <Text style={styles.errorTitle}>No Active Delivery Route Selected</Text>
-        <TouchableOpacity
-          style={styles.backBtnAction}
-          onPress={() => router.replace('/(delivery)')}
-        >
-          <Text style={styles.backBtnActionText}>Back to Dashboard</Text>
-        </TouchableOpacity>
-      </View>
+      <ScreenContainer backgroundColor="#F8FAFC" statusBarStyle="dark" edges={['top', 'bottom']}>
+        <View style={styles.errorContainer}>
+          <AlertCircle size={40} color="#DC2626" />
+          <Text style={styles.errorTitle}>No Active Delivery Route Selected</Text>
+          <TouchableOpacity
+            style={styles.backBtnAction}
+            onPress={() => router.replace('/(delivery)')}
+          >
+            <Text style={styles.backBtnActionText}>Back to Dashboard</Text>
+          </TouchableOpacity>
+        </View>
+      </ScreenContainer>
     );
   }
 
@@ -83,8 +86,9 @@ export default function DeliveryNavigationScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Top Navigation Instruction Banner */}
+    <ScreenContainer backgroundColor="#00288E" statusBarStyle="light" edges={['top', 'bottom']}>
+      <View style={styles.container}>
+        {/* Top Navigation Instruction Banner */}
       <View style={styles.turnByTurnHeader}>
         <View style={styles.turnIconBox}>
           <Navigation size={28} color="#FFFFFF" style={{ transform: [{ rotate: '45deg' }] }} />
@@ -206,7 +210,7 @@ export default function DeliveryNavigationScreen() {
               activeOpacity={0.8}
             >
               <Building size={16} color="#475569" />
-              <Text style={styles.contactBtnSubText}>Call BKC Hub</Text>
+              <Text style={styles.contactBtnSubText}>Call Hub</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -223,7 +227,8 @@ export default function DeliveryNavigationScreen() {
           </Text>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -236,7 +241,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#00288E',
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingHorizontal: SPACING.md,
     paddingBottom: SPACING.md,
     gap: 12,

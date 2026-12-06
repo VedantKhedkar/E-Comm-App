@@ -7,8 +7,10 @@ import {
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
+  Alert,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ArrowLeft,
   ShieldCheck,
@@ -28,6 +30,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { Button } from '../../src/components/Button';
 import { Badge } from '../../src/components/Badge';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 import { formatINR } from '../../src/utils/formatters';
 import { useCartStore } from '../../src/store/cartStore';
 import { useAuthStore } from '../../src/store/authStore';
@@ -36,6 +39,7 @@ import { useOrderStore } from '../../src/store/orderStore';
 export default function CheckoutPaymentScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
+  const insets = useSafeAreaInsets();
   const addressId = params.addressId;
 
   const {
@@ -50,19 +54,10 @@ export default function CheckoutPaymentScreen() {
     clearCart,
   } = useCartStore();
 
-  const { getAddresses } = useAuthStore();
-  const addresses = getAddresses();
+  const { isAuthenticated, getAddresses } = useAuthStore();
+  const addresses = typeof getAddresses === 'function' ? getAddresses() : [];
   const shippingAddress =
-    addresses.find((a) => a.id === addressId) || addresses[0] || {
-      name: 'Rahul Sharma',
-      phone: '+91 98765 43210',
-      addressLine1: 'Flat 402, Sea Breeze Apartments',
-      addressLine2: 'Perry Cross Road, Bandra West',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      pincode: '400050',
-      type: 'HOME',
-    };
+    addresses.find((a) => a.id === addressId) || addresses.find((a) => a.isDefault) || addresses[0] || null;
 
   const { placeOrder } = useOrderStore();
 
@@ -78,13 +73,25 @@ export default function CheckoutPaymentScreen() {
   const [errorMessage, setErrorMessage] = useState('');
 
   const handlePlaceOrder = async () => {
+    if (!isAuthenticated) {
+      const msg = 'Please log in to place your order.';
+      setErrorMessage(msg);
+      Alert.alert('Login Required', msg, [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Log In', onPress: () => router.push('/(auth)/login') },
+      ]);
+      return;
+    }
+
     if (paymentMethod !== 'COD') {
       setErrorMessage('Online payment methods are coming soon. Please select Cash on Delivery (COD).');
       return;
     }
 
     if (!shippingAddress?.id) {
-      setErrorMessage('Please select a valid delivery address before proceeding.');
+      const msg = 'Please select or add a valid delivery address before placing your order.';
+      setErrorMessage(msg);
+      Alert.alert('Address Required', msg);
       return;
     }
 
@@ -109,13 +116,16 @@ export default function CheckoutPaymentScreen() {
       });
     } catch (err) {
       setIsSubmitting(false);
-      setErrorMessage(err.message || 'Failed to place order. Please try again.');
+      const msg = err.message || 'Failed to place order. Please try again.';
+      setErrorMessage(msg);
+      Alert.alert('Could Not Place Order', msg);
     }
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerTop}>
           <TouchableOpacity
@@ -175,10 +185,14 @@ export default function CheckoutPaymentScreen() {
             <Truck size={16} color={COLORS.secondary} />
             <View style={styles.deliveryPreviewCol}>
               <Text style={styles.deliveryPreviewTitle} numberOfLines={1}>
-                Deliver to {shippingAddress.name}, {shippingAddress.pincode}
+                {shippingAddress
+                  ? `Deliver to ${shippingAddress.name || shippingAddress.fullName}, ${shippingAddress.pincode}`
+                  : 'No delivery address selected'}
               </Text>
               <Text style={styles.deliveryPreviewSub}>
-                Guaranteed Delivery: Tomorrow by 2:00 PM
+                {shippingAddress
+                  ? `${shippingAddress.city || ''}${shippingAddress.state ? `, ${shippingAddress.state}` : ''}`
+                  : 'Tap back to select a delivery address'}
               </Text>
             </View>
           </View>
@@ -323,7 +337,7 @@ export default function CheckoutPaymentScreen() {
       </ScrollView>
 
       {/* Sticky Bottom CTA */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
         <View style={styles.bottomPriceCol}>
           <Text style={styles.bottomPriceLabel}>Total Amount</Text>
           <Text style={styles.bottomPriceValue}>
@@ -342,7 +356,8 @@ export default function CheckoutPaymentScreen() {
           />
         </View>
       </View>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

@@ -1,6 +1,23 @@
 import { create } from 'zustand';
 import { cartService } from '../lib/api/services/cartService.js';
 import { useAuthStore } from './authStore.js';
+import { resolveMediaUrl } from '../lib/api/mappers.js';
+
+const lineQueues = new Map();
+const lineSeqs = new Map();
+
+function enqueueLineMutation(lineKey, fn) {
+  const prev = lineQueues.get(lineKey) || Promise.resolve();
+  const nextSeq = (lineSeqs.get(lineKey) || 0) + 1;
+  lineSeqs.set(lineKey, nextSeq);
+
+  const run = prev.then(
+    () => fn(nextSeq, () => lineSeqs.get(lineKey) === nextSeq),
+    () => fn(nextSeq, () => lineSeqs.get(lineKey) === nextSeq)
+  );
+  lineQueues.set(lineKey, run.catch(() => {}));
+  return run;
+}
 
 export const useCartStore = create((set, get) => ({
   items: [],
@@ -8,6 +25,7 @@ export const useCartStore = create((set, get) => ({
   appliedCoupon: null,
   serverSummary: null,
   warnings: [],
+  pendingItemIds: {},
   isLoading: false,
   error: null,
 
@@ -27,7 +45,7 @@ export const useCartStore = create((set, get) => ({
       brand: item.brand,
       price: item.pricePaise / 100,
       mrp: item.mrpPaise / 100,
-      image: item.thumbnailUrl || '',
+      image: resolveMediaUrl(item.thumbnailUrl || ''),
       variantLabel: item.variantName || 'Standard',
       quantity: item.quantity,
       stock: item.stock,
@@ -44,7 +62,7 @@ export const useCartStore = create((set, get) => ({
       brand: item.brand,
       price: item.pricePaise / 100,
       mrp: item.mrpPaise / 100,
-      image: item.thumbnailUrl || '',
+      image: resolveMediaUrl(item.thumbnailUrl || ''),
       variantLabel: item.variantName || 'Standard',
       quantity: item.quantity,
       stock: item.stock,
@@ -93,7 +111,7 @@ export const useCartStore = create((set, get) => ({
     if (existingIndex > -1) {
       const updated = [...previousItems];
       updated[existingIndex].quantity += quantity;
-      set({ items: updated });
+      set({ items: updated, ...(isAuth ? {} : { serverSummary: null }) });
     } else {
       const newItem = {
         id: `temp_${Date.now()}`,
@@ -107,13 +125,19 @@ export const useCartStore = create((set, get) => ({
         mrp: variant?.mrpPaise
           ? variant.mrpPaise / 100
           : variant?.mrp ?? (product.mrpPaise ? product.mrpPaise / 100 : product.mrp),
-        image: (variant && variant.image) || (product.images && product.images[0]?.url) || (product.images && product.images[0]) || '',
+        image: resolveMediaUrl(
+          (variant && variant.image) ||
+            product.image ||
+            (product.images && product.images[0]?.url) ||
+            (product.images && product.images[0]) ||
+            ''
+        ),
         variantSku: variantSku,
         variantLabel: variant ? `${variant.color || ''} ${variant.size ? '• ' + variant.size : ''}`.trim() : 'Standard',
         quantity,
         stock: (variant && variant.stock) || product.stock || 10,
       };
-      set({ items: [...previousItems, newItem] });
+      set({ items: [...previousItems, newItem], ...(isAuth ? {} : { serverSummary: null }) });
     }
 
     if (isAuth && variantId) {
@@ -130,24 +154,39 @@ export const useCartStore = create((set, get) => ({
 
   removeFromCart: async (itemId, variantSku) => {
     const isAuth = useAuthStore.getState().isAuthenticated;
-    const previousItems = [...get().items];
+    const matched = get().items.find(
+      (i) => i.id === itemId || i.productId === itemId || (variantSku && i.variantSku === variantSku)
+    );
+    const resolvedId = matched?.id || itemId;
+    const lineKey = String(resolvedId || variantSku || 'unknown');
 
-    set({
-      items: previousItems.filter((i) => {
-        if (i.id === itemId || (i.variantId && i.variantId === itemId)) return false;
-        if (variantSku && i.variantSku === variantSku) return false;
-        return true;
-      }),
-    });
+    return enqueueLineMutation(lineKey, async (_seq, isLatest) => {
+      const previousItems = [...get().items];
+      set((state) => ({
+        items: previousItems.filter((i) => i.id !== resolvedId && !(variantSku && i.variantSku === variantSku)),
+        ...(isAuth ? {} : { serverSummary: null }),
+        pendingItemIds: { ...state.pendingItemIds, [lineKey]: true },
+      }));
 
-    if (isAuth && itemId && !itemId.startsWith('temp_')) {
       try {
-        const serverData = await cartService.removeItem(itemId);
-        get().syncFromServer(serverData);
+        if (isAuth && resolvedId && !String(resolvedId).startsWith('temp_')) {
+          const serverData = await cartService.removeItem(resolvedId);
+          if (isLatest()) {
+            get().syncFromServer(serverData);
+          }
+        }
       } catch (err) {
-        set({ items: previousItems, error: err.message });
+        if (isLatest()) {
+          set({ items: previousItems, error: err.message });
+        }
+      } finally {
+        set((state) => {
+          const next = { ...state.pendingItemIds };
+          delete next[lineKey];
+          return { pendingItemIds: next };
+        });
       }
-    }
+    });
   },
 
   updateQuantity: async (itemId, variantSku, quantity) => {
@@ -159,30 +198,57 @@ export const useCartStore = create((set, get) => ({
     }
 
     if (targetQuantity <= 0) {
-      get().removeFromCart(itemId, targetSku);
-      return;
+      return get().removeFromCart(itemId, targetSku);
     }
 
     const isAuth = useAuthStore.getState().isAuthenticated;
-    const previousItems = [...get().items];
+    const matched = get().items.find(
+      (item) =>
+        item.id === itemId ||
+        item.productId === itemId ||
+        (item.variantId && item.variantId === itemId) ||
+        (targetSku && item.variantSku === targetSku)
+    );
+    const resolvedId = matched?.id || itemId;
+    const lineKey = String(resolvedId || targetSku || 'unknown');
 
-    set({
-      items: previousItems.map((item) => {
-        if (item.id === itemId || (item.variantId && item.variantId === itemId) || (targetSku && item.variantSku === targetSku)) {
-          return { ...item, quantity: targetQuantity };
-        }
-        return item;
-      }),
-    });
+    return enqueueLineMutation(lineKey, async (_seq, isLatest) => {
+      const previousItems = [...get().items];
+      set((state) => ({
+        items: get().items.map((item) => {
+          if (
+            item.id === resolvedId ||
+            item.productId === itemId ||
+            (item.variantId && item.variantId === itemId) ||
+            (targetSku && item.variantSku === targetSku)
+          ) {
+            return { ...item, quantity: targetQuantity };
+          }
+          return item;
+        }),
+        ...(isAuth ? {} : { serverSummary: null }),
+        pendingItemIds: { ...state.pendingItemIds, [lineKey]: true },
+      }));
 
-    if (isAuth && itemId && !itemId.startsWith('temp_')) {
       try {
-        const serverData = await cartService.updateItem(itemId, { quantity: targetQuantity });
-        get().syncFromServer(serverData);
+        if (isAuth && resolvedId && !String(resolvedId).startsWith('temp_')) {
+          const serverData = await cartService.updateItem(resolvedId, { quantity: targetQuantity });
+          if (isLatest()) {
+            get().syncFromServer(serverData);
+          }
+        }
       } catch (err) {
-        set({ items: previousItems, error: err.message });
+        if (isLatest()) {
+          set({ items: previousItems, error: err.message });
+        }
+      } finally {
+        set((state) => {
+          const next = { ...state.pendingItemIds };
+          delete next[lineKey];
+          return { pendingItemIds: next };
+        });
       }
-    }
+    });
   },
 
   saveForLater: async (itemId, variantSku) => {
@@ -283,6 +349,18 @@ export const useCartStore = create((set, get) => ({
     }
   },
 
+  resetLocal: () => {
+    set({
+      items: [],
+      savedForLater: [],
+      appliedCoupon: null,
+      serverSummary: null,
+      warnings: [],
+      isLoading: false,
+      error: null,
+    });
+  },
+
   clearCart: async () => {
     const isAuth = useAuthStore.getState().isAuthenticated;
     set({ items: [], appliedCoupon: null, serverSummary: null, warnings: [] });
@@ -323,24 +401,27 @@ export const useCartStore = create((set, get) => ({
   },
 
   getSubtotal: () => {
+    const isAuth = useAuthStore.getState().isAuthenticated;
     const summary = get().serverSummary;
-    if (summary && summary.subtotalPaise !== undefined) {
+    if (isAuth && summary && summary.subtotalPaise !== undefined) {
       return summary.subtotalPaise / 100;
     }
-    return get().items.reduce((acc, item) => acc + item.price * item.quantity, 0);
+    return get().items.reduce((acc, item) => acc + (Number(item.price) || 0) * item.quantity, 0);
   },
 
   getTotalMrp: () => {
+    const isAuth = useAuthStore.getState().isAuthenticated;
     const summary = get().serverSummary;
-    if (summary && summary.totalMrpPaise !== undefined) {
+    if (isAuth && summary && summary.totalMrpPaise !== undefined) {
       return summary.totalMrpPaise / 100;
     }
-    return get().items.reduce((acc, item) => acc + (item.mrp || item.price) * item.quantity, 0);
+    return get().items.reduce((acc, item) => acc + (Number(item.mrp || item.price) || 0) * item.quantity, 0);
   },
 
   getTotalSavings: () => {
+    const isAuth = useAuthStore.getState().isAuthenticated;
     const summary = get().serverSummary;
-    if (summary && summary.totalSavingsPaise !== undefined) {
+    if (isAuth && summary && summary.totalSavingsPaise !== undefined) {
       return summary.totalSavingsPaise / 100;
     }
     const subtotal = get().getSubtotal();
@@ -349,8 +430,9 @@ export const useCartStore = create((set, get) => ({
   },
 
   getCouponDiscount: () => {
+    const isAuth = useAuthStore.getState().isAuthenticated;
     const summary = get().serverSummary;
-    if (summary && summary.couponDiscountPaise !== undefined) {
+    if (isAuth && summary && summary.couponDiscountPaise !== undefined) {
       return summary.couponDiscountPaise / 100;
     }
     const coupon = get().appliedCoupon;
@@ -367,8 +449,9 @@ export const useCartStore = create((set, get) => ({
   },
 
   getDeliveryFee: () => {
+    const isAuth = useAuthStore.getState().isAuthenticated;
     const summary = get().serverSummary;
-    if (summary && summary.deliveryFeePaise !== undefined) {
+    if (isAuth && summary && summary.deliveryFeePaise !== undefined) {
       return summary.deliveryFeePaise / 100;
     }
     const subtotal = get().getSubtotal();
@@ -377,8 +460,9 @@ export const useCartStore = create((set, get) => ({
   },
 
   getGrandTotal: () => {
+    const isAuth = useAuthStore.getState().isAuthenticated;
     const summary = get().serverSummary;
-    if (summary && summary.grandTotalPaise !== undefined) {
+    if (isAuth && summary && summary.grandTotalPaise !== undefined) {
       return summary.grandTotalPaise / 100;
     }
     const subtotal = get().getSubtotal();

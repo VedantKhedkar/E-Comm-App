@@ -27,6 +27,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { formatINR } from '../../src/utils/formatters';
 import { useDeliveryStore } from '../../src/delivery/store/deliveryStore';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 export default function DeliveryStatusUpdateScreen() {
   const router = useRouter();
@@ -37,15 +38,17 @@ export default function DeliveryStatusUpdateScreen() {
 
   if (!order) {
     return (
-      <View style={styles.errorContainer}>
-        <Text style={styles.errorTitle}>Order Not Found</Text>
-        <TouchableOpacity
-          style={styles.backBtnAction}
-          onPress={() => router.back()}
-        >
-          <Text style={styles.backBtnActionText}>Back</Text>
-        </TouchableOpacity>
-      </View>
+      <ScreenContainer backgroundColor="#F8FAFC" statusBarStyle="dark" edges={['top', 'bottom']}>
+        <View style={styles.errorContainer}>
+          <Text style={styles.errorTitle}>Order Not Found</Text>
+          <TouchableOpacity
+            style={styles.backBtnAction}
+            onPress={() => router.back()}
+          >
+            <Text style={styles.backBtnActionText}>Back</Text>
+          </TouchableOpacity>
+        </View>
+      </ScreenContainer>
     );
   }
 
@@ -62,7 +65,7 @@ export default function DeliveryStatusUpdateScreen() {
     {
       index: 1,
       title: 'Package Picked Up & Inspected',
-      subtitle: 'Barcodes verified at BKC Central Warehouse',
+      subtitle: 'Barcodes verified at Dispatch Hub',
       time: order.pickedUpTime || '02:45 PM',
       icon: <Truck size={18} color="#00288E" />,
     },
@@ -104,8 +107,9 @@ export default function DeliveryStatusUpdateScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
+    <ScreenContainer backgroundColor="#FFFFFF" statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.container}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -243,7 +247,8 @@ export default function DeliveryStatusUpdateScreen() {
           </Text>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 
@@ -256,7 +261,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: SPACING.md,
-    paddingTop: 48,
+    paddingTop: SPACING.md,
     paddingBottom: SPACING.md,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,

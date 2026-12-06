@@ -108,18 +108,19 @@ export class LocalStorageProvider extends StorageProvider {
         .webp({ quality: 85 })
         .toFile(path.join(this.uploadDir, mediumFilename));
 
-      thumbnailUrl = `${this.publicBaseUrl}/${thumbFilename}`;
-      mediumUrl = `${this.publicBaseUrl}/${mediumFilename}`;
+      thumbnailUrl = `/uploads/${thumbFilename}`;
+      mediumUrl = `/uploads/${mediumFilename}`;
     } catch (err) {
       // In case sharp transformation has an issue, fallback gracefully to original
       console.warn('Sharp image variant generation skipped:', err.message);
     }
 
+    const relativeUrl = `/uploads/${originalFilename}`;
     return {
       filename: originalFilename,
-      url: `${this.publicBaseUrl}/${originalFilename}`,
-      thumbnailUrl: thumbnailUrl || `${this.publicBaseUrl}/${originalFilename}`,
-      mediumUrl: mediumUrl || `${this.publicBaseUrl}/${originalFilename}`,
+      url: relativeUrl,
+      thumbnailUrl: thumbnailUrl || relativeUrl,
+      mediumUrl: mediumUrl || relativeUrl,
       size: buffer.length,
       mimeType: mime,
     };

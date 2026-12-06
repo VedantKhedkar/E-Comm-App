@@ -131,7 +131,6 @@ export async function createDeliveryPartner(data, staffUserId = null) {
     name,
     phone,
     email,
-    pin = '4829',
     vehicleType = '2-Wheeler',
     vehicleNumber,
     zone = 'Mumbai Central',
@@ -151,7 +150,13 @@ export async function createDeliveryPartner(data, staffUserId = null) {
     throw err;
   }
 
-  const pinHash = await bcrypt.hash(pin, 10);
+  const existingUser = await prisma.user.findUnique({ where: { phone: normalizedPhone } });
+  if (existingUser && existingUser.role !== 'DELIVERY_PARTNER') {
+    const err = new Error('This phone number is already registered with another account');
+    err.statusCode = 409;
+    throw err;
+  }
+
   const code = `RDR-${Date.now().toString().slice(-4)}`;
 
   const partner = await prisma.deliveryPartner.create({
@@ -160,7 +165,6 @@ export async function createDeliveryPartner(data, staffUserId = null) {
       name,
       phone: normalizedPhone,
       email: email ? email.toLowerCase().trim() : null,
-      pinHash,
       vehicleType,
       vehicleNumber,
       zone,
@@ -173,26 +177,25 @@ export async function createDeliveryPartner(data, staffUserId = null) {
     },
   });
 
-  // Ensure corresponding User record exists with role DELIVERY_PARTNER
-  let user = await prisma.user.findUnique({ where: { phone: normalizedPhone } });
-  if (!user) {
-    user = await prisma.user.create({
+  // Ensure corresponding User record exists with role DELIVERY_PARTNER (OTP only, no password)
+  if (!existingUser) {
+    await prisma.user.create({
       data: {
         phone: normalizedPhone,
         name,
         email: email ? email.toLowerCase().trim() : null,
-        passwordHash: pinHash,
+        passwordHash: null,
         role: 'DELIVERY_PARTNER',
         isActive: true,
       },
     });
   } else {
     await prisma.user.update({
-      where: { id: user.id },
+      where: { id: existingUser.id },
       data: {
         role: 'DELIVERY_PARTNER',
         name,
-        passwordHash: pinHash,
+        passwordHash: null,
         isActive: true,
       },
     });
@@ -228,10 +231,6 @@ export async function updateDeliveryPartner(id, data, staffUserId = null) {
     isActive: data.isActive !== undefined ? Boolean(data.isActive) : partner.isActive,
   };
 
-  if (data.pin) {
-    updates.pinHash = await bcrypt.hash(data.pin, 10);
-  }
-
   const updated = await prisma.deliveryPartner.update({
     where: { id },
     data: updates,
@@ -243,7 +242,6 @@ export async function updateDeliveryPartner(id, data, staffUserId = null) {
     data: {
       name: updates.name,
       isActive: updates.isActive,
-      passwordHash: updates.pinHash ? updates.pinHash : undefined,
     },
   });
 
@@ -792,10 +790,9 @@ export async function completeDelivery(partnerId, assignmentId, data = {}) {
     throw err;
   }
 
-  // Verify OTP: accept '4829' dev universal fallback OR order.deliveryOtp OR hashed check
+  // Verify OTP against order.deliveryOtp or hashed deliveryOtpHash
   const isMatch =
-    otp === '4829' ||
-    otp === assignment.order?.deliveryOtp ||
+    (assignment.order?.deliveryOtp && otp === assignment.order.deliveryOtp) ||
     (assignment.deliveryOtpHash && (await bcrypt.compare(otp || '', assignment.deliveryOtpHash)));
 
   if (!isMatch) {

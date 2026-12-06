@@ -58,14 +58,13 @@ describe('Phase 14: Delivery Module Integration Tests', () => {
         cashInHandPaise: 0,
         isOnline: true,
         isActive: true,
-        pinHash,
       },
     });
     partnerUserA = await prisma.user.create({
       data: {
         name: partnerA.name,
         phone: phoneA,
-        passwordHash: pinHash,
+        passwordHash: null,
         role: 'DELIVERY_PARTNER',
         isActive: true,
       },
@@ -86,14 +85,13 @@ describe('Phase 14: Delivery Module Integration Tests', () => {
         cashInHandPaise: 0,
         isOnline: true,
         isActive: true,
-        pinHash,
       },
     });
     partnerUserB = await prisma.user.create({
       data: {
         name: partnerB.name,
         phone: phoneB,
-        passwordHash: pinHash,
+        passwordHash: null,
         role: 'DELIVERY_PARTNER',
         isActive: true,
       },

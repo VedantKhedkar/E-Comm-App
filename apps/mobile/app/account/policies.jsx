@@ -24,6 +24,7 @@ import { RADIUS } from '../../src/constants/radius';
 import { SHADOWS } from '../../src/constants/shadows';
 import { APP_CONFIG } from '../../src/constants/config';
 import { Button } from '../../src/components/Button';
+import { ScreenContainer } from '../../src/components/ScreenContainer';
 
 const POLICY_TABS = [
   { id: 'TERMS', label: 'Terms of Use' },
@@ -44,8 +45,9 @@ export default function PoliciesLegalScreen() {
   };
 
   return (
-    <View style={styles.screen}>
-      {/* Header */}
+    <ScreenContainer backgroundColor={COLORS.surfaceCard} statusBarStyle="dark" edges={['top', 'bottom']}>
+      <View style={styles.screen}>
+        {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
@@ -217,7 +219,8 @@ export default function PoliciesLegalScreen() {
           </View>
         )}
       </ScrollView>
-    </View>
+      </View>
+    </ScreenContainer>
   );
 }
 

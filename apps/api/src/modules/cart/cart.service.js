@@ -19,25 +19,43 @@ export async function getOrCreateCart(userId) {
  * Retrieves full cart with line items, product info, pricing breakdown, and warnings.
  */
 export async function getCartWithDetails(userId, { deliveryZone = null, isExpress = false } = {}) {
-  const cart = await getOrCreateCart(userId);
-
-  const rawItems = await prisma.cartItem.findMany({
-    where: { userId },
-    include: {
-      variant: {
-        include: {
-          product: {
-            include: {
-              images: { orderBy: { displayOrder: 'asc' } },
-              category: true,
-              taxSlab: true,
+  const startMs = Date.now();
+  const [cart, rawItems, orderCount] = await Promise.all([
+    getOrCreateCart(userId),
+    prisma.cartItem.findMany({
+      where: { userId },
+      include: {
+        variant: {
+          select: {
+            id: true,
+            sku: true,
+            name: true,
+            pricePaise: true,
+            mrpPaise: true,
+            stock: true,
+            product: {
+              select: {
+                id: true,
+                name: true,
+                slug: true,
+                brand: true,
+                categoryId: true,
+                gstRate: true,
+                category: { select: { id: true, name: true } },
+                images: {
+                  orderBy: { displayOrder: 'asc' },
+                  take: 1,
+                  select: { url: true },
+                },
+              },
             },
           },
         },
       },
-    },
-    orderBy: { createdAt: 'asc' },
-  });
+      orderBy: { createdAt: 'asc' },
+    }),
+    prisma.order.count({ where: { customerId: userId } }),
+  ]);
 
   const warnings = [];
   const activeItems = [];
@@ -125,8 +143,7 @@ export async function getCartWithDetails(userId, { deliveryZone = null, isExpres
     }
   }
 
-  // Get user order count for coupon evaluation
-  const orderCount = await prisma.order.count({ where: { customerId: userId } });
+  // Get user order count for coupon evaluation (already fetched in parallel above)
   const userContext = { id: userId, orderCount };
 
   // Calculate pricing for active items
@@ -273,6 +290,9 @@ export async function addItem(userId, { variantId, quantity = 1 }) {
     },
   });
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[cart] updateItem user=${userId} item=${itemId} qty=${qty} (${Date.now() - startMs}ms)`);
+  }
   return getCartWithDetails(userId);
 }
 
@@ -280,6 +300,7 @@ export async function addItem(userId, { variantId, quantity = 1 }) {
  * Updates item quantity.
  */
 export async function updateItem(userId, itemId, { quantity }) {
+  const startMs = Date.now();
   const qty = parseInt(quantity, 10);
   if (isNaN(qty) || qty < 1) {
     throw { status: 400, message: 'Quantity must be at least 1' };
@@ -313,6 +334,9 @@ export async function updateItem(userId, itemId, { quantity }) {
     data: { quantity: qty },
   });
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[cart] updateItem user=${userId} item=${itemId} qty=${qty} (${Date.now() - startMs}ms)`);
+  }
   return getCartWithDetails(userId);
 }
 
@@ -332,6 +356,9 @@ export async function removeItem(userId, itemId) {
     where: { id: itemId },
   });
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[cart] updateItem user=${userId} item=${itemId} qty=${qty} (${Date.now() - startMs}ms)`);
+  }
   return getCartWithDetails(userId);
 }
 
@@ -348,6 +375,9 @@ export async function clearCart(userId) {
     data: { couponId: null },
   });
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[cart] updateItem user=${userId} item=${itemId} qty=${qty} (${Date.now() - startMs}ms)`);
+  }
   return getCartWithDetails(userId);
 }
 
@@ -368,6 +398,9 @@ export async function saveForLater(userId, itemId) {
     data: { savedForLater: true },
   });
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[cart] updateItem user=${userId} item=${itemId} qty=${qty} (${Date.now() - startMs}ms)`);
+  }
   return getCartWithDetails(userId);
 }
 
@@ -395,6 +428,9 @@ export async function moveToCart(userId, itemId) {
     data: { savedForLater: false, quantity: targetQty },
   });
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[cart] updateItem user=${userId} item=${itemId} qty=${qty} (${Date.now() - startMs}ms)`);
+  }
   return getCartWithDetails(userId);
 }
 
@@ -528,6 +564,9 @@ export async function applyCoupon(userId, code) {
     data: { couponId: coupon.id },
   });
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[cart] updateItem user=${userId} item=${itemId} qty=${qty} (${Date.now() - startMs}ms)`);
+  }
   return getCartWithDetails(userId);
 }
 
@@ -542,6 +581,9 @@ export async function removeCoupon(userId) {
     data: { couponId: null },
   });
 
+  if (process.env.NODE_ENV !== 'test') {
+    console.log(`[cart] updateItem user=${userId} item=${itemId} qty=${qty} (${Date.now() - startMs}ms)`);
+  }
   return getCartWithDetails(userId);
 }
 

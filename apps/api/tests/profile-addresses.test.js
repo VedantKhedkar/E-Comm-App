@@ -4,6 +4,8 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import { app } from '../src/app.js';
 import { prisma } from '../src/db/prisma.js';
+import { hashOtp } from '../src/modules/auth/auth.security.js';
+import { createTestSession } from './helpers/authTestHelper.js';
 
 describe('Phase 12: Profile, Addresses & Serviceability Integration Tests', () => {
   const TEST_PREFIX = `TEST_P12_PROF_${Date.now()}_`;
@@ -45,17 +47,11 @@ describe('Phase 12: Profile, Addresses & Serviceability Integration Tests', () =
     });
     customerBId = custB.id;
 
-    // Login A
-    const resA = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: customerAPhone, password: 'TestPass123!' });
-    customerAToken = resA.body.data?.accessToken;
+    // Session A
+    customerAToken = (await createTestSession(custA, 'customer')).accessToken;
 
-    // Login B
-    const resB = await request(app)
-      .post('/api/v1/auth/login')
-      .send({ phone: customerBPhone, password: 'TestPass123!' });
-    customerBToken = resB.body.data?.accessToken;
+    // Session B
+    customerBToken = (await createTestSession(custB, 'customer')).accessToken;
   });
 
   after(async () => {
@@ -346,11 +342,23 @@ describe('Phase 12: Profile, Addresses & Serviceability Integration Tests', () =
     });
 
     try {
+      const currentUser = await prisma.user.findUnique({ where: { id: customerAId } });
+      const delOtp = '519283';
+      await prisma.otpCode.create({
+        data: {
+          target: currentUser.phone,
+          purpose: 'ACCOUNT_DELETION',
+          hashedCode: hashOtp(delOtp),
+          expiresAt: new Date(Date.now() + 300000),
+          resendAvailableAt: new Date(Date.now() - 1000),
+        },
+      });
+
       // 2. Attempt account deletion -> should be blocked
       const blockRes = await request(app)
         .post('/api/v1/me/delete-account')
         .set('Authorization', `Bearer ${customerAToken}`)
-        .send({ password: 'TestPass123!' })
+        .send({ otp: delOtp })
         .expect(400);
 
       assert.match(blockRes.body.message, /active undelivered orders/i);
@@ -361,10 +369,22 @@ describe('Phase 12: Profile, Addresses & Serviceability Integration Tests', () =
   });
 
   test('POST /api/v1/me/delete-account soft-deletes and anonymizes user without active orders', async () => {
+    const currentUser = await prisma.user.findUnique({ where: { id: customerAId } });
+    const delOtp = '629384';
+    await prisma.otpCode.create({
+      data: {
+        target: currentUser.phone,
+        purpose: 'ACCOUNT_DELETION',
+        hashedCode: hashOtp(delOtp),
+        expiresAt: new Date(Date.now() + 300000),
+        resendAvailableAt: new Date(Date.now() - 1000),
+      },
+    });
+
     const delRes = await request(app)
       .post('/api/v1/me/delete-account')
       .set('Authorization', `Bearer ${customerAToken}`)
-      .send({ password: 'TestPass123!' })
+      .send({ otp: delOtp })
       .expect(200);
 
     assert.equal(delRes.body.success, true);
